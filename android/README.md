@@ -49,7 +49,7 @@ The app keeps its own storage, like the iPhone app: see scripts/KEEPING.md.
 - `app/build.gradle.kts`: version numbers, signing; it takes the icons from `brand/kit/android` (never copy them
   here by hand; remake the brand kit instead).
 - `../.github/workflows/android.yml`: the build on GitHub.
-- The store texts: `brand/store/listing.md`; the Amazon form, field by field: `brand/store/amazon.md`.
+- The store texts: `brand/store/listing.md`; the forms, field by field: `brand/store/amazon.md`, `brand/store/google-play.md`.
 
 ## Building on a computer (only if ever needed)
 

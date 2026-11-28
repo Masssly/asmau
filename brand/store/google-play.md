@@ -51,7 +51,7 @@ part. (An organisation account, which needs a D-U-N-S number, does not have this
 - **Government app / financial features / health / news:** No.
 
 ## 4. Release
-- Upload `asmau-1.0.N.aab` from the latest **Actions → Android app** run (android/README.md).
+- Upload `asmau-<version>-N.aab` from the latest **Actions → Android app** run (android/README.md).
 - **Play App Signing:** accept. Google keeps the key that signs the app for phones; our key
   (android/README.md) becomes the *upload key*; if it is ever lost, Google support can reset an upload key.
 - Countries: all.

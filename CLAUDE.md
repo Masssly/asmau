@@ -165,6 +165,9 @@ things work; this file holds the decisions that must not be lost between session
   translated. The checker refuses a page without it.
 - Anything about donations or other website-only things gets `class="web-only"`: the store apps (opened as
   `?app=ios|android|huawei`) must show no donation link or wording. Apple Kids category, age band 6–8.
+- **The Android app is `android/`** (owner, 28 November 2026): the site in a WebView (Fire tablets have no Chrome), one
+  app for Amazon, Google Play and Huawei. GitHub builds it signed (Actions → Android app); android/README.md. Never change
+  its package name `org.asmau.app`, its release key or the address it opens. Amazon's form: brand/store/amazon.md.
 
 ## Built for 100 games (scripts/SCALING.md, decided 16 November 2026)
 - **A game's pictures and sounds (`games/<slug>/assets/`) are not in git.** Their home is R2; `packs/<pack>.json`

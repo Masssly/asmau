@@ -40,9 +40,11 @@ to save it when it is made: it is the one way back.
 
 ## The store apps
 
-- **Android (a Trusted Web Activity of the site).** It runs the website in Chrome at the same address, so it shares
-  the website's storage: updates of the app or the site keep everything. Never change the app's package name or the
-  site's address.
+- **Android (the site in a WebView, `android/`; owner, 28 November 2026).** One app for Amazon (Fire tablets), Google
+  Play and Huawei. A Trusted Web Activity was the first plan, but it needs Chrome, and Fire tablets have none. Storage
+  lives in the app and is kept across app updates; it is deleted only when the app is deleted. It is not shared with
+  the device's browser, so a family enters their code once in the app. Never change the package name `org.asmau.app`,
+  the release key or the address the app opens (`https://asmau.org`): any of them means a new, empty storage.
 - **iPhone (the site in a WKWebView, for example with Capacitor).** Storage lives in the app and is kept across app
   updates; it is deleted only when the app is deleted. Never change the bundle id or the address the web view loads
   (with Capacitor: `server.url`, or `iosScheme` and `hostname`): a new address is a new, empty storage. The app does not

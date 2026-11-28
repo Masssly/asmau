@@ -20,7 +20,7 @@ const ENGINE = [
 const MADE = [/^sw\.js$/, /^version\.json$/, /^packs\//, /^games\/index\.json$/, /^games\/[^/]+\/parents\/(notes|pages)\.json$/,
   /^lang\/STATUS\.md$/, /^games\/[^/]+\/offline\.json$/];
 // words for people, scripts and pictures that the site does not run
-const QUIET = [/^(?!games\/[^/]+\/parents\/).*\.md$/, /^scripts\//, /^brand\//, /^\.github\//, /^\.gitignore$/, /^LICENSE/];
+const QUIET = [/^(?!games\/[^/]+\/parents\/).*\.md$/, /^scripts\//, /^brand\//, /^\.github\//, /^\.gitignore$/, /^android\//, /^LICENSE/];
 // the rest: [pattern, test groups]
 const RULES = [
   [/^(index|privacy|reset)\.html$|^manifest\.json$|^app\.webmanifest$|^icons\//, ["landing", "lang", "gate", "voice", "sound"]],

@@ -4,6 +4,7 @@
    apple: app-store-1024.png (no transparency, square corners)
    android: play-512.png, adaptive/{foreground,background,monochrome}-432.png (108 dp at xxxhdpi), feature-1024x500.png
    huawei: appgallery-216.png
+   amazon: icon-114.png (the Appstore's small icon; its large icon is android/play-512.png)
    share: og-1200x630.png, avatar-800.png (profile picture, safe for round crops)
    lockup: lockup-dark/light.svg/png, wordmark-cream/navy.svg
    Then brand/src/mono.py makes android/adaptive/monochrome-432.png from the foreground. */
@@ -49,6 +50,7 @@ async function shot(page, svg, w, h, file, transparent) {
   await shot(p, bgOnly, 432, 432, path.join(out, "android", "adaptive", "background-432.png"));
   await shot(p, feat, 1024, 500, path.join(out, "android", "feature-1024x500.png"));
   await shot(p, full, 216, 216, path.join(out, "huawei", "appgallery-216.png"));
+  await shot(p, full, 114, 114, path.join(out, "amazon", "icon-114.png"));
   const og = feat.replace('viewBox="0 0 1024 500"', 'viewBox="-88 -65 1200 630" preserveAspectRatio="xMidYMid slice"')
     .replace('<rect width="1024" height="500" fill="url(#fbg)"/>', '<rect x="-88" y="-65" width="1200" height="630" fill="url(#fbg)"/>');
   await shot(p, og, 1200, 630, path.join(out, "share", "og-1200x630.png"));

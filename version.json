@@ -1,11 +1,18 @@
 {
-  "version": "2026.11.102",
-  "date": "2026-11-25",
-  "buildId": "d7354401bb1d",
+  "version": "2026.11.103",
+  "date": "2026-11-28",
+  "buildId": "9218bf93569e",
   "notes": [
-    "Musa 20.1: no golden calf yet while the people are still throwing their gold into the fire, and every woman's hair covered"
+    "Impressum (legal notice) is back, with our address and hello@asmau.org"
   ],
   "history": [
+    {
+      "version": "2026.11.103",
+      "date": "2026-11-28",
+      "notes": [
+        "Impressum (legal notice) is back, with our address and hello@asmau.org"
+      ]
+    },
     {
       "version": "2026.11.102",
       "date": "2026-11-25",

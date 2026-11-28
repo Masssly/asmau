@@ -25,7 +25,7 @@ November 2026: check the form itself when submitting. Console: https://developer
 - **Keywords:** listing.md, Keywords
 
 ## Images
-- **Small icon 114×114:** brand/kit/amazon/icon-114.png
+- **Small icon 114×114:** brand/kit/amazon/appstore-114.png
 - **Large icon 512×512:** brand/kit/android/play-512.png
 - **Screenshots (3–10):** brand/kit/screens/play-phone/ (1920×1080, all seven)
 - **Promotional image 1024×500:** brand/kit/android/feature-1024x500.png

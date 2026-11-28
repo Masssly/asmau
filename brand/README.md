@@ -55,6 +55,7 @@ Arabic words with full vowel marks; Qur'an references on every story chapter.
 | apple | app-store-1024.png | App Store icon: square corners, no transparency (Apple rounds it) |
 | android | play-512.png, feature-1024x500.png, adaptive/foreground, background, monochrome-432.png | Google Play icon and banner; the Android launcher icon (108 dp layers, art inside the 66 dp safe circle; monochrome for themed icons) |
 | huawei | appgallery-216.png | AppGallery icon |
+| amazon | appstore-114.png, appstore-512.png | Amazon Appstore small and large icons |
 | apple | splash-2732.png | launch screen for a native wrapper: cropped from the centre to each screen, so everything sits in the middle 1200 px |
 | android | splash-icon-1152.png | Android 12+ launch icon (288 dp, art inside the 192 dp circle); the app sets the background to `#0c1530` |
 | screens | apple-iphone-6.9 (1320 × 2868), apple-ipad-13 (2064 × 2752), play-phone (1080 × 1920), play-tablet (1440 × 2560), huawei-720x1280, huawei-450x800 | store screenshots: real game screens under a one-line caption, JPEG |

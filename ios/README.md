@@ -11,7 +11,8 @@ GitHub builds it on one of its Macs. Nobody needs a Mac.
 1. On GitHub: **Actions → iOS app**. It runs by itself when this folder or `brand/kit/apple` changes on main; to run
    it by hand press **Run workflow**.
 2. It builds the app, signs it (Apple's cloud signing, with the App Store Connect key) and sends it to
-   **App Store Connect**. About 15 minutes later it shows under **TestFlight**, numbered 1.0.N.
+   **App Store Connect**. About 15 minutes later it shows under **TestFlight**. Its version is the site release it was built with
+   (`version.json`), the same number as the Android app in the other stores; the build number goes up with every run.
 3. In App Store Connect, pick that build on the app's version page and submit it for review.
 
 Without the key, the run only checks that the app builds (for the simulator) and sends nothing.

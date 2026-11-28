@@ -9,7 +9,8 @@ settings:
   base:
     DEVELOPMENT_TEAM: AQMYHP3238
     CODE_SIGN_STYLE: Automatic
-    MARKETING_VERSION: "1.0.$(ASMAU_BUILD)"
+    MARKETING_VERSION: "$(ASMAU_VERSION)"   # the site release (version.json), set by the workflow
+    ASMAU_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "$(ASMAU_BUILD)"
     ASMAU_BUILD: "1"
     SWIFT_VERSION: "5.0"

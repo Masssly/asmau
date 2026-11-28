@@ -1,11 +1,18 @@
 {
-  "version": "2026.11.103",
+  "version": "2026.11.104",
   "date": "2026-11-28",
-  "buildId": "9218bf93569e",
+  "buildId": "208797a0573b",
   "notes": [
-    "Impressum (legal notice) is back, with our address and hello@asmau.org"
+    "In the store apps, the footer also shows the app's version, the same in every store"
   ],
   "history": [
+    {
+      "version": "2026.11.104",
+      "date": "2026-11-28",
+      "notes": [
+        "In the store apps, the footer also shows the app's version, the same in every store"
+      ]
+    },
     {
       "version": "2026.11.103",
       "date": "2026-11-28",

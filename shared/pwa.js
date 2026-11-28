@@ -29,11 +29,17 @@
   // Any element with data-asmau-version shows the release number (2026.11.1);
   // data-asmau-notes gets the latest notes as a list. Read fresh, never from an old copy.
   var here = document.currentScript ? document.currentScript.src : location.href;
+  // In a store app the app's own number is shown too: "App 2026.11.103". The app's number is the site release it was
+  // built with (version.json), the same in every store (android/README.md, ios/README.md).
+  function appVersion() {
+    var m = /AsmauApp\/[a-z]+\/([0-9.]+)/.exec(navigator.userAgent);
+    return m ? " · App " + m[1] : "";
+  }
   function showVersion() {
     var url = new URL("../version.json", here).href;
     fetch(url, { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (v) {
       window.AsmauRelease = v;
-      Array.prototype.forEach.call(document.querySelectorAll("[data-asmau-version]"), function (el) { el.textContent = "Version " + v.version; el.hidden = false; });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-asmau-version]"), function (el) { el.textContent = "Version " + v.version + appVersion(); el.hidden = false; });
       Array.prototype.forEach.call(document.querySelectorAll("[data-asmau-notes]"), function (el) {
         // the latest release in full; the four before it folded, so the list stays short to read
         el.innerHTML = "";

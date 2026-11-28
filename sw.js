@@ -17,15 +17,15 @@
 */
 
 // BEGIN GENERATED
-const RELEASE = "2026.11.103";
-const BUILD = "9218bf93569e";
+const RELEASE = "2026.11.104";
+const BUILD = "208797a0573b";
 // pack: [fingerprint of packs/<pack>.json, bytes, files]
 const PACKS = {
   "abdullah-quilliam":["257759b2cf",442,1],
   "adam":["22f80002d5",2715413,55],
   "adam@m":["a617f3f408",4026446,147],
   "adam@w":["217fc43e27",4316508,147],
-  "core":["db921fbffe",1185041,48],
+  "core":["8442b9c1fe",1185609,48],
   "core@de":["dd3d25d419",713513,25],
   "core@fr":["1099c48ea9",730284,25],
   "core@id":["cc1fa58afb",712179,25],

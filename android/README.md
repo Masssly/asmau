@@ -11,10 +11,13 @@ GitHub builds it. You never need to build anything on a computer.
 
 1. On GitHub: **Actions → Android app**. It runs by itself when this folder or `brand/kit/android` changes;
    to run it by hand press **Run workflow**.
-2. Open the finished run and download **asmau-android-1.0.N** under *Artifacts*. It holds:
-   - `asmau-1.0.N.apk`: for the **Amazon Appstore** and Huawei (and for installing on a tablet by hand)
-   - `asmau-1.0.N.aab`: for **Google Play**
-3. Every run gets the next number (N), so each upload is newer than the one before, as the stores require.
+2. Open the finished run and download **asmau-android-N** under *Artifacts*. It holds:
+   - `asmau-<version>-N.apk`: for the **Amazon Appstore** and Huawei (and for installing on a tablet by hand)
+   - `asmau-<version>-N.aab`: for **Google Play**
+3. **The version is the site release** it was built with (`version.json`, for example 2026.11.103), so the app has
+   the same number in every store, and the site's footer shows it in the app ("Version 2026.11.103 · App 2026.11.103").
+   The build number N (Android's versionCode) goes up with every run, as the stores require. The iPhone app
+   (`../ios/`) takes its version the same way.
 
 ## What the app does
 

@@ -16,7 +16,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         config.allowsInlineMediaPlayback = true
         config.mediaTypesRequiringUserActionForPlayback = []
         config.limitsNavigationsToAppBoundDomains = true    // with WKAppBoundDomains: the service worker runs (offline)
-        config.applicationNameForUserAgent = "AsmauApp/ios"
+        let ver = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        config.applicationNameForUserAgent = "AsmauApp/ios/" + ver   // the site shows "App <version>"
 
         web = WKWebView(frame: .zero, configuration: config)
         web.navigationDelegate = self

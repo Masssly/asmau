@@ -1,4 +1,4 @@
-{"bytes":1185041,
+{"bytes":1185609,
 "files":{"404.html":"ba53a41f6e",
 "LICENSE":"f473958ef4",
 "LICENSE-CONTENT.md":"0cc084be0b",
@@ -32,7 +32,7 @@
 "shared/music.js":"3eae3c8e02",
 "shared/narration.js":"d930684208",
 "shared/people.js":"dd5012e301",
-"shared/pwa.js":"9a1f240cd4",
+"shared/pwa.js":"a05b4e4665",
 "shared/recorder.js":"b8eb3bba2a",
 "shared/sound-buttons.js":"a72e8006a1",
 "shared/story-engine.js":"df14925780",
@@ -46,5 +46,5 @@
 "tools/record-voice/index.html":"733c3189fd",
 "tools/record-voice/join.html":"ba7b3dc502",
 "tools/record-voice/story.html":"6b9e8474ec",
-"version.json":"08aa83e28b"},
+"version.json":"19c7b1e5e2"},
 "sizes":{}}

@@ -1,0 +1,6 @@
+# Made on GitHub's Mac: Asmau.xcodeproj (by XcodeGen) and the icon (copied from brand/kit/apple)
+Asmau.xcodeproj/
+Asmau/Assets.xcassets/AppIcon.appiconset/*.png
+build/
+*.p8
+*.ipa

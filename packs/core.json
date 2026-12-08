@@ -1,4 +1,4 @@
-{"bytes":1185041,
+{"bytes":1185896,
 "files":{"404.html":"ba53a41f6e",
 "LICENSE":"f473958ef4",
 "LICENSE-CONTENT.md":"0cc084be0b",
@@ -19,7 +19,7 @@
 "icons/mark.svg":"604f108080",
 "icons/og.png":"887e764bc5",
 "impressum.html":"9b9701ca99",
-"index.html":"7366ab33e9",
+"index.html":"c90152e688",
 "manifest.json":"4dffea74e1",
 "move.html":"feaeff4f49",
 "privacy.html":"89ba26e3ce",
@@ -46,5 +46,5 @@
 "tools/record-voice/index.html":"733c3189fd",
 "tools/record-voice/join.html":"ba7b3dc502",
 "tools/record-voice/story.html":"6b9e8474ec",
-"version.json":"08aa83e28b"},
+"version.json":"1bc4119cab"},
 "sizes":{}}

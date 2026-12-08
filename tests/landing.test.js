@@ -9,6 +9,19 @@ module.exports = async function () {
   const fs = require("fs"), repo = path.join(__dirname, "..");
   const games = JSON.parse(fs.readFileSync(path.join(repo, "manifest.json"), "utf8")).sections.reduce((a, s) => a.concat(s.games), [])
     .map((g) => JSON.parse(fs.readFileSync(path.join(repo, "games", g, "game.json"), "utf8")));
+  {
+    // a quick tap while the games load must not reach a link that leaves Asmau: the footer waits for the games
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: "block" }), p = await ctx.newPage();
+    let release; const held = new Promise((r) => { release = r; });
+    await p.route("**/games/index.json*", async (r) => { await held; await r.continue(); });
+    await p.goto(site.url + "index.html", { waitUntil: "domcontentloaded" });
+    T.check(await p.locator("#sections .empty").isVisible() && !(await p.locator("footer .write-us a").isVisible()), "while the games load, the footer's links cannot be tapped");
+    release(); await p.locator("a.tile").first().waitFor();
+    T.check(await p.locator("footer .write-us a").isVisible(), "once the games are there, the footer shows");
+    await p.unroute("**/games/index.json*"); await p.route("**/games/index.json*", (r) => r.abort()); await p.reload({ waitUntil: "networkidle" });
+    T.check(await p.locator("footer .write-us a").isVisible(), "if the games cannot load, the footer still shows");
+    await ctx.close();
+  }
   const soon = games.filter((g) => g.status === "coming-soon").length, ready = games.length - soon;
   for (const [tag, vp] of [["phone", { width: 390, height: 844 }], ["tablet", { width: 1024, height: 768 }]]) {
     const ctx = await browser.newContext({ viewport: vp, serviceWorkers: "block" }), p = await ctx.newPage(), errs = [];

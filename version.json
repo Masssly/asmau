@@ -1,11 +1,18 @@
 {
-  "version": "2026.11.103",
-  "date": "2026-11-28",
-  "buildId": "9218bf93569e",
+  "version": "2026.12.1",
+  "date": "2026-12-08",
+  "buildId": "b885f34d12a4",
   "notes": [
-    "Impressum (legal notice) is back, with our address and hello@asmau.org"
+    "A quick tap while the games are loading no longer opens the email app"
   ],
   "history": [
+    {
+      "version": "2026.12.1",
+      "date": "2026-12-08",
+      "notes": [
+        "A quick tap while the games are loading no longer opens the email app"
+      ]
+    },
     {
       "version": "2026.11.103",
       "date": "2026-11-28",

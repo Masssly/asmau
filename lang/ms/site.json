@@ -1,6 +1,7 @@
 {
  "status": "checked",
  "_note": "Bahasa Melayu: the words shared by every page (shared/lang.js). Drafted 21 November 2026; live 21 November 2026 after a first reading by the owner's colleagues (native speakers).",
+ "A quick tap while the games are loading no longer opens the email app": "Ketikan pantas semasa permainan sedang dimuatkan tidak lagi membuka aplikasi e-mel",
  "re:^Continue — Chapter (\\d+)$": "Sambung — Bab $1",
  "re:^Chapter (\\d+) of (\\d+)$": "Bab $1 daripada $2",
  "re:^Chapter (\\d+): (.+)$": "Bab $1: $t2",

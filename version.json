@@ -1,11 +1,18 @@
 {
-  "version": "2026.12.6",
+  "version": "2026.12.7",
   "date": "2026-12-12",
-  "buildId": "81d49847338b",
+  "buildId": "afb9d77b20c0",
   "notes": [
-    "Asmau is now on Instagram, and the links to our pages take less space"
+    "A link to the app for Amazon Fire tablets, at the bottom of the page"
   ],
   "history": [
+    {
+      "version": "2026.12.7",
+      "date": "2026-12-12",
+      "notes": [
+        "A link to the app for Amazon Fire tablets, at the bottom of the page"
+      ]
+    },
     {
       "version": "2026.12.6",
       "date": "2026-12-12",

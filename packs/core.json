@@ -1,4 +1,4 @@
-{"bytes":1188375,
+{"bytes":1189191,
 "files":{".wrangler/cache/wrangler-account.json":"bed2a2f379",
 "404.html":"ba53a41f6e",
 "LICENSE":"f473958ef4",
@@ -20,7 +20,7 @@
 "icons/mark.svg":"604f108080",
 "icons/og.png":"887e764bc5",
 "impressum.html":"1d736b0518",
-"index.html":"475e0b3e03",
+"index.html":"0b24ff344d",
 "manifest.json":"4dffea74e1",
 "move.html":"feaeff4f49",
 "privacy.html":"7d9123ca3a",
@@ -47,5 +47,5 @@
 "tools/record-voice/index.html":"8caa89597a",
 "tools/record-voice/join.html":"ba7b3dc502",
 "tools/record-voice/story.html":"6b9e8474ec",
-"version.json":"d7ea8b4c16"},
+"version.json":"9459f37ee6"},
 "sizes":{}}

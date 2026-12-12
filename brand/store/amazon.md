@@ -37,7 +37,7 @@ November 2026: check the form itself when submitting. Console: https://developer
 - **Directed at children under 13: yes.** Ages 1½ to 9 (listing.md).
 
 ## Binary
-- Upload `asmau-1.0.N.apk` from the latest **Actions → Android app** run (android/README.md).
+- Upload `asmau-<version>-N.apk` from the latest **Actions → Android app** run (android/README.md).
 - Devices: all Fire tablets and Android phones and tablets. Not Fire TV (it is touch only).
 - Language: English (the app offers more inside, under For parents → Language).
 - **DRM:** no (the app is free and the site is open).

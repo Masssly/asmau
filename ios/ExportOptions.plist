@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Signed by Apple's cloud signing with the App Store Connect key, then sent straight to App Store Connect (TestFlight) -->
+	<key>method</key><string>app-store-connect</string>
+	<key>destination</key><string>upload</string>
+	<key>teamID</key><string>AQMYHP3238</string>
+	<key>signingStyle</key><string>automatic</string>
+	<key>manageAppVersionAndBuildNumber</key><false/>
+	<key>uploadSymbols</key><true/>
+</dict>
+</plist>

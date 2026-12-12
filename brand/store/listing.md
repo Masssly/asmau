@@ -54,8 +54,8 @@ For ages 1½ to 9. Under 5, play together with a grown-up.
 
 ## Notes for the forms (not shown to the public)
 
-- **Category:** Education. Apple: the Kids category, age band **6–8** (the owner's choice, 15 November 2026; Apple
-  allows one band). Google: target ages "5 and under" and "6–8", which puts the app in the Families programme and its
+- **Category:** Education. Apple: the Kids category, age band **5 and under** (the owner's choice, 28 November 2026:
+  fine from age 0, no videos; it was 6–8 before; Apple allows one band, and Made for Kids cannot be undone). Google: target ages "5 and under" and "6–8", which puts the app in the Families programme and its
   rules.
 - **Grown-up check (built, 2026.11.26):** every link that leaves the app first asks a grown-up for a sum written in
   words (shared/gate.js). The apps must open the site as `index.html?app=ios` (or `android`, `huawei`): in that app

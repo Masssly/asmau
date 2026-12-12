@@ -164,10 +164,13 @@ things work; this file holds the decisions that must not be lost between session
   Email Address Obfuscation otherwise rewrites it with its own script and splits the words around it, so they are no longer
   translated. The checker refuses a page without it.
 - Anything about donations or other website-only things gets `class="web-only"`: the store apps (opened as
-  `?app=ios|android|huawei`) must show no donation link or wording. Apple Kids category, age band 6–8.
+  `?app=ios|android|huawei`) must show no donation link or wording. Apple Kids category, age band 5 and under (owner, 28 November 2026).
 - **The Android app is `android/`** (owner, 28 November 2026): the site in a WebView (Fire tablets have no Chrome), one
   app for Amazon, Google Play and Huawei. GitHub builds it signed (Actions → Android app); android/README.md. Never change
   its package name `org.asmau.app`, its release key or the address it opens. Amazon's form: brand/store/amazon.md.
+- **The iPhone and iPad app is `ios/`** (28 November 2026): the same site in a WKWebView, built, signed and sent to
+  App Store Connect by GitHub's Mac (Actions → iOS app); ios/README.md. Never change its bundle id `org.asmau.app` or the
+  address it opens.
 
 ## Built for 100 games (scripts/SCALING.md, decided 16 November 2026)
 - **A game's pictures and sounds (`games/<slug>/assets/`) are not in git.** Their home is R2; `packs/<pack>.json`

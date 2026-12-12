@@ -1,11 +1,18 @@
 {
-  "version": "2026.12.2",
+  "version": "2026.12.3",
   "date": "2026-12-12",
-  "buildId": "2a194fc15317",
+  "buildId": "9bdaa452b7b9",
   "notes": [
-    "Our postal address has changed (see the Impressum)"
+    "In the store apps, the footer also shows the app's version, the same in every store"
   ],
   "history": [
+    {
+      "version": "2026.12.3",
+      "date": "2026-12-12",
+      "notes": [
+        "In the store apps, the footer also shows the app's version, the same in every store"
+      ]
+    },
     {
       "version": "2026.12.2",
       "date": "2026-12-12",

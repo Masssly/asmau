@@ -10,21 +10,25 @@ it when the games change.
 Asmau: Islamic Kids Games
 
 **Subtitle (Apple 30)**
-Prophet stories from the Quran
+Prophets & great Muslims
 
 **Short description (Google 80; Huawei one-line intro 80)**
-Islam for kids: Quran stories of the prophets, read aloud, with games. No ads.
+Islam for kids: prophets, great Muslims & games. Read aloud or in your own voice
 
 **Promotional text (Apple 170; can change without a new review)**
-New: the story of Adam, first of all people, in 11 chapters. Every game now speaks in a warm West African voice, in English and Arabic.
+Stories of the prophets and great Muslims, with little games. Read aloud, or record them in your own voice, in your own language.
 
 **Keywords (Apple 100, comma-separated, no spaces)**
-islam,muslim,children,toddler,learn,arabic,bedtime,read,aloud,adam,nuh,yusuf,musa,noah,moses,eid
+islam,quran,stories,children,toddler,learn,arabic,bedtime,voice,adam,nuh,yusuf,musa,noah,moses
 
 ## Full description (Apple 4000, Google 4000, Huawei 8000)
 
 Asmau is a free Islamic app for Muslim kids: story games about Islam, the prophets and great Muslims, read
 aloud. It is named after Nana Asma'u, the West African scholar and poet who taught women and girls two hundred years ago.
+
+IN YOUR OWN VOICE, IN YOUR OWN LANGUAGE
+Record the stories yourself, in any language you speak, and your child hears them in your voice. Grandparents can do it
+too.
 
 STORIES OF THE PROPHETS
 • Adam: made from earth, taught the names, forgiven. 11 chapters.
@@ -47,7 +51,6 @@ HOW IT WORKS
 • A picture for every page, and little games inside every story: puzzles, sorting, matching, counting.
 • The prophets' stories are told from the Qur'an, with the verses on every chapter, and from the classical
   commentaries, Sunni and Shia. A note for parents on every chapter says what comes from where.
-• Parents can record the stories in their own voice, in any language, and the game plays their voice instead.
 
 SAFE FOR CHILDREN
 • Free. No adverts, no in-app purchases, no accounts.
@@ -57,6 +60,8 @@ SAFE FOR CHILDREN
 For ages 1½ to 9. Under 5, play together with a grown-up.
 
 ## Notes for the forms (not shown to the public)
+
+- Apple refuses the ﷺ sign in the description: there, write "(peace be upon him)" instead. Amazon and Google take it.
 
 - **Category:** Education. Apple: the Kids category, age band **5 and under** (the owner's choice, 28 November 2026:
   fine from age 0, no videos; it was 6–8 before; Apple allows one band, and Made for Kids cannot be undone). Google: target ages "5 and under" and "6–8", which puts the app in the Families programme and its

@@ -1,11 +1,18 @@
 {
-  "version": "2026.12.7",
+  "version": "2026.12.8",
   "date": "2026-12-12",
-  "buildId": "afb9d77b20c0",
+  "buildId": "c7bc7c7bb6fd",
   "notes": [
-    "A link to the app for Amazon Fire tablets, at the bottom of the page"
+    "The Amazon link opens the shop of your own country"
   ],
   "history": [
+    {
+      "version": "2026.12.8",
+      "date": "2026-12-12",
+      "notes": [
+        "The Amazon link opens the shop of your own country"
+      ]
+    },
     {
       "version": "2026.12.7",
       "date": "2026-12-12",

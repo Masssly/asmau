@@ -255,7 +255,7 @@
     <!-- app stores: only those where Asmau is live; Apple and Google are added here once they approve it -->
     <div class="social web-only">
       <span class="lab">Get the app</span>
-      <a class="soc" href="https://www.amazon.com/gp/mas/dl/android?p=org.asmau.app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5" fill="#fdf6e8"/><rect x="6" y="4.5" width="12" height="13.5" rx="1" fill="#0c1530"/><path d="M12 7.5v6M9.3 11l2.7 2.7 2.7-2.7" fill="none" stroke="#f0b84b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Amazon Fire tablet</span></a>
+      <a class="soc" id="amazonApp" href="https://www.amazon.com/dp/B0H4YM627L"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5" fill="#fdf6e8"/><rect x="6" y="4.5" width="12" height="13.5" rx="1" fill="#0c1530"/><path d="M12 7.5v6M9.3 11l2.7 2.7 2.7-2.7" fill="none" stroke="#f0b84b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Amazon Fire tablet</span></a>
     </div>
     <div class="social icons web-only">
       <span class="lab">Follow Asmau</span>
@@ -270,6 +270,27 @@
     <br><a href="impressum.html">Impressum</a> · <a href="privacy.html">Privacy</a>
     <br><span class="licence">Free for ever. © 2026 Mohammed Sadat Abdulai. Code on GitHub, <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a>; stories, pictures and voices <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The name Asmau and its logo are ours.</span>
   </footer>
+  <script>
+  /* An Amazon account can only get apps from its own country's shop (amazon.com refuses a German account, 12 December
+     2026). The device's time zone picks the shop; it is read here only and sent nowhere. Everyone else: amazon.com. */
+  (function () {
+    var shops = {
+      "de": "Europe/Berlin Europe/Busingen Europe/Vienna Europe/Zurich Europe/Luxembourg Europe/Vaduz",
+      "co.uk": "Europe/London Europe/Belfast Europe/Jersey Europe/Guernsey Europe/Isle_of_Man",
+      "fr": "Europe/Paris Europe/Monaco", "it": "Europe/Rome Europe/San_Marino Europe/Vatican",
+      "es": "Europe/Madrid Atlantic/Canary Africa/Ceuta", "in": "Asia/Kolkata Asia/Calcutta", "co.jp": "Asia/Tokyo",
+      "ca": "America/Toronto America/Montreal America/Vancouver America/Edmonton America/Winnipeg America/Halifax America/Regina America/St_Johns America/Moncton",
+      "com.au": "Australia/Sydney Australia/Melbourne Australia/Brisbane Australia/Perth Australia/Adelaide Australia/Hobart Australia/Darwin Australia/Canberra",
+      "com.br": "America/Sao_Paulo America/Bahia America/Fortaleza America/Recife America/Manaus America/Belem",
+      "com.mx": "America/Mexico_City America/Monterrey America/Tijuana America/Cancun America/Merida"
+    };
+    try {
+      var zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      for (var s in shops) if (shops[s].split(" ").indexOf(zone) >= 0)
+        document.getElementById("amazonApp").href = "https://www.amazon." + s + "/dp/B0H4YM627L";
+    } catch (e) {}
+  })();
+  </script>
 </div>
 
 <div class="sheet-back" id="parents" hidden>

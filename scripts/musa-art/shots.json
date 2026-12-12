@@ -98,7 +98,7 @@
  },
  "m1-b": {
   "alt": "A narrow street of small mud-brick homes at dusk. Worried mothers and fathers in simple clothes hold their little children close in the doorways, while two palace guards…",
-  "scene": "A narrow street of small mud-brick homes at dusk. Worried mothers and fathers in simple clothes hold their little children close in the doorways, while two palace guards with spears walk past in the distance.",
+  "scene": "A narrow street of small mud-brick homes at dusk. Worried mothers and fathers in simple clothes hold their little children close in the doorways, while two palace guards walk past with empty hands in the distance.",
   "who": []
  },
  "m1-c": {
@@ -265,8 +265,8 @@
   ]
  },
  "m6-a": {
-  "alt": "A quiet sunlit city street of mud-brick walls. young Musa walks around a corner and sees two men in the distance grabbing each other's clothes and arguing, one in plain…",
-  "scene": "A quiet sunlit city street of mud-brick walls. a strong kind young man with short black hair and no beard, in a white tunic with a blue sash walks around a corner and sees two men in the distance grabbing each other's clothes and arguing, one in plain brown, one in a soldier's tunic.",
+  "alt": "A quiet sunlit city street of mud-brick walls. young Musa walks around a corner and sees two men in the distance standing apart and arguing, one in plain…",
+  "scene": "A quiet sunlit city street of mud-brick walls. a strong kind young man with short black hair and no beard, in a white tunic with a blue sash walks around a corner and sees two men in the distance standing apart and arguing, one in plain brown, one in a soldier's tunic.",
   "who": [
    "MY"
   ]
@@ -571,15 +571,15 @@
   ]
  },
  "m14-a": {
-  "alt": "Pharaoh stands on his platform shouting with a clenched fist raised, his face angry, guards rushing forward below him.",
-  "scene": "a proud stern king with a short black beard, an ancient Nile-valley king's tall blue-and-gold striped headdress (not a European crown, no fur) and a red-and-gold robe stands on his platform shouting with a clenched fist raised, his face angry, guards rushing forward below him.",
+  "alt": "Pharaoh stands on his platform shouting with a clenched fist raised, his face angry, guards standing still below him with empty hands.",
+  "scene": "a proud stern king with a short black beard, an ancient Nile-valley king's tall blue-and-gold striped headdress (not a European crown, no fur) and a red-and-gold robe stands on his platform shouting with a clenched fist raised, his face angry, guards standing still below him with empty hands.",
   "who": [
    "PH"
   ]
  },
  "m14-b": {
-  "alt": "the magicians stand together shoulder to shoulder, calm and brave, looking up without fear; guards with spears surround them; warm light falls on their faces.",
-  "scene": "a row of magicians in dark purple robes stand together shoulder to shoulder, calm and brave, looking up without fear; guards with spears surround them; warm light falls on their faces.",
+  "alt": "the magicians stand together shoulder to shoulder, calm and brave, looking up without fear; guards with empty hands stand around them; warm light falls on their faces.",
+  "scene": "a row of magicians in dark purple robes stand together shoulder to shoulder, calm and brave, looking up without fear; guards with empty hands stand around them; warm light falls on their faces.",
   "who": [
    "SORC"
   ]
@@ -664,7 +664,7 @@
  },
  "m16-c": {
   "alt": "Sunrise over the desert: Pharaoh in a golden chariot leads the army in a long line raising a great cloud of dust.",
-  "scene": "Sunrise over the desert: a proud stern king with a short black beard, an ancient Nile-valley king's tall blue-and-gold striped headdress (not a European crown, no fur) and a red-and-gold robe in a golden chariot leads soldiers with spears and round shields on horse-drawn chariots in a long line raising a great cloud of dust.",
+  "scene": "Sunrise over the desert: a proud stern king with a short black beard, an ancient Nile-valley king's tall blue-and-gold striped headdress (not a European crown, no fur) and a red-and-gold robe in a golden chariot leads riders with empty hands on horses and horse-drawn chariots in a long line raising a great cloud of dust.",
   "who": [
    "PH",
    "ARMY"

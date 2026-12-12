@@ -17,20 +17,20 @@
 */
 
 // BEGIN GENERATED
-const RELEASE = "2026.12.3";
-const BUILD = "9bdaa452b7b9";
+const RELEASE = "2026.12.4";
+const BUILD = "32ce229b727a";
 // pack: [fingerprint of packs/<pack>.json, bytes, files]
 const PACKS = {
   "abdullah-quilliam":["257759b2cf",442,1],
   "adam":["22f80002d5",2715413,55],
   "adam@m":["a617f3f408",4026446,147],
   "adam@w":["217fc43e27",4316508,147],
-  "core":["cf7328a357",1186703,48],
-  "core@de":["d4daeb971e",713968,25],
-  "core@fr":["db7692fb51",730779,25],
-  "core@id":["3f36644a46",712636,25],
-  "core@ms":["a6ff87c701",726068,25],
-  "core@tr":["06c85db404",699080,25],
+  "core":["807d9ad7f8",1187035,48],
+  "core@de":["cdd6eb3746",714209,25],
+  "core@fr":["eb90d7ea74",731060,25],
+  "core@id":["0a3a7975af",712886,25],
+  "core@ms":["29c8212ff8",726322,25],
+  "core@tr":["1aa73d7d76",699327,25],
   "count-the-crescents":["86d99562d7",83123,5],
   "count-the-crescents@m":["76410cb722",587647,52],
   "count-the-crescents@w":["238f9dbdf7",584828,52],
@@ -46,7 +46,7 @@ const PACKS = {
   "mariam-alolo":["a06c1449ec",422,1],
   "muhammad":["9c071bf74b",535,1],
   "muhammad-asad":["e8b07f6b96",446,1],
-  "musa":["8992229089",7955348,162],
+  "musa":["87956b2cce",7954236,162],
   "musa@m":["b4cd844fc9",14074485,424],
   "musa@w":["2acfdadcaa",15287287,424],
   "nana-asmau":["cfb3760e97",2477392,51],
@@ -70,7 +70,7 @@ const PACKS = {
   "umm-ayman@w":["aa2daf9273",3702494,116],
   "yunus":["36ef37f845",466,1],
   "yunus-emre":["6881152c52",408,1],
-  "yusuf":["897137a140",5870900,94],
+  "yusuf":["2f83bb9437",5882414,94],
   "yusuf@m":["5f24cea0b0",6661953,191],
   "yusuf@w":["d0a6cc2e08",7128706,191]
 };

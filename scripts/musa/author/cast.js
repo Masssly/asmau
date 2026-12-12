@@ -23,7 +23,7 @@ const WHO = {
   SAM:   ["the Samiri", "a sly thin man in a grey robe and a dark red turban"],
   SORC:  ["the magicians", "a row of magicians in dark purple robes"],
   FOLK:  ["the people", "a crowd of families, men, women and children, in simple earth-coloured clothes"],
-  ARMY:  ["the army", "soldiers with spears and round shields on horse-drawn chariots"],
+  ARMY:  ["the army", "riders with empty hands on horses and horse-drawn chariots"],
   NILE:  ["the river", "a wide calm river with tall green reeds and date palms"],
   PAL:   ["the palace", "a grand sandstone palace with painted columns"],
   HALL:  ["the throne hall", "a grand throne hall with painted columns and hanging lamps"],

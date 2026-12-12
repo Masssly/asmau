@@ -57,6 +57,9 @@ things work; this file holds the decisions that must not be lost between session
 - Groups of a set size (Yusuf's brothers): use scripts/yusuf-art/brothers.py and brothers_fix.py with
   `MODEL=gemini-3-pro-image`; count every kept picture by eye. Stand the group in a line or in rows of
   five with nobody in front of them; mend a picture with one edit at most (chained edits fade it).
+- **Nothing that raises the store age** (owner, 12 December 2026: keep the age rating as low as possible): no blood or red
+  stains, no weapons (guards have empty hands or a plain wooden staff), nobody grabbing, hitting or lying hurt. Ten pictures
+  were made gentler that day; the older versions are on R2 (history log).
 - Look at every picture before it goes in (skin, covered hair, count, no text, matching the story).
 - **Anyone seen in three or more pictures gets a reference picture** (owner, 17 November 2026), made from a picture the game
   already shows: `PROJECT=asmau-assets MODEL=gemini-3-pro-image python3 scripts/art/ref-from.py <art> <KEY> <picture> "<who>"`.

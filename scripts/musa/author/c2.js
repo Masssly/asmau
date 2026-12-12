@@ -93,9 +93,9 @@ q("q2", "egypt", "Why did the magicians believe?", ["They saw it was no trick. I
 
 chapter("m14", "🦁", "Brave Hearts", "20:71-73", ["40:28", "66:11", "28:38-39"], null);
 s("a", "palace", "Pharaoh was furious. He shouted: how dare you believe before I say you may? And he said he would punish them terribly.",
-  "{PH} stands on his platform shouting with a clenched fist raised, his face angry, guards rushing forward below him.", { mood: "dread" });
+  "{PH} stands on his platform shouting with a clenched fist raised, his face angry, guards standing still below him with empty hands.", { mood: "dread" });
 s("b", "palace", "But the magicians were not afraid any more. They said: we will never choose you over the clear signs that have come to us. Do what you like. You only rule this short life. Allah is better, and Allah lasts for ever.",
-  "{SORC} stand together shoulder to shoulder, calm and brave, looking up without fear; guards with spears surround them; warm light falls on their faces.", { mood: "triumph" });
+  "{SORC} stand together shoulder to shoulder, calm and brave, looking up without fear; guards with empty hands stand around them; warm light falls on their faces.", { mood: "triumph" });
 q("q", "palace", "What did the magicians choose?", ["The truth from Allah", "✨"], ["Pharaoh's gold", "💰"], "No. They gave up Pharaoh's rewards. They chose the truth from Allah.", { img: "b" });
 s("c", "palace", "There was a man in Pharaoh's own family who had kept his faith a secret. He spoke up: would you hurt a man only because he says, my Lord is Allah? He has brought you clear signs!",
   "In {HALL}, a nobleman in a fine blue-and-white robe steps out from among the ministers and speaks boldly with an open hand toward {PH}, who glares from the throne.", { mood: "court" });

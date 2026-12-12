@@ -7,7 +7,7 @@ chapter("m1", "👑", "A Proud King", "28:3-6", [], null);
 s("a", "egypt", "Long, long ago, in the land of Egypt, there lived a king called Pharaoh. He was very proud. He thought he was greater than everyone.",
   "Bright day. {PH} stands high on a balcony of {PAL}, chin raised, arms folded, looking down over an ancient river city of mud-brick houses and date palms.");
 s("b", "grey", "Pharaoh was cruel to one group of people, the Children of Israel. He made their lives very hard. And he gave a terrible order: their baby boys were to be taken away.",
-  "A narrow street of small mud-brick homes at dusk. Worried mothers and fathers in simple clothes hold their little children close in the doorways, while two palace guards with spears walk past in the distance.", { mood: "longing" });
+  "A narrow street of small mud-brick homes at dusk. Worried mothers and fathers in simple clothes hold their little children close in the doorways, while two palace guards walk past with empty hands in the distance.", { mood: "longing" });
 s("c", "dawn", "But Allah had a plan. Allah wanted to help the people who were being hurt, and one day to make them the leaders.",
   "Sunrise over the same poor street: warm golden light breaks through clouds onto the rooftops, a family looks up with hope, doves fly over the houses.", { mood: "nile" });
 q("q", "dawn", "Who had a plan to help the people who were being hurt?", ["Allah", "✨"], ["Pharaoh", "👑"], "Not Pharaoh. He was the one hurting them. Allah had a plan to help.", { img: "c" });
@@ -85,7 +85,7 @@ q("q", "palace", "What did Allah give Musa when he was grown?", ["Wisdom and kno
 
 chapter("m6", "🏃", "A Big Mistake", "28:15-21", [], null);
 s("a", "city", "One day Musa walked into the city when the streets were quiet. He found two men fighting. One was from his own people. The other was from Pharaoh's people.",
-  "A quiet sunlit city street of mud-brick walls. {MY} walks around a corner and sees two men in the distance grabbing each other's clothes and arguing, one in plain brown, one in a soldier's tunic.");
+  "A quiet sunlit city street of mud-brick walls. {MY} walks around a corner and sees two men in the distance standing apart and arguing, one in plain brown, one in a soldier's tunic.");
 s("b", "city", "The man from his people shouted: help me! Musa hit the other man with his fist, just once. But the man fell down, and did not get up again.",
   "{MY} stands in a city street looking down in shock at his own closed hand, his face full of worry; a man in plain brown clothes backs away behind him.", { mood: "dread" });
 s("c", "city", "Musa was so sorry. He said: this is the work of Shaytan. My Lord, I have done wrong. Please forgive me. And Allah forgave him. Allah is the Most Forgiving, the Most Kind.",

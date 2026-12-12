@@ -10,29 +10,33 @@ it when the games change.
 Asmau: Islamic Kids Games
 
 **Subtitle (Apple 30)**
-Prophets' stories, read aloud
+Prophet stories from the Quran
 
 **Short description (Google 80; Huawei one-line intro 80)**
-Stories of the prophets for children, read aloud, with little games. No ads.
+Islam for kids: Quran stories of the prophets, read aloud, with games. No ads.
 
 **Promotional text (Apple 170; can change without a new review)**
 New: the story of Adam, first of all people, in 11 chapters. Every game now speaks in a warm West African voice, in English and Arabic.
 
 **Keywords (Apple 100, comma-separated, no spaces)**
-islam,muslim,quran,prophets,kids,stories,arabic,yusuf,musa,adam,africa,learn,read,aloud,dua,hausa
+islam,muslim,children,toddler,learn,arabic,bedtime,read,aloud,adam,nuh,yusuf,musa,noah,moses,eid
 
 ## Full description (Apple 4000, Google 4000, Huawei 8000)
 
-Asmau is a free collection of Islamic story games for children, named after Nana Asma'u, the West African
-scholar and poet who taught women and girls two hundred years ago.
+Asmau is a free Islamic app for Muslim kids: story games about Islam, the prophets and great Muslims, read
+aloud. It is named after Nana Asma'u, the West African scholar and poet who taught women and girls two hundred years ago.
 
 STORIES OF THE PROPHETS
 • Adam: made from earth, taught the names, forgiven. 11 chapters.
-• Yusuf: the dream, the well, the prison and the king. 13 chapters.
-• Musa: from the basket on the river to the parting of the sea and al-Khidr. 25 chapters.
+• Nuh (Noah): he called his people for 950 years and never gave up; then came the Ark. 11 chapters.
+• Yusuf (Joseph): the dream, the well, the prison and the king. 13 chapters.
+• Musa (Moses): from the basket on the river to the parting of the sea and al-Khidr. 25 chapters.
 
 GREAT MUSLIMS
 • Nana Asma'u: the girl who learned the Qur'an by heart, saved her father's books and sent women teachers out to the villages. 11 chapters.
+• Umm Ayman: Barakah from Abyssinia, who looked after the Prophet ﷺ from the day he was born. 11 chapters.
+• Ibn Battuta: he left Tangier at twenty-one to go on Hajj, and kept travelling for nearly thirty years. 11 chapters.
+• Rahmah El Yunusiyyah: the girl from Sumatra who opened a school for girls in 1923. 11 chapters.
 
 FOR LITTLE ONES
 • Tap & Say: first words in English and Arabic: night and the mosque, prayer, animals in the Qur'an, good food, Allah's world, and Eid, school and prayer in West Africa.
@@ -47,7 +51,7 @@ HOW IT WORKS
 
 SAFE FOR CHILDREN
 • Free. No adverts, no in-app purchases, no accounts.
-• No tracking and no analytics on the device; nothing collected about you or your child. We only count, on our server, how often each game is downloaded and from which country.
+• No tracking and no analytics on the device; nothing collected about you or your child.
 • Each game works without internet once it has been opened.
 
 For ages 1½ to 9. Under 5, play together with a grown-up.

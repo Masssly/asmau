@@ -188,6 +188,8 @@ async function sha1Prefix(bytes) {
 function count(env, req, key) {
   try {
     if (!env.MEDIA_COUNT || key.includes("/social/")) return;
+    // Never inside the store apps (owner, 12 December 2026): their privacy forms say "no data collected".
+    if (/AsmauApp\//.test(req.headers.get("user-agent") || "")) return;
     const m = /^[0-9a-f]{10}\/games\/([a-z0-9-]+)\//.exec(key);
     const game = m ? m[1] : "core";
     const kind = /\/audio(-[a-z]{2})?-m\//.test(key) ? "voice-m" : /\/audio(-[a-z]{2})?\//.test(key) ? "voice-w" : "picture";

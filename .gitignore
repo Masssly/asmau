@@ -33,3 +33,5 @@ scripts/yusuf-art/refs/[A-Z]*.png
 scripts/video/out/
 scripts/social/out/
 tests/.last-full
+
+.wrangler/

@@ -1,11 +1,18 @@
 {
-  "version": "2026.12.5",
+  "version": "2026.12.6",
   "date": "2026-12-12",
-  "buildId": "59acdcfde254",
+  "buildId": "81d49847338b",
   "notes": [
-    "Donations now go to Asmau's own Ko-fi page"
+    "Asmau is now on Instagram, and the links to our pages take less space"
   ],
   "history": [
+    {
+      "version": "2026.12.6",
+      "date": "2026-12-12",
+      "notes": [
+        "Asmau is now on Instagram, and the links to our pages take less space"
+      ]
+    },
     {
       "version": "2026.12.5",
       "date": "2026-12-12",

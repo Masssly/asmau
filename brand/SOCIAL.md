@@ -14,7 +14,7 @@ grown-ups who choose what children play.
 
 | Platform | Why | Name | Sign-up email |
 |---|---|---|---|
-| Instagram | parents, short posts and reels | Asmau | hello@asmau.org |
+| Instagram | parents, short posts and reels | Asmau, @asmaugames (on the site since 12 December 2026) | hello@asmau.org |
 | Facebook Page | parents and grandparents in West Africa, mosque groups | Asmau | (a Page under the owner's own Facebook) |
 | YouTube | story trailers, the soundtrack | Asmau | (a brand channel under a Google account) |
 | TikTok | short clips of the games | Asmau, @asmaugames (on the site since 20 November 2026) | hello@asmau.org |

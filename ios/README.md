@@ -1,6 +1,6 @@
 # Asmau for iPhone and iPad
 
-The app for Apple's App Store (Kids category, ages 6–8). Like the Android app (`../android/`), it is one screen
+The app for Apple's App Store (Kids category, ages 5 and under). Like the Android app (`../android/`), it is one screen
 that opens **https://asmau.org/index.html?app=ios** full-screen, so new games and fixes reach it the moment they
 reach the site. The app itself only needs a new version when this folder or the icon changes.
 

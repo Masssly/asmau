@@ -1,6 +1,9 @@
 {
  "status": "draft",
  "_note": "Türkçe: the words shared by every page. Drafted 21 November 2026, to be checked by a native speaker.",
+ "In the store apps, the footer also shows the app's version, the same in every store": "Mağaza uygulamalarında sayfanın altında uygulamanın sürümü de görünür; her mağazada aynıdır",
+ "Our postal address has changed (see the Impressum)": "Posta adresimiz değişti (Impressum sayfasına bakın)",
+ "A quick tap while the games are loading no longer opens the email app": "Oyunlar yüklenirken yapılan hızlı bir dokunuş artık e-posta uygulamasını açmıyor",
  "re:^Continue — Chapter (\\d+)$": "Devam et — Bölüm $1",
  "re:^Chapter (\\d+) of (\\d+)$": "Bölüm $1 / $2",
  "re:^Chapter (\\d+): (.+)$": "Bölüm $1: $t2",

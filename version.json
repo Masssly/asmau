@@ -1,16 +1,30 @@
 {
-  "version": "2026.11.104",
-  "date": "2026-11-28",
-  "buildId": "208797a0573b",
+  "version": "2026.12.3",
+  "date": "2026-12-12",
+  "buildId": "9bdaa452b7b9",
   "notes": [
     "In the store apps, the footer also shows the app's version, the same in every store"
   ],
   "history": [
     {
-      "version": "2026.11.104",
-      "date": "2026-11-28",
+      "version": "2026.12.3",
+      "date": "2026-12-12",
       "notes": [
         "In the store apps, the footer also shows the app's version, the same in every store"
+      ]
+    },
+    {
+      "version": "2026.12.2",
+      "date": "2026-12-12",
+      "notes": [
+        "Our postal address has changed (see the Impressum)"
+      ]
+    },
+    {
+      "version": "2026.12.1",
+      "date": "2026-12-08",
+      "notes": [
+        "A quick tap while the games are loading no longer opens the email app"
       ]
     },
     {

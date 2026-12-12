@@ -91,6 +91,10 @@ things work; this file holds the decisions that must not be lost between session
   scripts/generate-voice-gemini.py). Chosen by the owner on 15 November 2026 from four samples. It reads
   English and Arabic. Use it for any new line or game: `PROJECT=asmau-assets python3
   scripts/generate-voice-gemini.py games/<slug>` (only new or changed lines are voiced).
+- **This model is being retired** (Google's email, 9 December 2026): `gemini-2.5-flash-tts` stops for good on
+  **15 June 2027**, and from 28 January 2027 for a project that has not used it for 90 days. Clips already made keep
+  playing. Do not just change `MODEL`: it is part of each clip's signature, so every line would be voiced again.
+  Replacements, dates and steps: issue #4.
 - **A second voice, a man's:** Gemini voice **Achird**, a natural, calm reading voice (STYLE/STYLE_AR under `SET == "m"` in
   the same script), chosen by the owner on 16 November 2026 from four samples. Families choose it in For parents ("Your
   voice is the best voice" → which computer voice); a device downloads only the chosen voice. Its clips are in

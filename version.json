@@ -1,12 +1,18 @@
 {
-  "version": "2026.12.4",
+  "version": "2026.12.5",
   "date": "2026-12-12",
-  "buildId": "32ce229b727a",
+  "buildId": "59acdcfde254",
   "notes": [
-    "Gentler pictures in the stories of Yusuf and Musa",
-    "Downloads made inside the store apps are not counted at all."
+    "Donations now go to Asmau's own Ko-fi page"
   ],
   "history": [
+    {
+      "version": "2026.12.5",
+      "date": "2026-12-12",
+      "notes": [
+        "Donations now go to Asmau's own Ko-fi page"
+      ]
+    },
     {
       "version": "2026.12.4",
       "date": "2026-12-12",

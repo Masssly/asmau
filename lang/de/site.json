@@ -1,6 +1,7 @@
 {
  "status": "checked",
  "_note": "Deutsch: the words shared by every page (shared/lang.js). Drafted 21 November 2026; a native speaker read a sample and the owner approved it for families on 21 November 2026.",
+ "Our postal address has changed (see the Impressum)": "Unsere Postanschrift hat sich geändert (siehe Impressum)",
  "A quick tap while the games are loading no longer opens the email app": "Ein schnelles Tippen, während die Spiele laden, öffnet nicht mehr die E-Mail-App",
  "re:^Continue — Chapter (\\d+)$": "Weiter — Kapitel $1",
  "re:^Chapter (\\d+) of (\\d+)$": "Kapitel $1 von $2",

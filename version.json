@@ -1,11 +1,18 @@
 {
-  "version": "2026.12.1",
-  "date": "2026-12-08",
-  "buildId": "b885f34d12a4",
+  "version": "2026.12.2",
+  "date": "2026-12-12",
+  "buildId": "2a194fc15317",
   "notes": [
-    "A quick tap while the games are loading no longer opens the email app"
+    "Our postal address has changed (see the Impressum)"
   ],
   "history": [
+    {
+      "version": "2026.12.2",
+      "date": "2026-12-12",
+      "notes": [
+        "Our postal address has changed (see the Impressum)"
+      ]
+    },
     {
       "version": "2026.12.1",
       "date": "2026-12-08",

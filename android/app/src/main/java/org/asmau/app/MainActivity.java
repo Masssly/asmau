@@ -58,7 +58,9 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
-        s.setUserAgentString(s.getUserAgentString() + " AsmauApp/android");
+        String ver = "";
+        try { ver = "/" + getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { }
+        s.setUserAgentString(s.getUserAgentString() + " AsmauApp/android" + ver);   // the site shows "App <version>"
         CookieManager.getInstance().setAcceptCookie(true);
 
         web.setWebViewClient(new WebViewClient() {

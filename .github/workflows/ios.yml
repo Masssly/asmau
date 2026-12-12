@@ -1,0 +1,66 @@
+name: iOS app
+
+# Builds the iPhone and iPad app on GitHub's Mac and sends it to App Store Connect (TestFlight). ios/README.md.
+# Without the App Store Connect key (repository secrets) it only checks that the app builds, for the simulator.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ios/**"
+      - "brand/kit/apple/**"
+      - ".github/workflows/ios.yml"
+  pull_request:
+    paths:
+      - "ios/**"
+      - "brand/kit/apple/**"
+      - ".github/workflows/ios.yml"
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the newest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+      - name: The app's version is the site release (version.json)
+        run: echo "ASMAU_VERSION=$(python3 -c 'import json;print(json.load(open("version.json"))["version"])')" >> "$GITHUB_ENV"
+      - name: Make the Xcode project
+        working-directory: ios
+        run: |
+          brew install xcodegen
+          cp ../brand/kit/apple/app-store-1024.png Asmau/Assets.xcassets/AppIcon.appiconset/
+          xcodegen generate
+      - name: Check it builds (simulator)
+        working-directory: ios
+        run: |
+          xcodebuild -project Asmau.xcodeproj -scheme Asmau -configuration Release \
+            -destination "generic/platform=iOS Simulator" CODE_SIGNING_ALLOWED=NO build | tail -20
+          test ${PIPESTATUS[0]} -eq 0
+      - name: Build, sign and send to App Store Connect
+        # only on main, and only when the App Store Connect key is in the repository secrets
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        working-directory: ios
+        env:
+          KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+          KEY_P8: ${{ secrets.APPSTORE_KEY_P8 }}
+        run: |
+          if [ -z "$KEY_ID" ] || [ -z "$ISSUER_ID" ] || [ -z "$KEY_P8" ]; then
+            echo "::warning::No App Store Connect key in the secrets: built for the simulator only, nothing sent to Apple."
+            exit 0
+          fi
+          KEY="$RUNNER_TEMP/AuthKey_$KEY_ID.p8"
+          printf '%s\n' "$KEY_P8" > "$KEY"
+          AUTH="-allowProvisioningUpdates -authenticationKeyPath $KEY -authenticationKeyID $KEY_ID -authenticationKeyIssuerID $ISSUER_ID"
+          xcodebuild -project Asmau.xcodeproj -scheme Asmau -configuration Release \
+            -destination generic/platform=iOS -archivePath build/Asmau.xcarchive \
+            ASMAU_VERSION=$ASMAU_VERSION ASMAU_BUILD=${{ github.run_number }} $AUTH archive | tail -20
+          test ${PIPESTATUS[0]} -eq 0
+          xcodebuild -exportArchive -archivePath build/Asmau.xcarchive \
+            -exportOptionsPlist ExportOptions.plist -exportPath build/out $AUTH | tail -20
+          test ${PIPESTATUS[0]} -eq 0
+          rm -f "$KEY"
+          echo "Sent Asmau $ASMAU_VERSION (build ${{ github.run_number }}) to App Store Connect. It shows in TestFlight after Apple processes it (about 15 minutes)."

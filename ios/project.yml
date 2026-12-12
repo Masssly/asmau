@@ -1,0 +1,31 @@
+# Asmau for iPhone and iPad. XcodeGen makes Asmau.xcodeproj from this file on GitHub's Mac (.github/workflows/ios.yml);
+# ios/README.md explains it. Never change the bundle id or the address in WebViewController.swift.
+name: Asmau
+options:
+  bundleIdPrefix: org.asmau
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: AQMYHP3238
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "$(ASMAU_VERSION)"   # the site release (version.json), set by the workflow
+    ASMAU_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "$(ASMAU_BUILD)"
+    ASMAU_BUILD: "1"
+    SWIFT_VERSION: "5.0"
+targets:
+  Asmau:
+    type: application
+    platform: iOS
+    scheme: {}
+    sources:
+      - Asmau
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.asmau.app
+        PRODUCT_NAME: Asmau
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_FILE: Asmau/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO

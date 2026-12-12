@@ -5,6 +5,9 @@ plugins {
 
 // Every build GitHub makes gets the next number, so each upload to a store is newer than the last.
 val build = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+// The app's version is the site release it is built with (version.json, e.g. 2026.11.103): the same number in every
+// store and on the site's footer. Only the build number (versionCode) differs, and only ever goes up.
+val siteVersion = Regex("\"version\"\\s*:\\s*\"([0-9.]+)\"").find(rootProject.file("../version.json").readText())!!.groupValues[1]
 val keystore = System.getenv("ASMAU_KEYSTORE")   // the release key, only on GitHub (a secret) or the owner's machine
 
 android {
@@ -16,7 +19,7 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = build
-        versionName = "1.0.$build"
+        versionName = siteVersion
     }
 
     signingConfigs {

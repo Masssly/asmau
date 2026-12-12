@@ -46,11 +46,11 @@ jobs:
       - name: Name the files
         run: |
           mkdir out
-          v=1.0.${{ github.run_number }}
+          v=$(python3 -c 'import json;print(json.load(open("version.json"))["version"])')-${{ github.run_number }}
           cp android/app/build/outputs/apk/release/*.apk "out/asmau-$v.apk"
           cp android/app/build/outputs/bundle/release/*.aab "out/asmau-$v.aab"
           rm -f "$RUNNER_TEMP/asmau-release.jks"
       - uses: actions/upload-artifact@v4
         with:
-          name: asmau-android-1.0.${{ github.run_number }}
+          name: asmau-android-${{ github.run_number }}
           path: out/

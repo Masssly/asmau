@@ -1,11 +1,18 @@
 {
-  "version": "2026.12.8",
-  "date": "2026-12-12",
-  "buildId": "c7bc7c7bb6fd",
+  "version": "2026.12.9",
+  "date": "2026-12-14",
+  "buildId": "32904525805f",
   "notes": [
-    "The Amazon link opens the shop of your own country"
+    "The privacy note names the company that hosts the site today: Cloudflare"
   ],
   "history": [
+    {
+      "version": "2026.12.9",
+      "date": "2026-12-14",
+      "notes": [
+        "The privacy note names the company that hosts the site today: Cloudflare"
+      ]
+    },
     {
       "version": "2026.12.8",
       "date": "2026-12-12",

@@ -1,11 +1,18 @@
 {
-  "version": "2026.12.9",
+  "version": "2026.12.10",
   "date": "2026-12-14",
-  "buildId": "32904525805f",
+  "buildId": "7ebcc9b1984f",
   "notes": [
-    "The privacy note names the company that hosts the site today: Cloudflare"
+    "Typing a family code is easier: the dashes between the letters appear by themselves"
   ],
   "history": [
+    {
+      "version": "2026.12.10",
+      "date": "2026-12-14",
+      "notes": [
+        "Typing a family code is easier: the dashes between the letters appear by themselves"
+      ]
+    },
     {
       "version": "2026.12.9",
       "date": "2026-12-14",

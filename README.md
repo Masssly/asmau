@@ -41,6 +41,7 @@ asmau/
 │   └── validate.js                     checks the whole site; run by CI
 ├── tools/
 │   └── record-voice/       lets a parent record real narration, in the browser
+├── wird/                   al-Wird al-Laṭīf, asmau.org/wird: built in Masssly/wird-al-latif, never edited here
 └── games/
     └── <slug>/
         ├── index.html      the game itself — fully self-contained

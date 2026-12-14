@@ -208,3 +208,9 @@ things work; this file holds the decisions that must not be lost between session
   instead when the change touches the engine (story engine, styles, music, narration, loaders, the build, the test
   runner), when a file is not in the plan, or when no full run has passed on this machine today. `node tests/run.js`
   is the full run (about 18 minutes). A new kind of file gets a rule in tests/plan.js, never a way round it.
+- **asmau.org/wird** (owner, 14 December 2026): al-Wird al-Laṭīf, a tool for everyone, not a children's game. Never edit the
+  `wird/` folder here: it is built from github.com/Masssly/wird-al-latif (`scripts/publish-to-asmau.sh <this checkout>` there),
+  then released like anything else. It is in no pack and keeps its own offline copy (`wird/sw.js`, caches `wird-…`). It uses
+  `shared/recorder.js`, `narration.js`, `mp3.js`, `sync.js` and `config.js`, and keeps recordings as `wird:<line>` beside the
+  stories': `tests/wird.test.js` tests that. It ships no recitation: nobody's voice, the owner's included, is
+  ever published there. It is linked only from For parents → See our other tools, `web-only`: not in the store apps.

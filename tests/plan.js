@@ -26,8 +26,9 @@ const RULES = [
   [/^(index|privacy|reset)\.html$|^manifest\.json$|^app\.webmanifest$|^icons\//, ["landing", "lang", "gate", "voice", "sound"]],
   [/^lang\//, ["lang", "landing"]],
   [/^shared\/gate\.js$/, ["gate"]],
-  [/^shared\/sync\.js$|^sync\//, ["sync", "record", "migrate", "move", "worker"]],
-  [/^shared\/(recorder|mp3)\.js$|^tools\//, ["record", "voice", "sync"]],
+  [/^shared\/sync\.js$|^sync\//, ["sync", "record", "migrate", "move", "worker", "wird"]],
+  [/^shared\/(recorder|mp3)\.js$|^tools\//, ["record", "voice", "sync", "wird"]],
+  [/^wird\//, ["wird"]]                                        // asmau.org/wird, built in Masssly/wird-al-latif,
   [/^games\/count-the-crescents\/|^games\/tap-and-say\//, ["counting"]],
   [/^games\/[^/]+\/parents\//, ["notes"]],                       // a parents' note: shown on its page, kept with it
   [/^tests\/([a-z]+)\.test\.(js|mjs)$/, (m) => [m[1]]]

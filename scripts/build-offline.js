@@ -29,7 +29,8 @@ const path = require("path");
 const crypto = require("crypto");
 
 const ROOT = path.join(__dirname, "..");
-const SKIP_DIRS = new Set([".git", ".github", "android", "ios", "brand", "scripts", "sync", "tests", "node_modules", "packs"]);
+const SKIP_DIRS = new Set([".git", ".github", "android", "ios", "brand", "scripts", "sync", "tests", "node_modules", "packs",
+  "wird"]);   // asmau.org/wird: made in Masssly/wird-al-latif, with an offline copy of its own (wird/sw.js)
 const SKIP_FILES = new Set(["sw.js", "README.md", "STATUS.md", "CLAUDE.md", ".nojekyll", "package.json", "package-lock.json"]);
 
 function walk(dir, out) {

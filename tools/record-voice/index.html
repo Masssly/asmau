@@ -432,6 +432,14 @@
     var c = S.code();
     try { navigator.clipboard.writeText(c).then(function () { syncSay("Copied. Save it somewhere safe."); }, function () { syncSay("Your code: " + c); }); } catch (e) { syncSay("Your code: " + c); }
   });
+  // the dashes of a family code write themselves, typed or pasted (owner, 14 December 2026)
+  $("syncCodeIn").addEventListener("input", function () {
+    var el = this, only = function (s) { return s.toUpperCase().replace(/[^A-Z0-9]/g, ""); };
+    var before = only(el.value.slice(0, el.selectionStart)).length;      // the cursor stays after the same letter
+    el.value = (only(el.value).slice(0, 16).match(/.{1,4}/g) || []).join("-");
+    var at = Math.min(before + Math.max(0, Math.ceil(before / 4) - 1), el.value.length);
+    el.setSelectionRange(at, at);
+  });
   $("syncUse").addEventListener("click", function () {
     try { S.connect($("syncCodeIn").value); $("syncCodeIn").value = ""; syncView(); runSync(); } catch (e) { syncSay(e.message); }
   });

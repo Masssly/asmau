@@ -36,7 +36,14 @@ module.exports = async function () {
   await pb.goto(U, { waitUntil: "networkidle" }); await pb.locator("#syncBox > summary").click();
   await pb.fill("#syncCodeIn", "nonsense"); await pb.click("#syncUse");
   T.check((await pb.textContent("#syncStatus")).includes("does not look like"), "a malformed code is refused");
-  await pb.fill("#syncCodeIn", code.toLowerCase()); await pb.click("#syncUse"); await pb.waitForTimeout(5000); await pb.waitForLoadState("networkidle");
+  await pb.fill("#syncCodeIn", ""); await pb.locator("#syncCodeIn").pressSequentially("abcdefghj");
+  T.check((await pb.inputValue("#syncCodeIn")) === "ABCD-EFGH-J", "the dashes of a family code write themselves");
+  await pb.press("#syncCodeIn", "Backspace"); await pb.press("#syncCodeIn", "Backspace");
+  T.check((await pb.inputValue("#syncCodeIn")) === "ABCD-EFG", "and go again when letters are deleted");
+  await pb.evaluate(() => document.getElementById("syncCodeIn").setSelectionRange(2, 2)); await pb.keyboard.type("z");
+  T.check(await pb.evaluate(() => { const e = document.getElementById("syncCodeIn"); return e.value === "ABZC-DEFG" && e.selectionStart === 3; }), "a letter put in the middle keeps the cursor where it was");
+  await pb.fill("#syncCodeIn", code.toLowerCase().replace(/-/g, ""));
+  T.check((await pb.inputValue("#syncCodeIn")) === code, "a code pasted without dashes gets them"); await pb.click("#syncUse"); await pb.waitForTimeout(5000); await pb.waitForLoadState("networkidle");
   const got = await info(pb);
   T.check(got && got.size === conv.size, "the second device received the same recording");
   const C = await browser.newContext({ serviceWorkers: "block" }); await useFakeWorker(C, REAL, fake.url);

@@ -6,7 +6,7 @@
   Worker only stores, lists and deletes opaque blobs under a family id.
 
     PUT    /v1/<family>/<name>   store a blob, replacing any older one of that name
-                                 (max 5 MB each, 25 MB per family; 413 when full)
+                                 (max 5 MB each, 10 MB per family; 413 when full)
     GET    /v1/<family>/<name>   fetch a blob
     GET    /v1/<family>/         list names and sizes
     DELETE /v1/<family>/<name>   delete one blob
@@ -33,18 +33,21 @@ const FAMILY = /^[0-9a-f]{64}$/;
 const NAME = /^[A-Za-z0-9._:-]{1,120}$/;
 const MAX = 5 * 1024 * 1024;          // one recording
 const MEDIA_MAX = 50 * 1024 * 1024;   // one file the owner publishes (admin only): long soundtrack tracks and their lossless copies
-const FREE_LIMIT = 25 * 1024 * 1024;  // all of one family's recordings: about 80 minutes of speech
+const FREE_LIMIT = 10 * 1024 * 1024;  // all of one family's recordings: about 20 minutes of speech
+// Families who already kept recordings online when the limit was lowered from 25 MB keep what they were promised.
+const EARLY_LIMIT = 25 * 1024 * 1024, EARLY_UNTIL = Date.UTC(2026, 11, 15);
 
 // Everyone gets the free limit. The owner can raise one family's limit (after a
 // donation, for example) with the admin call below; it is stored as a small
 // object outside the family's folder: _limits/<family> holds the size in bytes.
-async function limitFor(env, family) {
-  try {
-    const o = await env.CLIPS.get("_limits/" + family);
-    const n = o ? parseInt(await o.text(), 10) : 0;
-    if (n > FREE_LIMIT) return n;
-  } catch (err) { /* fall back to the free limit */ }
-  return FREE_LIMIT;
+// Simpler, and what the owner's "Asmau Space" tool does: _space/<support reference> holds the size in MB.
+// `early`: one of the family's recordings is from before EARLY_UNTIL (usage() below says so).
+async function limitFor(env, family, early) {
+  const number = async (key) => {
+    try { const o = await env.CLIPS.get(key); return (o && parseFloat(await o.text())) || 0; } catch (err) { return 0; }
+  };
+  const [bytes, mb] = await Promise.all([number("_limits/" + family), number("_space/" + (await supportRef(family)))]);
+  return Math.max(FREE_LIMIT, early ? EARLY_LIMIT : 0, bytes, Math.min(mb, 5000) * 1048576);
 }
 
 // A short reference a parent can safely share (it cannot be turned back into the
@@ -74,21 +77,21 @@ async function admin(req, env, url) {
   const id = found[0];
   if (req.method === "PUT") {
     const mb = Number(body.mb);
-    if (!(mb >= 25 && mb <= 5000)) return new Response("mb must be between 25 and 5000", { status: 400 });
+    if (!(mb >= 10 && mb <= 5000)) return new Response("mb must be between 10 and 5000", { status: 400 });
     await env.CLIPS.put("_limits/" + id, String(Math.round(mb * 1048576)));
   }
-  const used = await usage(env, id + "/", null);
-  return new Response(JSON.stringify({ ref, usedMB: +(used / 1048576).toFixed(2), limitMB: +((await limitFor(env, id)) / 1048576).toFixed(1) }), { headers: { "content-type": "application/json" } });
+  const { used, early } = await usage(env, id + "/", null);
+  return new Response(JSON.stringify({ ref, usedMB: +(used / 1048576).toFixed(2), limitMB: +((await limitFor(env, id, early)) / 1048576).toFixed(1) }), { headers: { "content-type": "application/json" } });
 }
 
 async function usage(env, prefix, except) {
-  let used = 0, cursor;
+  let used = 0, early = false, cursor;
   do {
     const page = await env.CLIPS.list({ prefix, cursor });
-    page.objects.forEach((o) => { if (o.key !== except) used += o.size; });
+    page.objects.forEach((o) => { if (o.key !== except) used += o.size; if (o.uploaded.getTime() < EARLY_UNTIL) early = true; });
     cursor = page.truncated ? page.cursor : undefined;
   } while (cursor);
-  return used;
+  return { used, early };
 }
 
 function cors(extra) {
@@ -140,7 +143,7 @@ export async function purgeInactive(env, now, days, budget) {
       if (p.objects.length) await env.CLIPS.delete(p.objects.map((o) => o.key));
       c2 = p.truncated ? p.cursor : undefined;
     } while (c2);
-    await env.CLIPS.delete(["_limits/" + id, m.key]);
+    await env.CLIPS.delete(["_limits/" + id, "_space/" + (await supportRef(id)), m.key]);
     removed += 1;
   }
   if (page.truncated) await env.CLIPS.put(stateKey, page.cursor);
@@ -310,7 +313,6 @@ async function handle(req, env, ctx) {
 
     if (!name) {
       if (req.method === "GET") {
-        const limit = await limitFor(env, m[1]);
         const out = [];
         let cursor;
         do {
@@ -318,6 +320,7 @@ async function handle(req, env, ctx) {
           page.objects.forEach((o) => out.push({ name: o.key.slice(prefix.length), size: o.size, uploaded: o.uploaded }));
           cursor = page.truncated ? page.cursor : undefined;
         } while (cursor);
+        const limit = await limitFor(env, m[1], out.some((o) => o.uploaded.getTime() < EARLY_UNTIL));
         return reply(JSON.stringify(out), 200, { "content-type": "application/json", "x-asmau-limit": String(limit), "x-asmau-ref": await supportRef(m[1]) });
       }
       if (req.method === "DELETE") {
@@ -337,8 +340,8 @@ async function handle(req, env, ctx) {
       const len = parseInt(req.headers.get("content-length") || "0", 10);
       if (!len || len > MAX) return reply("too large or empty", 413);
       // replacing a recording only counts the difference, so redoing one never fills the space
-      const limit = await limitFor(env, m[1]);
-      const used = await usage(env, prefix, prefix + name);
+      const { used, early } = await usage(env, prefix, prefix + name);
+      const limit = await limitFor(env, m[1], early);
       if (used + len > limit) return reply(JSON.stringify({ error: "full", used, limit }), 413, { "content-type": "application/json", "x-asmau-limit": String(limit) });
       await env.CLIPS.put(prefix + name, req.body);   // the old copy is replaced only once this one is stored
       return reply("ok", 201);

@@ -1,5 +1,5 @@
 // The Worker's clean-up of families unused for a year, against a fake bucket. (Run by run.js.)
-import { purgeInactive } from "../sync/worker.js";
+import worker, { purgeInactive } from "../sync/worker.js";
 
 const DAY = 86400000, now = Date.UTC(2027, 10, 12), id = (c) => c.repeat(64);
 const store = new Map();
@@ -31,5 +31,26 @@ check(!left.some((k) => k.includes("a…") || k.includes("d…")), "everything o
 check(left.includes("b…/yusuf:c1-a") && left.includes("c…/yusuf:c1-a"), "families used within the year are kept, even with old files");
 check(left.includes("media/abc/def.webp"), "files that are not a family's are never touched");
 check(!store.has("_state/purge-cursor"), "the saved place is cleared once a pass is finished");
+// ---- how much space a family has: 10 MB, more if the owner gave it, 25 MB if they were here before it was lowered
+{
+  const MB = 1048576, files = new Map(), yes = { limit: async () => ({ success: true }) };
+  const file = (key, size, when, text) => files.set(key, { key, size, uploaded: new Date(when), text: text || "" });
+  const E = { PER_FAMILY: yes, PER_IP: yes, NEW_FAMILY: yes, CLIPS: {
+    async list({ prefix = "" }) { return { objects: [...files.values()].filter((o) => o.key.startsWith(prefix)), truncated: false }; },
+    async get(k) { const o = files.get(k); return o ? { text: async () => o.text } : null; },
+    async head(k) { return files.get(k) || null; },
+    async put(k, v) { file(k, 1, Date.UTC(2027, 0, 5), typeof v === "string" ? v : ""); } } };
+  const ask = (f, o = {}) => worker.fetch(new Request("https://x.dev/v1/" + f + "/" + (o.name || ""), { method: o.method || "GET", body: o.size ? "x" : undefined, headers: o.size ? { "content-length": String(o.size) } : {} }), E, {});
+  const fresh = id("1"), early = id("2"), friend = id("3"), jan = Date.UTC(2027, 0, 4);
+  file(fresh + "/yusuf:a", 9 * MB, jan); file(early + "/yusuf:a", 9 * MB, Date.UTC(2026, 10, 20)); file(friend + "/yusuf:a", 9 * MB, jan);
+  const limit = async (f) => parseInt((await ask(f)).headers.get("x-asmau-limit"), 10) / MB;
+  check((await limit(fresh)) === 10, "a new family has 10 MB");
+  check((await limit(early)) === 25, "a family from before the change keeps 25 MB");
+  const ref = (await ask(friend)).headers.get("x-asmau-ref");
+  file("_space/" + ref, 3, jan, "100\n");
+  check((await limit(friend)) === 100 && (await limit(fresh)) === 10, "space given to one reference raises that family only: " + ref);
+  const put = async (f) => (await ask(f, { method: "PUT", name: "yusuf:b", size: 2 * MB })).status;
+  check((await put(fresh)) === 413 && (await put(early)) === 201 && (await put(friend)) === 201, "and that is what uploads go by");
+}
 console.log(bad ? "  → worker clean-up: " + bad + " failed" : "  → worker clean-up: all passed");
 process.exit(bad ? 1 : 0);

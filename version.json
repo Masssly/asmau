@@ -1,11 +1,18 @@
 {
-  "version": "2026.12.10",
+  "version": "2026.12.11",
   "date": "2026-12-14",
-  "buildId": "7ebcc9b1984f",
+  "buildId": "b91281eb9a34",
   "notes": [
-    "Typing a family code is easier: the dashes between the letters appear by themselves"
+    "Online space for recordings is now 10 MB for new families, about 20 minutes; families who already use it keep 25 MB"
   ],
   "history": [
+    {
+      "version": "2026.12.11",
+      "date": "2026-12-14",
+      "notes": [
+        "Online space for recordings is now 10 MB for new families, about 20 minutes; families who already use it keep 25 MB"
+      ]
+    },
     {
       "version": "2026.12.10",
       "date": "2026-12-14",

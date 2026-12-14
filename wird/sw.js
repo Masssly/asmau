@@ -6,8 +6,8 @@
 //
 // VERSION and FILES are filled in after the build (scripts/stamp-sw.ts): the whole site is saved at the
 // first visit. The reader's recordings are not files of the site: Asmau's recorder keeps them.
-const VERSION = "8ce6a04dbc";
-const FILES = ["about/","apple-touch-icon.png","assets/Legend-B-8jscUp.js","assets/PageShell-BmtqO_2p.js","assets/StatusBadge-Dq7agEat.js","assets/_lang-DZXL_OUj.js","assets/about-C7Ni8VUO.js","assets/chevron-left-BTUfv6v0.js","assets/createLucideIcon-CiYdGqtR.js","assets/index-B8-U-r_O.js","assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2","assets/inter-latin-wght-normal-Dx4kXJAl.woff2","assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2","assets/routes-Br2s3DsK.js","assets/sources-Bn8WLuVU.js","assets/styles-DWCjItwC.css","dag/","de/","en/","favicon.ico","fonts/Amiri-Bold.ttf","fonts/Amiri-Regular.ttf","fonts/hafs.18.ttf","ha/","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-192.png","icons/icon-maskable-512.png","","site.webmanifest","sources/"];
+const VERSION = "3d92cfdd68";
+const FILES = ["about/","apple-touch-icon.png","assets/Legend-Bvg7U9-3.js","assets/PageShell-DFLEHYC-.js","assets/StatusBadge-YIanEZ03.js","assets/_lang-CbhvmJ7b.js","assets/about-D057LdyQ.js","assets/chevron-left-XpG97UhD.js","assets/createLucideIcon-BWnYTa0O.js","assets/index-DZ-iMHa4.js","assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2","assets/inter-latin-wght-normal-Dx4kXJAl.woff2","assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2","assets/routes-6PMbmSfA.js","assets/sources-bYdzE6H9.js","assets/styles-DWCjItwC.css","dag/","de/","en/","favicon.ico","fonts/Amiri-Bold.ttf","fonts/Amiri-Regular.ttf","fonts/hafs.18.ttf","ha/","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-192.png","icons/icon-maskable-512.png","","site.webmanifest","sources/"];
 
 const SHELL = `wird-shell-${VERSION}`;
 const SHARED = "wird-shared";

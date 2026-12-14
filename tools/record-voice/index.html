@@ -392,7 +392,7 @@
     var u = S.usage(), el = $("syncUsage");
     if (!u || !S.code()) { el.textContent = ""; return; }
     var mb = function (b) { return (b / 1048576).toFixed(1); };
-    el.textContent = "Online space used: " + mb(u.used) + " MB" + (u.limit ? " of " + mb(u.limit) + " MB" : "") + ".";
+    el.textContent = "Online space used: " + mb(u.used) + " MB" + (u.limit ? " of " + mb(u.limit) + " MB" : "") + "." + (u.ref ? " Support reference: " + u.ref : "");
     // offer the donation note once more than three quarters is used, or when an upload was refused
     $("syncSupport").hidden = !(u.ref && ((u.limit && u.used > 0.75 * u.limit) || window.__asmauFull));
     if (u.ref) $("syncRef").textContent = u.ref;

@@ -1,1 +1,0 @@
-import{b as e}from"./index-DZ-iMHa4.js";var t=e();function n({status:e}){return e===`draft`?(0,t.jsx)(`span`,{className:`inline-flex items-center rounded-full bg-sun px-2 py-0.5 text-[0.68rem] font-semibold text-sun-foreground`,children:`Draft`}):null}export{n as t};

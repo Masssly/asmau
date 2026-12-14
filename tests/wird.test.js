@@ -50,8 +50,12 @@ module.exports = async function () {
   const bar = p.getByRole("group", { name: "Your recording" });
   T.check(/Your voice/.test(await bar.textContent()), "the reader's own recording is played");
   await p.waitForTimeout(400); await shot(p, "4-playing");
+  for (const n of [1, 2, 3]) await bar.getByText(new RegExp(n + " of 3")).waitFor({ timeout: 8000 });
   await bar.waitFor({ state: "detached", timeout: 8000 });
-  T.check(true, "one line plays once and stops");
+  T.check(true, "a line said three times plays three times, and stops");
+  await p.locator("#bika-asbahna").getByRole("button", { name: "Play your recording" }).click();
+  T.check(!/ of /.test(await bar.textContent()), "a line said once plays once");
+  await bar.waitFor({ state: "detached", timeout: 8000 });
   await p.getByRole("button", { name: "Listen", exact: true }).first().click();
   const now = () => bar.textContent();
   T.check(/1 of 3/.test(await now()), "listening repeats a line as often as it is said");
@@ -76,17 +80,19 @@ module.exports = async function () {
   // back with a language chosen before
   await p.goto(U, { waitUntil: "networkidle" });
   T.check(await p.getByRole("link", { name: /Read this (morning|evening)’s wird · English/ }).isVisible(), "the home page offers to go on in the language read last");
-  for (const l of ["dag", "de", "ha", "about", "sources"]) { const r = await p.goto(U + l + "/", { waitUntil: "networkidle" }); if (r.status() !== 200) errs.push(l + " " + r.status()); }
+  for (const l of ["dag", "de", "ha", "about", "sources", "recordings"]) { const r = await p.goto(U + l + "/", { waitUntil: "networkidle" }); if (r.status() !== 200) errs.push(l + " " + r.status()); }
   // a second device, with the family code typed into the wird itself
   const B = await browser.newContext({ ...phone, serviceWorkers: "block" }); await useFakeWorker(B, REAL, fake.url);
   const pb = await B.newPage(); pb.on("pageerror", (e) => errs.push(e.message));
   await pb.goto(U + "en/", { waitUntil: "networkidle" }); await pb.getByRole("button", { name: "Record your voice" }).waitFor(); await morning(pb);
   await pb.getByRole("button", { name: "Reading settings" }).click(); await pb.waitForTimeout(700);
+  T.check(!(await pb.locator("[role=dialog] input").count()), "nothing is typed in the pull-up sheet: an iPhone's keyboard pushes it around");
+  await pb.getByRole("link", { name: "Family code and other devices" }).click(); await pb.getByLabel("Family code").waitFor();
   await pb.getByLabel("Family code").pressSequentially("abcdefghjklmnpqr");
   T.check((await pb.getByLabel("Family code").inputValue()) === "ABCD-EFGH-JKLM-NPQR", "the dashes of a family code write themselves");
   await pb.getByLabel("Family code").scrollIntoViewIfNeeded(); await shot(pb, "7-code");
   await pb.getByRole("button", { name: "Use code" }).click(); await pb.getByText(/Done\. Sent 0, received 1/).waitFor({ timeout: 20000 });
-  await pb.keyboard.press("Escape"); await pb.waitForTimeout(500);
+  await pb.getByRole("link", { name: "Back" }).click(); await pb.getByRole("button", { name: "Record your voice" }).waitFor(); await morning(pb);
   await pb.locator("#bika-asbahna").getByRole("button", { name: "Play your recording" }).waitFor({ timeout: 8000 }); T.check(true, "with the family code the recordings arrive on another device");
   await B.close(); await A.close();
 

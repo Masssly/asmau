@@ -1,0 +1,1 @@
+import{b as e}from"./index-DdegO8TX.js";import{t}from"./createLucideIcon-B78J3FQM.js";var n=t(`chevron-right`,[[`path`,{d:`m9 18 6-6-6-6`,key:`mthhwq`}]]),r=e();function i({status:e}){return e===`draft`?(0,r.jsx)(`span`,{className:`inline-flex items-center rounded-full bg-sun px-2 py-0.5 text-[0.68rem] font-semibold text-sun-foreground`,children:`Draft`}):null}export{n,i as t};

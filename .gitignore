@@ -35,3 +35,5 @@ scripts/social/out/
 tests/.last-full
 
 .wrangler/
+tests/node_modules/
+tests/package-lock.json

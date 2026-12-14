@@ -6,8 +6,8 @@
 //
 // VERSION and FILES are filled in after the build (scripts/stamp-sw.ts): the whole site is saved at the
 // first visit. The reader's recordings are not files of the site: Asmau's recorder keeps them.
-const VERSION = "1a25a129b6";
-const FILES = ["about/","apple-touch-icon.png","assets/Legend-C5s-eVVp.js","assets/PageShell-BRnHF9Xo.js","assets/StatusBadge-ba7HVcm0.js","assets/_lang-CWXcVfyJ.js","assets/about-CuAeVNpg.js","assets/chevron-left-BObr_z3t.js","assets/createLucideIcon-B78J3FQM.js","assets/index-DdegO8TX.js","assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2","assets/inter-latin-wght-normal-Dx4kXJAl.woff2","assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2","assets/recordings-DFPpVY9f.js","assets/routes-ouTmWjLv.js","assets/sources-RJOV6OSA.js","assets/styles-DWCjItwC.css","assets/voice-CXORNHRd.js","dag/","de/","en/","favicon.ico","fonts/Amiri-Bold.ttf","fonts/Amiri-Regular.ttf","fonts/hafs.18.ttf","ha/","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-192.png","icons/icon-maskable-512.png","","recordings/","site.webmanifest","sources/"];
+const VERSION = "1f0d80604f";
+const FILES = ["about/","apple-touch-icon.png","assets/Legend-CaySZUTX.js","assets/LineText-_Yy8nfH0.js","assets/PageShell-4C08wOgk.js","assets/StatusBadge-CosJMiX8.js","assets/_lang-CD39UWUj.js","assets/about-CDn40ZlQ.js","assets/chevron-left-DwUU8c3b.js","assets/createLucideIcon-i_oVxbvg.js","assets/index-CGHMxz9v.js","assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2","assets/inter-latin-wght-normal-Dx4kXJAl.woff2","assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2","assets/print-CBPNNMmO.js","assets/recordings-DZ4Uy-vp.js","assets/routes-CI2chm0n.js","assets/sources-Bp2y70_Q.js","assets/styles-CanBa-mT.css","assets/voice-B7EQER24.js","dag/","de/","en/","favicon.ico","fonts/Amiri-Bold.ttf","fonts/Amiri-Regular.ttf","fonts/hafs.18.ttf","ha/","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-192.png","icons/icon-maskable-512.png","","print/","recordings/","site.webmanifest","sources/"];
 
 const SHELL = `wird-shell-${VERSION}`;
 const SHARED = "wird-shared";

@@ -1,11 +1,18 @@
 {
-  "version": "2026.12.12",
+  "version": "2026.12.13",
   "date": "2026-12-14",
-  "buildId": "86070d03aa18",
+  "buildId": "b131fd00c4a0",
   "notes": [
-    "Fixes for al-Wird al-Laṭīf on iPhones"
+    "al-Wird al-Laṭīf: one line at a time, easier recording, and a page to print it"
   ],
   "history": [
+    {
+      "version": "2026.12.13",
+      "date": "2026-12-14",
+      "notes": [
+        "al-Wird al-Laṭīf: one line at a time, easier recording, and a page to print it"
+      ]
+    },
     {
       "version": "2026.12.12",
       "date": "2026-12-14",

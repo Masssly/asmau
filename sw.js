@@ -17,20 +17,20 @@
 */
 
 // BEGIN GENERATED
-const RELEASE = "2026.12.12";
-const BUILD = "86070d03aa18";
+const RELEASE = "2026.12.13";
+const BUILD = "b131fd00c4a0";
 // pack: [fingerprint of packs/<pack>.json, bytes, files]
 const PACKS = {
   "abdullah-quilliam":["257759b2cf",442,1],
   "adam":["22f80002d5",2715413,55],
   "adam@m":["a617f3f408",4026446,147],
   "adam@w":["217fc43e27",4316508,147],
-  "core":["8eb108aa3b",1192650,48],
-  "core@de":["83d96cd97a",716099,25],
-  "core@fr":["ed826e8c56",732985,25],
-  "core@id":["8ad8683815",714700,25],
-  "core@ms":["b62cf298bd",728129,25],
-  "core@tr":["2dfcbd4d0a",701221,25],
+  "core":["49277273bc",1192880,48],
+  "core@de":["bf759c599d",716276,25],
+  "core@fr":["53f6c1bfdc",733178,25],
+  "core@id":["857e3d6aed",714889,25],
+  "core@ms":["a4ec530ab5",728318,25],
+  "core@tr":["7cbeb24a71",701392,25],
   "count-the-crescents":["86d99562d7",83123,5],
   "count-the-crescents@m":["76410cb722",587647,52],
   "count-the-crescents@w":["238f9dbdf7",584828,52],

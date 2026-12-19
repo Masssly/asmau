@@ -10,17 +10,27 @@ spelling. Never post a picture of the Prophet ﷺ (there are none) and never a c
 Parents, grandparents, teachers and mosques: not children. Children play on asmau.org; the accounts are for the
 grown-ups who choose what children play.
 
-## Accounts (decided 18 November 2026)
+## Accounts (decided 18 November 2026; updated 19 December 2026)
+
+The links on the site (the footer row and asmau.org/follow.html) are made from `brand/socials.json`: a new channel is one
+line there, then `python3 scripts/socials.py`. Only list a channel there once its account is live.
 
 | Platform | Why | Name | Sign-up email |
 |---|---|---|---|
-| Instagram | parents, short posts and reels | Asmau, @asmaugames (on the site since 12 December 2026) | hello@asmau.org |
-| Facebook Page | parents and grandparents in West Africa, mosque groups | Asmau | (a Page under the owner's own Facebook) |
-| YouTube | story trailers, the soundtrack | Asmau | (a brand channel under a Google account) |
+| Instagram | parents, short posts and reels | Asmau, @asmaugames (on the site since 12 December 2026); joins Metricool once it is a Creator account | hello@asmau.org |
+| YouTube | story trailers, the soundtrack | Asmau, @asmaugames | (a brand channel under a Google account) |
 | TikTok | short clips of the games | Asmau, @asmaugames (on the site since 20 November 2026) | hello@asmau.org |
-| WhatsApp Channel | the way families in Ghana, Nigeria and Indonesia share | Asmau | the owner's WhatsApp |
+| Pinterest | parents saving ideas: pictures from the stories, later printable colouring and activity sheets | Asmau, asmaugames (business account, made 19 December 2026; imprint: asmau.org/impressum.html) | (made by the owner) |
+| Bluesky | short news for parents, teachers and scholars | Asmau, @asmaugames.bsky.social (made 19 December 2026) | (made by the owner) |
 | LinkedIn Page | funders, partners, schools | Asmau | (a Page under the owner's LinkedIn) |
-| X | optional, for press and scholars | Asmau | hello@asmau.org |
+| Facebook Page | parents and grandparents in West Africa, mosque groups | **parked 19 December 2026** (owner) | |
+| WhatsApp Channel | the way families in Ghana, Nigeria and Indonesia share | **parked 19 December 2026** (owner: no spare phone) | |
+| Telegram channel | families who share news there | **parked 19 December 2026** (owner: no spare phone) | |
+| X | press and scholars | **skipped** (19 December 2026) | |
+
+Parked and skipped channels are not listed on the site and get no posts until the owner says so.
+"asmau" was taken on Pinterest and Bluesky, so both are asmaugames. Metricool (one brand) has TikTok, YouTube, Pinterest
+and Bluesky; Instagram follows once it is a Creator account.
 
 Handle, the same everywhere if free, in this order of choice: `asmau`, `asmau.org`, `asmaugames`, `playasmau`.
 (X allows no dot; YouTube handles start with @.) Link on every profile: `https://asmau.org`.
@@ -39,8 +49,11 @@ Free Islamic story games for curious kids. No ads, no account, ever. asmau.org
 **Bio (150 characters, Instagram):**
 Free Islamic story games for curious kids 🌙 Prophets and great Muslims, told whole, with sources. No ads, no account, ever.
 
-**X (160 characters):**
+**X (160 characters; X is skipped, the text is kept for Bluesky):**
 Free Islamic story games for curious kids: the prophets and great Muslims, told whole, with their sources. No adverts, no account, nothing to buy. Ever.
+
+**Bluesky bio (256 characters):**
+Free Islamic story games for curious kids: the prophets and great Muslims, told whole, with their sources. No adverts, no account, nothing to buy. Ever. Play at asmau.org
 
 **LinkedIn tagline (120 characters):**
 Free Islamic story games for children: whole stories, open sources, a parent's own voice. Free for ever.
@@ -73,3 +86,10 @@ Play at https://asmau.org
 | post-09-offline.png | Low data? Download a game once and play it anywhere: on a journey, in the village, on the plane. Free at asmau.org |
 
 Hashtags (at most five, at the end): #IslamicKids #MuslimParents #ProphetStories #IslamicEducation #MuslimKids
+
+## Later (ideas, not done)
+
+- **Bluesky handle `@asmau.org`** instead of @asmaugames.bsky.social: Bluesky shows the domain as the name once asmau.org
+  has a DNS TXT record `_atproto.asmau.org` with the value Bluesky gives (Settings → Account → Handle → "I have my own
+  domain"). It is a DNS change on asmau.org, so the owner decides first. Afterwards the old handle no longer
+  works: change the Bluesky line in `brand/socials.json` and the profile links the same day.

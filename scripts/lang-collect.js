@@ -32,7 +32,7 @@ function serve() {
   const man = JSON.parse(fs.readFileSync(path.join(L.ROOT, "manifest.json"), "utf8"));
   const slugs = [].concat(...(man.sections || []).map((s) => s.games || []));
   const playable = slugs.filter((g) => fs.existsSync(path.join(L.ROOT, "games", g, "index.html")));
-  const pages = ["index.html", "privacy.html", "reset.html", "guide.html?g=yusuf",
+  const pages = ["index.html", "privacy.html", "reset.html", "follow.html", "guide.html?g=yusuf",
     "tools/record-voice/index.html", "tools/record-voice/story.html?g=yusuf", "tools/record-voice/join.html"]
     .concat(playable.map((g) => "games/" + g + "/index.html"));
   const server = await serve(), base = "http://127.0.0.1:" + server.address().port + "/";

@@ -23,7 +23,7 @@ const MADE = [/^sw\.js$/, /^version\.json$/, /^packs\//, /^games\/index\.json$/,
 const QUIET = [/^(?!games\/[^/]+\/parents\/).*\.md$/, /^scripts\//, /^brand\//, /^\.github\//, /^\.gitignore$/, /^android\//, /^LICENSE/];
 // the rest: [pattern, test groups]
 const RULES = [
-  [/^(index|privacy|reset)\.html$|^manifest\.json$|^app\.webmanifest$|^icons\//, ["landing", "lang", "gate", "voice", "sound"]],
+  [/^(index|privacy|reset|follow)\.html$|^manifest\.json$|^app\.webmanifest$|^icons\//, ["landing", "lang", "gate", "voice", "sound"]],
   [/^lang\//, ["lang", "landing"]],
   [/^shared\/gate\.js$/, ["gate"]],
   [/^shared\/sync\.js$|^sync\//, ["sync", "record", "migrate", "move", "worker", "wird"]],

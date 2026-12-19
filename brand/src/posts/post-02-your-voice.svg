@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <!-- Asmau launch post 2 (your own voice): picture (approved by the owner 19.12.2026).
+       Made by hand-written SVG, rules in brand/src/posts/render.sh. No people. -->
+  <defs>
+    <style>
+      @font-face { font-family: 'Baloo 2'; font-weight: 600 800; src: url(parts/baloo2-latin.woff2) format('woff2'); }
+      @font-face { font-family: 'Mada'; font-weight: 400 700; src: url(parts/mada-latin.woff2) format('woff2'); }
+    </style>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2d5e"/>
+      <stop offset="0.82" stop-color="#0c1530"/>
+    </linearGradient>
+    <clipPath id="panel"><rect x="64" y="340" width="952" height="600" rx="28"/></clipPath>
+  </defs>
+
+  <!-- background -->
+  <rect width="1080" height="1350" fill="url(#night)"/>
+
+  <!-- kicker + heading -->
+  <text x="64" y="112" font-family="'Baloo 2'" font-weight="800" font-size="30" letter-spacing="4" fill="#f0b84b">ONLY ON ASMAU</text>
+  <text font-family="'Baloo 2'" font-weight="800" font-size="80" fill="#fdf6e8">
+    <tspan x="64" y="210">Read the stories in</tspan>
+    <tspan x="64" y="295">your own voice</tspan>
+  </text>
+
+  <!-- the picture panel: a quiet room in the evening -->
+  <g clip-path="url(#panel)">
+    <rect x="64" y="340" width="952" height="600" fill="#15244a"/>
+
+    <!-- arched window with the night outside -->
+    <path d="M120 700 V500 A120 120 0 0 1 360 500 V700 Z" fill="#24386e"/>
+    <path d="M140 690 V505 A100 100 0 0 1 340 505 V690 Z" fill="#0c1530"/>
+    <!-- crescent moon -->
+    <circle cx="275" cy="480" r="38" fill="#f0b84b"/>
+    <circle cx="292" cy="468" r="33" fill="#0c1530"/>
+    <!-- stars -->
+    <circle cx="190" cy="470" r="5" fill="#fdf6e8"/>
+    <circle cx="215" cy="560" r="4" fill="#fdf6e8"/>
+    <circle cx="300" cy="600" r="5" fill="#f0b84b"/>
+    <circle cx="170" cy="630" r="3.5" fill="#fdf6e8"/>
+    <circle cx="250" cy="420" r="3" fill="#fdf6e8"/>
+    <!-- window sill -->
+    <rect x="108" y="690" width="264" height="18" rx="6" fill="#2e4583"/>
+
+    <!-- hanging lamp -->
+    <rect x="677" y="340" width="6" height="70" fill="#2e4583"/>
+    <circle cx="680" cy="440" r="95" fill="#f0b84b" opacity="0.10"/>
+    <path d="M630 445 A50 42 0 0 1 730 445 Z" fill="#f0b84b"/>
+    <rect x="662" y="445" width="36" height="12" rx="6" fill="#c98f2b"/>
+
+    <!-- low table -->
+    <rect x="64" y="805" width="952" height="26" fill="#c98f2b"/>
+    <rect x="64" y="831" width="952" height="120" fill="#a86f12"/>
+
+    <!-- plant under the window -->
+    <ellipse cx="170" cy="735" rx="22" ry="48" fill="#5fb3a0" transform="rotate(-28 170 735)"/>
+    <ellipse cx="205" cy="722" rx="22" ry="56" fill="#3d8a79"/>
+    <ellipse cx="240" cy="738" rx="22" ry="48" fill="#5fb3a0" transform="rotate(28 240 738)"/>
+    <path d="M160 765 H250 L238 805 H172 Z" fill="#fdf6e8"/>
+
+    <!-- the parent's phone, recording -->
+    <path d="M470 805 L500 760 H560 L590 805 Z" fill="#a86f12"/>
+    <rect x="445" y="520" width="170" height="290" rx="26" fill="#fdf6e8"/>
+    <rect x="457" y="538" width="146" height="254" rx="16" fill="#0c1530"/>
+    <!-- a story page on the screen -->
+    <rect x="473" y="558" width="114" height="10" rx="5" fill="#fdf6e8" opacity="0.55"/>
+    <rect x="473" y="578" width="90" height="10" rx="5" fill="#fdf6e8" opacity="0.55"/>
+    <rect x="473" y="598" width="104" height="10" rx="5" fill="#fdf6e8" opacity="0.55"/>
+    <!-- record button with a microphone -->
+    <circle cx="530" cy="700" r="48" fill="#f0b84b"/>
+    <rect x="518" y="672" width="24" height="40" rx="12" fill="#0c1530"/>
+    <path d="M508 700 A22 22 0 0 0 552 700" fill="none" stroke="#0c1530" stroke-width="6" stroke-linecap="round"/>
+    <rect x="527" y="722" width="6" height="12" fill="#0c1530"/>
+    <rect x="516" y="732" width="28" height="6" rx="3" fill="#0c1530"/>
+
+    <!-- sound travelling to the family's other devices -->
+    <g fill="none" stroke="#5fb3a0" stroke-width="10" stroke-linecap="round">
+      <path d="M640 630 A40 40 0 0 1 640 690"/>
+      <path d="M665 605 A70 70 0 0 1 665 715" opacity="0.75"/>
+      <path d="M690 580 A100 100 0 0 1 690 740" opacity="0.5"/>
+    </g>
+
+    <!-- tablet -->
+    <path d="M800 805 L820 775 H900 L920 805 Z" fill="#a86f12"/>
+    <rect x="745" y="585" width="230" height="200" rx="22" fill="#fdf6e8"/>
+    <rect x="759" y="599" width="202" height="172" rx="12" fill="#0c1530"/>
+    <!-- a little scene on the tablet: hills, moon, speaker -->
+    <circle cx="920" cy="635" r="16" fill="#f0b84b"/>
+    <circle cx="928" cy="629" r="14" fill="#0c1530"/>
+    <path d="M759 771 V720 Q810 680 860 715 Q910 690 961 712 V771 Z" fill="#3d8a79"/>
+    <path d="M790 640 H805 L825 622 V672 L805 654 H790 Z" fill="#fdf6e8"/>
+    <path d="M837 635 A16 16 0 0 1 837 659" fill="none" stroke="#fdf6e8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M848 625 A30 30 0 0 1 848 669" fill="none" stroke="#fdf6e8" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- body text -->
+  <text font-family="Mada" font-size="40" fill="#fdf6e8" opacity="0.88">
+    <tspan x="64" y="1020">Record each page once, in any language.</tspan>
+    <tspan x="64" y="1072">Your child hears you on every phone</tspan>
+    <tspan x="64" y="1124">and tablet in the family.</tspan>
+  </text>
+
+  <!-- footer: the Asmau lockup (unchanged) and the address -->
+  <image x="44" y="1170" width="400" height="120" href="parts/lockup-dark.svg"/>
+  <text x="1016" y="1252" text-anchor="end" font-family="'Baloo 2'" font-weight="800" font-size="46" fill="#f0b84b">asmau.org</text>
+</svg>

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <!-- Asmau launch post 3 (sources for parents): picture in the same style as post 2.
+       Made by hand-written SVG, rules in brand/src/posts/render.sh. No people, no calligraphy. -->
+  <defs>
+    <style>
+      @font-face { font-family: 'Baloo 2'; font-weight: 600 800; src: url(parts/baloo2-latin.woff2) format('woff2'); }
+      @font-face { font-family: 'Mada'; font-weight: 400 700; src: url(parts/mada-latin.woff2) format('woff2'); }
+    </style>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2d5e"/>
+      <stop offset="0.82" stop-color="#0c1530"/>
+    </linearGradient>
+    <clipPath id="panel"><rect x="64" y="340" width="952" height="600" rx="28"/></clipPath>
+  </defs>
+
+  <!-- background -->
+  <rect width="1080" height="1350" fill="url(#night)"/>
+
+  <!-- kicker + heading -->
+  <text x="64" y="112" font-family="'Baloo 2'" font-weight="800" font-size="30" letter-spacing="4" fill="#f0b84b">FOR PARENTS</text>
+  <text font-family="'Baloo 2'" font-weight="800" font-size="80" fill="#fdf6e8">
+    <tspan x="64" y="210">Every chapter tied</tspan>
+    <tspan x="64" y="295">to its verses</tspan>
+  </text>
+
+  <!-- the picture panel: a reading table in the evening -->
+  <g clip-path="url(#panel)">
+    <rect x="64" y="340" width="952" height="600" fill="#15244a"/>
+
+    <!-- wall shelf with books (left) -->
+    <rect x="64" y="520" width="250" height="16" rx="4" fill="#2e4583"/>
+    <rect x="96"  y="430" width="30" height="90" rx="5" fill="#f0b84b"/>
+    <rect x="130" y="445" width="26" height="75" rx="5" fill="#5fb3a0"/>
+    <rect x="160" y="420" width="34" height="100" rx="5" fill="#fdf6e8"/>
+    <rect x="198" y="440" width="26" height="80" rx="5" fill="#c98f2b"/>
+    <rect x="236" y="436" width="28" height="86" rx="5" fill="#3d8a79" transform="rotate(14 250 520)"/>
+    <!-- a small star by the shelf -->
+    <circle cx="150" cy="390" r="4" fill="#fdf6e8"/>
+    <circle cx="260" cy="400" r="3" fill="#f0b84b"/>
+
+    <!-- hanging lamp over the book -->
+    <rect x="537" y="340" width="6" height="56" fill="#2e4583"/>
+    <circle cx="540" cy="430" r="110" fill="#f0b84b" opacity="0.10"/>
+    <path d="M490 432 A50 42 0 0 1 590 432 Z" fill="#f0b84b"/>
+    <rect x="522" y="432" width="36" height="12" rx="6" fill="#c98f2b"/>
+
+    <!-- low table -->
+    <rect x="64" y="805" width="952" height="26" fill="#c98f2b"/>
+    <rect x="64" y="831" width="952" height="120" fill="#a86f12"/>
+
+    <!-- small stack of books and an ink pot (left, on the table) -->
+    <rect x="96"  y="775" width="170" height="30" rx="6" fill="#5fb3a0"/>
+    <rect x="108" y="747" width="150" height="28" rx="6" fill="#fdf6e8"/>
+    <rect x="100" y="721" width="160" height="26" rx="6" fill="#f0b84b"/>
+    <path d="M285 805 V778 Q285 762 300 762 H322 Q337 762 337 778 V805 Z" fill="#2e4583"/>
+    <rect x="298" y="750" width="26" height="14" rx="4" fill="#2e4583"/>
+    <rect x="314" y="690" width="8" height="78" rx="4" fill="#fdf6e8" transform="rotate(16 318 768)"/>
+
+    <!-- wooden book stand (crossed boards) with the open book -->
+    <g fill="#c98f2b">
+      <rect x="452" y="640" width="22" height="200" rx="8" transform="rotate(-38 463 740)"/>
+      <rect x="606" y="640" width="22" height="200" rx="8" transform="rotate(38 617 740)"/>
+    </g>
+    <!-- cover -->
+    <path d="M540 610 L360 585 V735 L540 762 L720 735 V585 Z" fill="#a86f12"/>
+    <!-- pages -->
+    <path d="M540 606 Q460 580 372 590 V724 Q460 716 540 748 Z" fill="#fdf6e8"/>
+    <path d="M540 606 Q620 580 708 590 V724 Q620 716 540 748 Z" fill="#fdf6e8"/>
+    <!-- lines of text (plain bars, no letters) -->
+    <g fill="#15244a" opacity="0.35">
+      <rect x="398" y="616" width="118" height="8" rx="4"/>
+      <rect x="398" y="636" width="104" height="8" rx="4"/>
+      <rect x="398" y="656" width="118" height="8" rx="4"/>
+      <rect x="398" y="676" width="90"  height="8" rx="4"/>
+      <rect x="564" y="616" width="118" height="8" rx="4"/>
+      <rect x="564" y="636" width="118" height="8" rx="4"/>
+      <rect x="564" y="656" width="96"  height="8" rx="4"/>
+    </g>
+    <!-- a gold mark beside a verse -->
+    <circle cx="640" cy="694" r="12" fill="#f0b84b"/>
+    <!-- ribbon bookmark -->
+    <path d="M534 748 L534 800 L542 790 L550 800 L550 752 Z" fill="#5fb3a0"/>
+
+    <!-- tablet with the parent's note and two source tags (right) -->
+    <path d="M850 805 L870 775 H930 L950 805 Z" fill="#a86f12"/>
+    <rect x="770" y="545" width="230" height="240" rx="22" fill="#fdf6e8"/>
+    <rect x="784" y="559" width="202" height="212" rx="12" fill="#0c1530"/>
+    <g fill="#fdf6e8" opacity="0.55">
+      <rect x="802" y="578" width="150" height="9" rx="4.5"/>
+      <rect x="802" y="596" width="120" height="9" rx="4.5"/>
+    </g>
+    <!-- the note card -->
+    <rect x="802" y="620" width="166" height="82" rx="12" fill="#f0b84b"/>
+    <g fill="#0c1530" opacity="0.6">
+      <rect x="816" y="638" width="120" height="8" rx="4"/>
+      <rect x="816" y="656" width="138" height="8" rx="4"/>
+      <rect x="816" y="674" width="96"  height="8" rx="4"/>
+    </g>
+    <!-- two sources side by side -->
+    <rect x="802" y="718" width="78" height="34" rx="17" fill="#5fb3a0"/>
+    <rect x="890" y="718" width="78" height="34" rx="17" fill="#fdf6e8"/>
+  </g>
+
+  <!-- body text -->
+  <text font-family="Mada" font-size="40" fill="#fdf6e8" opacity="0.88">
+    <tspan x="64" y="1020">The commentary and hadith are named,</tspan>
+    <tspan x="64" y="1072">Sunni and Shia sources side by side,</tspan>
+    <tspan x="64" y="1124">and a note for you on every page.</tspan>
+  </text>
+
+  <!-- footer: the Asmau lockup (unchanged) and the address -->
+  <image x="44" y="1170" width="400" height="120" href="parts/lockup-dark.svg"/>
+  <text x="1016" y="1252" text-anchor="end" font-family="'Baloo 2'" font-weight="800" font-size="46" fill="#f0b84b">asmau.org</text>
+</svg>

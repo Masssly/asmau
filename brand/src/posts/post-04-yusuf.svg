@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <!-- Asmau launch post 4 (Yusuf): picture in the same style as post 2.
+       The dream (sun, moon and eleven stars, Surah Yusuf 12:4) over the desert, and the well.
+       Made by hand-written SVG, rules in brand/src/posts/render.sh. No people. -->
+  <defs>
+    <style>
+      @font-face { font-family: 'Baloo 2'; font-weight: 600 800; src: url(parts/baloo2-latin.woff2) format('woff2'); }
+      @font-face { font-family: 'Mada'; font-weight: 400 700; src: url(parts/mada-latin.woff2) format('woff2'); }
+    </style>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2d5e"/>
+      <stop offset="0.82" stop-color="#0c1530"/>
+    </linearGradient>
+    <clipPath id="panel"><rect x="64" y="250" width="952" height="660" rx="28"/></clipPath>
+    <!-- a four-pointed star, size 1 = 20 px across -->
+    <path id="st" d="M0 -10 Q0 0 10 0 Q0 0 0 10 Q0 0 -10 0 Q0 0 0 -10 Z"/>
+  </defs>
+
+  <!-- background -->
+  <rect width="1080" height="1350" fill="url(#night)"/>
+
+  <!-- kicker + heading -->
+  <text x="64" y="112" font-family="'Baloo 2'" font-weight="800" font-size="30" letter-spacing="4" fill="#f0b84b">STORIES OF THE PROPHETS</text>
+  <text x="64" y="205" font-family="'Baloo 2'" font-weight="800" font-size="80" fill="#fdf6e8">Yusuf</text>
+
+  <!-- the picture panel: the dream sky over the desert, and the well -->
+  <g clip-path="url(#panel)">
+    <rect x="64" y="250" width="952" height="660" fill="#0c1530"/>
+
+    <!-- the sun -->
+    <g stroke="#f0b84b" stroke-width="10" stroke-linecap="round">
+      <path d="M230 292 V306 M230 454 V468 M142 380 H156 M304 380 H318"/>
+      <path d="M168 318 L178 328 M282 432 L292 442 M168 442 L178 432 M282 328 L292 318"/>
+    </g>
+    <circle cx="230" cy="380" r="58" fill="#f0b84b"/>
+    <!-- the moon -->
+    <circle cx="860" cy="370" r="50" fill="#fdf6e8"/>
+    <circle cx="882" cy="354" r="44" fill="#0c1530"/>
+
+    <!-- eleven stars -->
+    <g fill="#f0b84b">
+      <use href="#st" transform="translate(360 310) scale(1.82)"/>
+      <use href="#st" transform="translate(450 380) scale(2.34)"/>
+      <use href="#st" transform="translate(540 300) scale(1.69)"/>
+      <use href="#st" transform="translate(620 400) scale(2.08)"/>
+      <use href="#st" transform="translate(720 315) scale(1.95)"/>
+      <use href="#st" transform="translate(760 450) scale(1.56)"/>
+    </g>
+    <g fill="#fdf6e8">
+      <use href="#st" transform="translate(340 450) scale(1.56)"/>
+      <use href="#st" transform="translate(540 470) scale(1.82)"/>
+      <use href="#st" transform="translate(140 500) scale(1.43)"/>
+      <use href="#st" transform="translate(960 470) scale(1.69)"/>
+      <use href="#st" transform="translate(660 520) scale(1.43)"/>
+    </g>
+
+    <!-- far hills -->
+    <path d="M64 640 Q220 560 400 620 Q600 560 780 615 Q900 580 1016 600 V910 H64 Z" fill="#24386e"/>
+    <!-- desert sand -->
+    <path d="M64 720 Q300 660 560 705 Q800 660 1016 700 V910 H64 Z" fill="#a86f12"/>
+    <path d="M64 800 Q360 750 640 790 Q860 760 1016 785 V910 H64 Z" fill="#c98f2b"/>
+
+    <!-- palm trees (right), standing on the far sand -->
+    <path d="M858 712 Q868 640 852 560 H866 Q884 640 876 712 Z" fill="#c98f2b"/>
+    <g fill="#3d8a79">
+      <ellipse cx="822" cy="562" rx="50" ry="15" transform="rotate(20 822 562)"/>
+      <ellipse cx="898" cy="562" rx="50" ry="15" transform="rotate(-20 898 562)"/>
+    </g>
+    <g fill="#5fb3a0">
+      <ellipse cx="832" cy="545" rx="46" ry="14" transform="rotate(-25 832 545)"/>
+      <ellipse cx="890" cy="543" rx="46" ry="14" transform="rotate(25 890 543)"/>
+      <ellipse cx="860" cy="535" rx="14" ry="36"/>
+    </g>
+    <path d="M948 716 Q954 670 944 620 H954 Q966 670 962 716 Z" fill="#c98f2b"/>
+    <g fill="#5fb3a0">
+      <ellipse cx="924" cy="622" rx="34" ry="11" transform="rotate(22 924 622)"/>
+      <ellipse cx="974" cy="622" rx="34" ry="11" transform="rotate(-22 974 622)"/>
+      <ellipse cx="949" cy="610" rx="11" ry="26"/>
+    </g>
+
+    <!-- the well -->
+    <!-- posts and the beam -->
+    <rect x="388" y="600" width="16" height="190" rx="6" fill="#a86f12"/>
+    <rect x="576" y="600" width="16" height="190" rx="6" fill="#a86f12"/>
+    <rect x="372" y="592" width="236" height="18" rx="8" fill="#c98f2b"/>
+    <!-- rope and bucket -->
+    <rect x="488" y="610" width="4" height="90" fill="#fdf6e8" opacity="0.8"/>
+    <path d="M470 700 H510 L504 740 H476 Z" fill="#f0b84b"/>
+    <!-- stone ring -->
+    <path d="M360 760 V850 Q490 890 620 850 V760 Z" fill="#fdf6e8"/>
+    <g fill="#e6d7bb">
+      <rect x="372" y="785" width="70" height="22" rx="6"/>
+      <rect x="452" y="790" width="76" height="22" rx="6"/>
+      <rect x="538" y="785" width="70" height="22" rx="6"/>
+      <rect x="400" y="822" width="72" height="22" rx="6"/>
+      <rect x="484" y="826" width="76" height="22" rx="6"/>
+    </g>
+    <ellipse cx="490" cy="760" rx="130" ry="26" fill="#e6d7bb"/>
+    <ellipse cx="490" cy="760" rx="106" ry="17" fill="#0c1530"/>
+  </g>
+
+  <!-- body text -->
+  <text font-family="Mada" font-size="40" fill="#fdf6e8" opacity="0.88">
+    <tspan x="64" y="990">His whole story in thirteen chapters:</tspan>
+    <tspan x="64" y="1042">the dream, the well, the prison, the king,</tspan>
+    <tspan x="64" y="1094">and a family together again.</tspan>
+  </text>
+
+  <!-- footer: the Asmau lockup (unchanged) and the address -->
+  <image x="44" y="1170" width="400" height="120" href="parts/lockup-dark.svg"/>
+  <text x="1016" y="1252" text-anchor="end" font-family="'Baloo 2'" font-weight="800" font-size="46" fill="#f0b84b">asmau.org</text>
+</svg>

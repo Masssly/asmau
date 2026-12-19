@@ -17,7 +17,7 @@ line there, then `python3 scripts/socials.py`. Only list a channel there once it
 
 | Platform | Why | Name | Sign-up email |
 |---|---|---|---|
-| Instagram | parents, short posts and reels | Asmau, @asmaugames (on the site since 12 December 2026); joins Metricool once it is a Creator account | hello@asmau.org |
+| Instagram | parents, short posts and reels | Asmau, @asmaugames (on the site since 12 December 2026); **Creator account, connected in Metricool 19 December 2026** (via Instagram login) | hello@asmau.org |
 | YouTube | story trailers, the soundtrack | Asmau, @asmaugames | (a brand channel under a Google account) |
 | TikTok | short clips of the games | Asmau, @asmaugames (on the site since 20 November 2026) | hello@asmau.org |
 | Pinterest | parents saving ideas: pictures from the stories, later printable colouring and activity sheets | Asmau, asmaugames (business account, made 19 December 2026; imprint: asmau.org/impressum.html) | (made by the owner) |
@@ -29,8 +29,8 @@ line there, then `python3 scripts/socials.py`. Only list a channel there once it
 | X | press and scholars | **skipped** (19 December 2026) | |
 
 Parked and skipped channels are not listed on the site and get no posts until the owner says so.
-"asmau" was taken on Pinterest and Bluesky, so both are asmaugames. Metricool (one brand) has TikTok, YouTube, Pinterest
-and Bluesky; Instagram follows once it is a Creator account.
+"asmau" was taken on Pinterest and Bluesky, so both are asmaugames. Metricool (one brand) has TikTok, YouTube, Pinterest,
+Bluesky and Instagram (Creator, connected 19 December 2026).
 
 Handle, the same everywhere if free, in this order of choice: `asmau`, `asmau.org`, `asmaugames`, `playasmau`.
 (X allows no dot; YouTube handles start with @.) Link on every profile: `https://asmau.org`.
@@ -72,6 +72,13 @@ Named after Nana Asma'u bint Usman dan Fodio, the scholar and teacher of 19th-ce
 Play at https://asmau.org
 
 ## Launch posts (one a day, in this order)
+
+**Pictures from post 2 on (owner, 19 December 2026):** simple illustrations with **no people at all** (never a prophet,
+angel or Companion, not even faceless or as a shape), no calligraphy, brand colours and fonts. Sources:
+`brand/src/posts/*.svg`, made into `brand/kit/posts/*.png` by `sh brand/src/posts/render.sh` (Firefox headless; never
+hand-edit the PNGs). Posts 2, 3 and 4 use `brand/kit/posts/post-02-your-voice.png`, `post-03-sources.png` and
+`post-04-yusuf.png` (`https://asmau.org/brand/kit/posts/<file>` once merged). The game pictures in the table below for
+posts 2 to 9 are **not used** (2, 3, 4, 6 and 9 show prophets or Umm Ayman); new pictures for 5 to 9 are still to be made.
 
 | Picture | Caption |
 |---|---|

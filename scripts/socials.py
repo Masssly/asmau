@@ -36,7 +36,7 @@ def icon(ch):
 def footer(channels, indent):
     out = [START, '<div class="social icons web-only">', '  <a class="lab" href="follow.html">Follow Asmau</a>']
     for ch in channels:
-        out.append('  <a class="soc" rel="me" href="%s" aria-label="Asmau on %s" title="%s">%s</a>'
+        out.append('  <a class="soc" rel="me" href="%s" aria-label="Asmau on %s" title="%s" data-no-tr>%s</a>'
                    % (esc(ch["url"]), esc(ch["name"]), esc(ch["name"]), icon(ch)))
     out += ["</div>", END]
     return ("\n" + indent).join(out)
@@ -46,7 +46,7 @@ def follow_page(channels):
     items = []
     for ch in channels:
         items.append(
-            '    <li><a class="ch" rel="me" href="%s">%s<span class="txt"><strong>%s</strong> <span class="handle">%s</span>'
+            '    <li><a class="ch" rel="me" href="%s">%s<span class="txt"><strong data-no-tr>%s</strong> <span class="handle" data-no-tr>%s</span>'
             '<br><span class="for">%s</span></span></a></li>'
             % (esc(ch["url"]), icon(ch), esc(ch["name"]), esc(ch.get("handle", "")), esc(ch["for"])))
     return """<!doctype html>

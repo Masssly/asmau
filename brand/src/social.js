@@ -1,6 +1,6 @@
 /*
   The social media kit: banners for each platform and launch posts, drawn from the brand (lockup, colours, fonts) and
-  the games' own covers. Writes brand/kit/social/*.png. Never hand-edit the kit; change this file and run:
+  the games' own covers. Banners are text only (no game covers: STYLE.md, no people). Writes brand/kit/social/*.png. Never hand-edit the kit; change this file and run:
     NODE_PATH=$(npm root -g) node brand/src/social.js
   Sizes: YouTube 2560x1440 (text kept inside the 1546x423 middle that every device shows), Facebook 1640x624,
   X 1500x500, LinkedIn 1128x191, posts 1080x1350 (Instagram, Facebook, Threads, LinkedIn).
@@ -70,9 +70,6 @@ function post(o) {
 
 const POSTS = [
   ["01-welcome", { kicker: "Free for ever", title: "Islamic story games for curious kids", text: "The prophets and great Muslims, told whole, chapter by chapter. No adverts, no account, nothing to buy. Ever." }],
-  ["02-your-voice", { kicker: "Only on Asmau", title: "Read the stories in your own voice", text: "Record each page once, in any language. Your child hears you, on every phone and tablet in the family.", cover: "nuh" }],
-  ["03-sources", { kicker: "For parents", title: "Every chapter tied to its verses", text: "Commentary and hadith named on every page, Sunni and Shia sources side by side, and a note for you on each page.", cover: "musa" }],
-  ["04-yusuf", { kicker: "Stories of the prophets", title: "Yusuf", big: 110, text: "His whole story in thirteen chapters: the dream, the well, the prison, the king, and a family together again.", cover: "yusuf" }],
   ["05-nana-asmau", { kicker: "Great Muslims", title: "Nana Asma'u", big: 110, text: "The girl from Degel, in today's Nigeria, who learned the Qur'an by heart and grew up to teach a whole land. Asmau is named after her.", cover: "nana-asmau" }],
   ["06-umm-ayman", { kicker: "Great Muslims", title: "Umm Ayman", big: 110, text: "Barakah from Abyssinia cared for the Prophet ﷺ from the day he was born, and he called her: O mother.", cover: "umm-ayman" }],
   ["07-ibn-battuta", { kicker: "Great Muslims", title: "Ibn Battuta", big: 110, text: "He left Tangier at twenty-one to go on Hajj, and kept travelling for nearly thirty years.", cover: "ibn-battuta" }],
@@ -89,12 +86,14 @@ const POSTS = [
     await p.goto("file://" + f); await p.waitForTimeout(400);
     await p.screenshot({ path: path.join(OUT, name + ".png") }); fs.unlinkSync(f); await p.close();
   };
-  await shot("youtube-banner-2560x1440", banner(2560, 1440, { safeW: 1546, safeH: 423, scale: 2.2, logo: 220, covW: 420, covers: 3, site: true }), 2560, 1440);
-  await shot("facebook-cover-1640x624", banner(1640, 624, { safeW: 900, safeH: 420, scale: 1.6, logo: 170, covW: 300, covers: 3, site: true }), 1640, 624);
-  await shot("x-header-1500x500", banner(1500, 500, { safeW: 760, safeH: 330, scale: 1.3, logo: 140, covW: 260, covers: 3, site: true }), 1500, 500);
-  await shot("linkedin-cover-1128x191", banner(1128, 191, { safeW: 560, safeH: 181, scale: 0.75, logo: 110, covW: 150, covers: 2, slogan: false }), 1128, 191);
+  await shot("youtube-banner-2560x1440", banner(2560, 1440, { safeW: 1546, safeH: 423, scale: 2.2, logo: 220, covW: 420, covers: 0, site: true }), 2560, 1440);
+  await shot("facebook-cover-1640x624", banner(1640, 624, { safeW: 900, safeH: 420, scale: 1.6, logo: 170, covW: 300, covers: 0, site: true }), 1640, 624);
+  await shot("x-header-1500x500", banner(1500, 500, { safeW: 760, safeH: 330, scale: 1.3, logo: 140, covW: 260, covers: 0, site: true }), 1500, 500);
+  await shot("linkedin-cover-1128x191", banner(1128, 191, { safeW: 560, safeH: 181, scale: 0.75, logo: 110, covW: 150, covers: 0, slogan: false }), 1128, 191);
   for (const [n, o] of POSTS) await shot("post-" + n, post(o), 1080, 1350);
   await b.close();
   fs.copyFileSync(path.join(ROOT, "brand/kit/share/avatar-800.png"), path.join(OUT, "profile-800.png"));
+  // posts 2-4: the no-people pictures from brand/src/posts (render.sh), same file names so old links get them
+  for (const f of fs.readdirSync(path.join(ROOT, "brand/kit/posts"))) fs.copyFileSync(path.join(ROOT, "brand/kit/posts", f), path.join(OUT, f));
   console.log(fs.readdirSync(OUT).join("\n"));
 })();

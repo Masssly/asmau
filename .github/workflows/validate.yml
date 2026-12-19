@@ -24,6 +24,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # a game's pictures and sounds are not in git since 16 November 2026 (scripts/SCALING.md): the tests serve
+      # them from disk, so fetch them from R2 first (kept between runs; only new or changed files are fetched)
+      - uses: actions/cache@v4
+        with:
+          path: games/*/assets
+          key: media-${{ hashFiles('packs/*.json') }}
+          restore-keys: media-
+      - name: Fetch the games' pictures and sounds from R2
+        run: node scripts/fetch-media.js
       - name: Install the test tools
         working-directory: tests
         run: |

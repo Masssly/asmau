@@ -20,7 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     needs: validate
     steps:
+      # the whole history: tests/migrate.test.js unpacks an old release (git archive 5c51e1a), which a shallow
+      # checkout does not have, and the quick plan compares with origin/main
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22

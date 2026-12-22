@@ -1,11 +1,18 @@
 {
-  "version": "2026.12.13",
-  "date": "2026-12-14",
-  "buildId": "b131fd00c4a0",
+  "version": "2026.12.14",
+  "date": "2026-12-22",
+  "buildId": "13bc624924d5",
   "notes": [
-    "al-Wird al-Laṭīf: one line at a time, easier recording, and a page to print it"
+    "Asmau is now on Pinterest and Bluesky too, and a new page shows every place to follow us"
   ],
   "history": [
+    {
+      "version": "2026.12.14",
+      "date": "2026-12-22",
+      "notes": [
+        "Asmau is now on Pinterest and Bluesky too, and a new page shows every place to follow us"
+      ]
+    },
     {
       "version": "2026.12.13",
       "date": "2026-12-14",

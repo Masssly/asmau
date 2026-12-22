@@ -77,7 +77,10 @@ Play at https://asmau.org
 angel or Companion, not even faceless or as a shape), no calligraphy, brand colours and fonts. Sources:
 `brand/src/posts/*.svg`, made into `brand/kit/posts/*.png` by `sh brand/src/posts/render.sh` (Firefox headless; never
 hand-edit the PNGs). Posts 2, 3 and 4 use `brand/kit/posts/post-02-your-voice.png`, `post-03-sources.png` and
-`post-04-yusuf.png` (`https://asmau.org/brand/kit/posts/<file>` once merged). The game pictures in the table below for
+`post-04-yusuf.png` (`https://asmau.org/brand/kit/posts/<file>` once merged).
+YouTube takes only videos, so each picture also has an 8-second, silent, vertical Short (owner, 22 December 2026: posted
+as Shorts, marked "not made for kids", because they are for parents): `brand/kit/posts/<name>-short.mp4`, made from the
+PNGs by `sh brand/src/posts/shorts.sh` (ffmpeg; run it after render.sh, never hand-edit the videos). The game pictures in the table below for
 posts 2 to 9 are **not used** (2, 3, 4, 6 and 9 show prophets or Umm Ayman); new pictures for 5 to 9 are still to be made.
 
 | Picture | Caption |

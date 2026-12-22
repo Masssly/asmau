@@ -94,6 +94,6 @@ const POSTS = [
   await b.close();
   fs.copyFileSync(path.join(ROOT, "brand/kit/share/avatar-800.png"), path.join(OUT, "profile-800.png"));
   // posts 2-4: the no-people pictures from brand/src/posts (render.sh), same file names so old links get them
-  for (const f of fs.readdirSync(path.join(ROOT, "brand/kit/posts"))) fs.copyFileSync(path.join(ROOT, "brand/kit/posts", f), path.join(OUT, f));
+  for (const f of fs.readdirSync(path.join(ROOT, "brand/kit/posts")).filter((f) => f.endsWith(".png"))) fs.copyFileSync(path.join(ROOT, "brand/kit/posts", f), path.join(OUT, f));
   console.log(fs.readdirSync(OUT).join("\n"));
 })();

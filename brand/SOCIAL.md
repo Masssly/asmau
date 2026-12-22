@@ -76,12 +76,13 @@ Play at https://asmau.org
 **Pictures from post 2 on (owner, 19 December 2026):** simple illustrations with **no people at all** (never a prophet,
 angel or Companion, not even faceless or as a shape), no calligraphy, brand colours and fonts. Sources:
 `brand/src/posts/*.svg`, made into `brand/kit/posts/*.png` by `sh brand/src/posts/render.sh` (Firefox headless; never
-hand-edit the PNGs). Posts 2, 3 and 4 use `brand/kit/posts/post-02-your-voice.png`, `post-03-sources.png` and
-`post-04-yusuf.png` (`https://asmau.org/brand/kit/posts/<file>` once merged).
+hand-edit the PNGs). Posts 2 to 9 use the pictures of the same name in `brand/kit/posts/` (posts 2-4 approved
+19 December 2026, posts 5-9 on 22 December 2026; `https://asmau.org/brand/kit/posts/<file>` once merged).
+`brand/src/social.js` copies them into `brand/kit/social/` under the same names, so old links get the new pictures.
 YouTube takes only videos, so each picture also has an 8-second, silent, vertical Short (owner, 22 December 2026: posted
 as Shorts, marked "not made for kids", because they are for parents): `brand/kit/posts/<name>-short.mp4`, made from the
 PNGs by `sh brand/src/posts/shorts.sh` (ffmpeg; run it after render.sh, never hand-edit the videos). The game pictures in the table below for
-posts 2 to 9 are **not used** (2, 3, 4, 6 and 9 show prophets or Umm Ayman); new pictures for 5 to 9 are still to be made.
+posts 2 to 9 were replaced by these no-people pictures (the old ones showed prophets or Umm Ayman).
 
 | Picture | Caption |
 |---|---|

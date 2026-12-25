@@ -23,6 +23,7 @@ module.exports = async function () {
 
   const a = await page(false);
   T.check(/Not recorded yet/.test(await a.status()), "a line with no recording says so");
+  T.check(await a.p.getByRole("combobox", { name: "Find a game" }).count() === 1, "the choice of the game has a name for a screen reader");
   await a.rec.click(); await a.p.waitForTimeout(1600);
   T.check(/Recording… 0:0[1-9]/.test(await a.status()), "while recording, the line says Recording with a running timer");
   await a.rec.click();

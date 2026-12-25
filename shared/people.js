@@ -194,7 +194,9 @@ window.AsmauPeople = function (PRESETS) {
     if (opts && opts.flip) tf.push("scaleX(-1)");
     if (opts && opts.rot) tf.push("rotate(" + opts.rot + "deg)");
     var style = tf.length ? ' style="transform:' + tf.join(" ") + ';transform-origin:50% 100%"' : "";
-    return '<img class="fig ava" src="assets/img/p-' + name + '.webp" alt="" draggable="false"' + style + ">";
+    var src = "assets/img/p-" + name + ".webp";
+    if (window.AsmauMedia) src = window.AsmauMedia.url(src);          // the pictures live on R2 (shared/media.js)
+    return '<img class="fig ava" src="' + src + '" alt="" draggable="false"' + style + ">";
   }
 
   function svg(name, opts) {

@@ -2031,7 +2031,7 @@
       }
       music.setMusic(true);         // how loud each is (0 = off) is set by the sound buttons
       music.setSfx(true);
-      buildTitleSky();
+      mediaReady.then(buildTitleSky);   // its portraits have an address only once the lists are here
       wire();
       showTitle();
     })

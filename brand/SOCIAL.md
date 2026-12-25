@@ -84,6 +84,12 @@ as Shorts, marked "not made for kids", because they are for parents): `brand/kit
 PNGs by `sh brand/src/posts/shorts.sh` (ffmpeg; run it after render.sh, never hand-edit the videos). The game pictures in the table below for
 posts 2 to 9 were replaced by these no-people pictures (the old ones showed prophets or Umm Ayman).
 
+**Picture posts go out as JPEG, never PNG** (TikTok refused a PNG picture on 23 December 2026). The PNGs in the kit stay the
+masters; make the copy to post from them, and give Metricool the public address of the `.jpg`:
+
+`ffmpeg -i brand/kit/posts/<name>.png -q:v 2 scripts/social/out/<name>.jpg` (not in git; upload it as in
+scripts/social/README.md, step 4). One JPEG serves every network, so there is no need for a second version.
+
 | Picture | Caption |
 |---|---|
 | post-01-welcome.png | Asmau is here: free Islamic story games for curious kids. The prophets and great Muslims, told whole, chapter by chapter. No adverts, no account, nothing to buy. Ever. Play at asmau.org |

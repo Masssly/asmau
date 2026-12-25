@@ -22,7 +22,18 @@
 <script src="shared/lang.js"></script>
 <script>
 (function () {
-  var done = [];
+  // Without internet nothing may be cleared: the pages could not be fetched again, and the downloaded games would not
+  // open for the rest of the journey. HEAD, because the service worker answers a normal request from the saved copy.
+  var asked = fetch("version.json?" + Date.now(), { method: "HEAD", cache: "no-store" }).then(function (r) { return r.ok; }, function () { return false; });
+  var late = new Promise(function (ok) { setTimeout(function () { ok(false); }, 10000); });
+  Promise.race([asked, late]).then(function (online) { if (online) clear(); else keep(); });
+  function keep() {
+    document.querySelector("h1").textContent = "Without internet";
+    document.getElementById("msg").textContent = "Nothing was changed. Open this page again when you are online.";
+    document.getElementById("note").hidden = true;
+    document.getElementById("go").hidden = false;
+  }
+  function clear() {
   var jobs = [];
   if ("serviceWorker" in navigator) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
   // Pictures and sounds are saved under addresses with their fingerprint (<server>/media/<hash>/...), so a saved copy
@@ -46,6 +57,7 @@
     document.getElementById("go").hidden = false;
     setTimeout(function () { location.replace("index.html?fresh=" + Date.now()); }, 1500);
   });
+  }
 })();
 </script>
 </body>

@@ -17,7 +17,7 @@
 */
 
 // BEGIN GENERATED
-const RELEASE = "2026.12.15";
+const RELEASE = "2026.12.16";
 const BUILD = "e51d44c09ce4";
 // pack: [fingerprint of packs/<pack>.json, bytes, files]
 const PACKS = {
@@ -25,7 +25,7 @@ const PACKS = {
   "adam":["22f80002d5",2715413,55],
   "adam@m":["a617f3f408",4026446,147],
   "adam@w":["217fc43e27",4316508,147],
-  "core":["2e019859d7",1217149,49],
+  "core":["2744206984",1217403,49],
   "core@de":["24f6084c6d",723306,25],
   "core@fr":["375c08a875",740458,25],
   "core@id":["7dfbcb91bd",721724,25],

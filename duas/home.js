@@ -1,0 +1,80 @@
+// The first page: the contents page of the book, with the pencil in its margin.
+(function () {
+  "use strict";
+  var M = window.DuasMarks, T = window.DuasT, G = window.DuasMargin, W = window.DuasWhen, el = G.el, list = window.DUAS_LIST;
+  var $ = function (id) { return document.getElementById(id); }, data = {};
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function shift() { var n = parseInt(get("duas:moon"), 10); return n === 1 || n === -1 ? n : 0; }
+  // ?now=2027-02-08T20:00 shows the page as it is at that time (for the tests and for looking at it)
+  function clock() { var q = /[?&]now=([\dT:-]+)/.exec(location.search), d = q ? new Date(q[1]) : new Date(); return isNaN(d) ? new Date() : d; }
+
+  function title(id) { return data[id] ? data[id].title : T("names." + id); }
+  function drawSky(c, id, p) {
+    var r = Math.min(window.devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight, x = c.getContext("2d");
+    c.width = w * r; c.height = h * r; x.scale(r, r);
+    window.DuasSky.paint(x, w, h, id, p, {});
+  }
+
+  function top() {
+    var d = clock(), f = W.fits(d, shift()), h = W.hijri(d, shift()), box = $("fits");
+    box.textContent = "";
+    box.hidden = !f;
+    if (f) {
+      var ready = list.some(function (x) { return x.id === f.id && x.ready; }), c = el("canvas", { "aria-hidden": "true" });
+      box.appendChild(el(ready ? "a" : "div", { class: "fit" + (window.DuasSky.at(f.id, 0).day ? " day" : ""), href: ready ? f.id + "/" : null }, [c,
+        el("span", { class: "fit-in" }, [el("small", { text: T("fits." + f.why) }), el("strong", { text: title(f.id) }), ready ? el("span", { class: "fit-go", text: T("open") }) : null])]));
+      drawSky(c, f.id, f.id === "kumayl" ? 0.75 : 0.35);
+    }
+    $("hijri").textContent = h ? T("hijri", { d: h.d, month: T("months")[h.m - 1], y: h.y }) : "";
+    $("hijriBtn").hidden = !h;
+  }
+
+  function rows() {
+    var o = M.now(), ol = $("list");
+    $("nowText").textContent = G.occText(o);
+    ol.textContent = "";
+    list.forEach(function (x) {
+      var last = M.last(x.id), done = M.readIn(x.id, o), t = data[x.id];
+      var c = el("canvas", { class: "port", "aria-hidden": "true" });
+      // in the margin: the current occasion; under the title: the last time
+      var note = el("span", { class: "pencil" }, o ? (done ? G.tick(last.id) : el("span", { text: T("stillOpen") })) : null);
+      if (done) note.appendChild(el("span", { class: "sr", text: T("readNow") }));
+      var when = el("span", { class: "when", text: last ? T("lastRead", { when: G.markText(last) }) : T("neverRead") });
+      var li = el("li", { "data-dua": x.id }, el(x.ready ? "a" : "div", { class: "item", href: x.ready ? x.id + "/" : null }, [c,
+        el("span", { class: "names" }, [t ? el("span", { class: "ar", lang: "ar", dir: "rtl", text: t.title_ar }) : null, el("span", { class: "en", text: title(x.id) }), when, x.ready ? null : el("small", { text: T("soon") })]), note]));
+      ol.appendChild(li);
+      drawSky(c, x.id, x.id === "sabah" ? 0.95 : x.id === "ramadan-farewell" ? 0.45 : 0.5);
+    });
+  }
+
+  function moonSheet() {
+    var say = el("p", { class: "code" }), pick = el("div", { class: "steps" });
+    function draw() {
+      var n = shift(), h = W.hijri(clock(), n);
+      say.textContent = h ? T("hijri", { d: h.d, month: T("months")[h.m - 1], y: h.y }) : "";
+      pick.textContent = "";
+      [-1, 0, 1].forEach(function (v) {
+        pick.appendChild(el("button", { type: "button", "aria-pressed": String(v === n), text: v ? T("dayShift", { n: v > 0 ? "+1" : "−1" }) : T("dayOff"), on: { click: function () {
+          try { localStorage.setItem("duas:moon", String(v)); } catch (e) { /* only for now */ }
+          draw(); top();
+        } } }));
+      });
+    }
+    draw();
+    G.sheet(T("moonDay"), [el("p", { class: "help", text: T("moonHelp") }), say, pick], "moon");
+  }
+
+  document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = T(e.getAttribute("data-t")); });
+  $("nowBtn").addEventListener("click", G.nowSheet);
+  $("keepBtn").addEventListener("click", G.keepSheet);
+  $("hijriBtn").addEventListener("click", moonSheet);
+  var waiting = 0;
+  M.on(function (what) { if (what === "sync") return; cancelAnimationFrame(waiting); waiting = requestAnimationFrame(rows); });
+  top(); rows();
+  // the titles come from the data files
+  Promise.all(list.filter(function (x) { return x.ready; }).map(function (x) {
+    return fetch("data/" + x.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) data[x.id] = j; }).catch(function () { /* its short name stays */ });
+  })).then(function () { top(); rows(); document.documentElement.setAttribute("data-ready", ""); });
+  if (M.count()) G.hold();
+  M.sync();
+})();

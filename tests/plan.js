@@ -26,9 +26,10 @@ const RULES = [
   [/^(index|privacy|reset|follow)\.html$|^manifest\.json$|^app\.webmanifest$|^icons\//, ["landing", "lang", "gate", "voice", "sound"]],
   [/^lang\//, ["lang", "landing"]],
   [/^shared\/gate\.js$/, ["gate"]],
-  [/^shared\/sync\.js$|^sync\//, ["sync", "record", "migrate", "move", "worker", "wird"]],
+  [/^shared\/sync\.js$|^sync\//, ["sync", "record", "migrate", "move", "worker", "wird", "duas"]],
   [/^shared\/(recorder|mp3)\.js$|^tools\//, ["record", "voice", "sync", "wird"]],
   [/^wird\//, ["wird"]],                                       // asmau.org/wird, built in Masssly/wird-al-latif
+  [/^duas\/|^tests\/duas-sample\.js$/, ["duas"]],                  // asmau.org/duas, and the stand-ins for its tests
   [/^games\/count-the-crescents\/|^games\/tap-and-say\//, ["counting"]],
   [/^games\/[^/]+\/parents\//, ["notes"]],                       // a parents' note: shown on its page, kept with it
   [/^tests\/([a-z]+)\.test\.(js|mjs)$/, (m) => [m[1]]]

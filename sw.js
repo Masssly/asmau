@@ -18,14 +18,14 @@
 
 // BEGIN GENERATED
 const RELEASE = "2026.12.14";
-const BUILD = "13bc624924d5";
+const BUILD = "73553efcc16f";
 // pack: [fingerprint of packs/<pack>.json, bytes, files]
 const PACKS = {
   "abdullah-quilliam":["257759b2cf",442,1],
   "adam":["22f80002d5",2715413,55],
   "adam@m":["a617f3f408",4026446,147],
   "adam@w":["217fc43e27",4316508,147],
-  "core":["e6fa2ebd8f",1202022,49],
+  "core":["1886926c0c",1203299,49],
   "core@de":["eceed72b3d",717786,25],
   "core@fr":["28e85ab71b",734750,25],
   "core@id":["22e009df4e",716354,25],

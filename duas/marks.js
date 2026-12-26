@@ -1,0 +1,241 @@
+/*
+  The reader's own marks: which dua was read, on which occasion, in which year. They must last for years.
+
+  Each mark is one small entry, kept in localStorage under its own key (duas:m:<id>). With a family code each entry is
+  also kept online under its own name (duas.<id>), encrypted on this device by shared/sync.js. There is never one big
+  list, so two phones cannot overwrite each other:
+    - an entry that is only on one side goes to the other side;
+    - when both have it, the one changed last wins (t);
+    - a deleted entry stays as an empty one ("gone"), so a phone that was off for a year does not bring it back.
+  The name has no ":", which is how a recording is named: the recording pages of the stories and the Wird never take one
+  of these for a recording.
+
+    { id, k: "mark", dua, occ, year, day, s, t }   s: "tick" read · "none" not read · "hide" leave the occasion out here
+    { id, k: "occ", name, year, t }                an occasion that was the current one (shown even without a tick)
+    { id: "now", k: "now", name, year, since, t }  the current occasion
+*/
+(function (root) {
+  "use strict";
+
+  var PRE = "duas:m:", SEEN = "duas:seen", REMOTE = "duas.", FORMAT = "asmau-duas";
+  var listeners = [];
+  function changed() { listeners.forEach(function (f) { f(); }); }
+
+  function read(key) { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } }
+  function write(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+  function newId() { return Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(8)), function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
+  var ID = /^[a-z0-9]{1,40}$/;
+
+  // everything on this device, the deleted ones too
+  function entries() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k.indexOf(PRE) === 0) { var e = read(k); if (e && ID.test(e.id || "")) out.push(e); }
+      }
+    } catch (e2) { /* storage is closed: nothing kept */ }
+    return out;
+  }
+  function live(kind) { return entries().filter(function (e) { return e.k === kind && !e.gone; }); }
+
+  // the later one; at the very same moment both phones choose the same
+  function newer(a, b) {
+    if (a.t !== b.t) return a.t > b.t;
+    if (!a.gone !== !b.gone) return !!a.gone;
+    return JSON.stringify(a) > JSON.stringify(b);
+  }
+
+  function clean(e) {
+    var o = { id: String(e.id), k: String(e.k), t: Number(e.t) || 0 };
+    if (e.gone) { o.gone = 1; return o; }
+    var text = function (v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, 60); };
+    var year = Math.round(Number(e.year)) || null;
+    if (e.k === "mark") {
+      o.dua = text(e.dua); o.occ = text(e.occ); o.year = year;
+      o.day = /^\d{4}-\d\d-\d\d$/.test(e.day || "") ? e.day : null;
+      o.s = e.s === "none" || e.s === "hide" ? e.s : "tick";
+    } else { o.name = text(e.name); o.year = year; if (e.since) o.since = String(e.since).slice(0, 10); }
+    return o;
+  }
+  function valid(e) { return !!e && ID.test(e.id || "") && /^(mark|occ|now)$/.test(e.k) && (e.gone || (e.k === "mark" ? !!e.dua : true)); }
+
+  function put(e) {
+    var old = read(PRE + e.id);
+    e.t = Math.max(Date.now(), old ? old.t + 1 : 0);
+    e = clean(e);
+    if (!write(PRE + e.id, e)) return null;
+    changed(); syncSoon();
+    return e;
+  }
+  function save(e) { return put(Object.assign({ id: newId() }, e)); }
+  function remove(id) { var e = read(PRE + id); return e ? put({ id: id, k: e.k, gone: 1 }) : null; }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function today(d) { d = d || new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function same(a, b) { return String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase(); }
+
+  // the current occasion. It keeps the year it began in, also over New Year; left standing for longer than half a
+  // year it means this year's (Ramadan again)
+  function now(d) {
+    var e = read(PRE + "now"); d = d || new Date();
+    if (!e || e.gone || !e.name) return null;
+    var age = (d - new Date((e.since || today(d)) + "T12:00")) / 864e5;
+    return { name: e.name, year: age > 183 ? d.getFullYear() : e.year || d.getFullYear() };
+  }
+  function setNow(name, year, d) {
+    d = d || new Date(); year = Math.round(Number(year)) || d.getFullYear();
+    name = String(name || "").replace(/\s+/g, " ").trim();
+    if (!name) return null;
+    if (!live("occ").some(function (o) { return same(o.name, name) && o.year === year; })) save({ k: "occ", name: name, year: year });
+    return put({ id: "now", k: "now", name: name, year: year, since: today(d) });
+  }
+
+  // the words used for occasions so far, the latest first
+  function names() {
+    var out = [], all = live("occ").map(function (o) { return { n: o.name, t: o.t }; })
+      .concat(live("mark").map(function (m) { return { n: m.occ, t: m.t }; })).sort(function (a, b) { return b.t - a.t; });
+    all.forEach(function (o) { if (o.n && !out.some(function (n) { return same(n, o.n); })) out.push(o.n); });
+    return out;
+  }
+
+  // the margin of one dua: [{ year, items: [{ occ, ticks: [mark], none: mark or null }] }], the oldest year first
+  function margin(dua) {
+    var groups = [], hidden = [];
+    function group(occ, year, t) {
+      var g = groups.filter(function (x) { return x.year === year && same(x.occ, occ); })[0];
+      if (!g) { g = { occ: occ, year: year, ticks: [], none: null, t: t }; groups.push(g); }
+      g.t = Math.min(g.t, t);
+      return g;
+    }
+    // in the order of the year: a day where one is known, else the start of its year, in the order written
+    var when = function (m) { return m.day ? new Date(m.day + "T12:00").getTime() : new Date(m.year || 2000, 0, 1).getTime() + m.t / 1e6; };
+    live("mark").filter(function (m) { return m.dua === dua; }).forEach(function (m) {
+      if (m.s === "hide") { hidden.push(m); return; }
+      var g = group(m.occ, m.year, when(m));
+      if (m.s === "none") g.none = m; else g.ticks.push(m);
+    });
+    live("occ").forEach(function (o) {
+      if (!hidden.some(function (m) { return same(m.occ, o.name) && m.year === o.year; })) group(o.name, o.year, new Date(o.t).getFullYear() === o.year ? o.t : new Date(o.year, 0, 1).getTime() + o.t / 1e6);
+    });
+    groups.forEach(function (g) { g.ticks.sort(function (a, b) { return when(a) - when(b); }); });
+    groups.sort(function (a, b) { return (a.year || 0) - (b.year || 0) || a.t - b.t; });
+    var years = [];
+    groups.forEach(function (g) {
+      var y = years[years.length - 1];
+      if (!y || y.year !== g.year) years.push(y = { year: g.year, items: [] });
+      y.items.push(g);
+    });
+    return years;
+  }
+
+  // the last time it was read: the latest day, and for marks with only a year the latest year
+  function last(dua) {
+    var ticks = live("mark").filter(function (m) { return m.dua === dua && m.s === "tick"; });
+    var key = function (m) { return m.day || (m.year || 0) + "-00-00"; };
+    ticks.sort(function (a, b) { return key(a) < key(b) ? 1 : key(a) > key(b) ? -1 : b.t - a.t; });
+    return ticks[0] || null;
+  }
+  function readIn(dua, o) { return !!o && live("mark").some(function (m) { return m.dua === dua && m.s === "tick" && m.year === o.year && same(m.occ, o.name); }); }
+
+  function tick(dua, d) {
+    var o = now(d) || { name: "", year: (d || new Date()).getFullYear() };
+    return save({ k: "mark", dua: dua, occ: o.name, year: o.year, day: today(d), s: "tick" });
+  }
+
+  /* ---------- a copy as a file ---------- */
+  function copy() {
+    return JSON.stringify({ app: FORMAT, version: 1, saved: today(), marks: entries().filter(function (e) { return !e.gone; }).map(clean) }, null, 1);
+  }
+  // Loading only adds: nothing here is deleted or changed. A mark deleted here that is in the copy comes back, because
+  // the reader asks for it. Returns how many were added.
+  function load(text) {
+    var j = null, n = 0;
+    try { j = JSON.parse(text); } catch (e) { /* said below */ }
+    if (!j || j.app !== FORMAT || !Array.isArray(j.marks)) throw new Error("not a copy");
+    j.marks.forEach(function (e) {
+      if (!valid(e) || e.gone) return;
+      var mine = read(PRE + e.id);
+      if (mine && !mine.gone) return;
+      if (e.k === "now" && mine) return;
+      e = clean(e);
+      if (mine) e.t = Math.max(Date.now(), mine.t + 1);
+      if (!write(PRE + e.id, e)) throw new Error("full");
+      if (e.k === "mark") n += 1;
+    });
+    changed(); syncSoon();
+    return n;
+  }
+
+  /* ---------- the family code ---------- */
+  var S = function () { return root.AsmauSync; };
+  function code() { return S() ? S().code() : null; }
+  // what was seen online, for this family code only: { of, at: { id: [upload time, t] } }
+  function finger(c) { var h = 5381; for (var i = 0; i < c.length; i++) h = (h * 33 ^ c.charCodeAt(i)) >>> 0; return h.toString(36); }
+
+  var running = null, again = false, timer = null, state = { s: "off" };
+  function say(s, why) { state = { s: s, why: why || null }; listeners.forEach(function (f) { f("sync"); }); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  // the server allows 120 requests a minute: when it says slow down, wait and go on
+  function patient(job, tries) {
+    return job().catch(function (e) {
+      if (!/Too many/.test(e.message) || !tries) throw e;
+      return wait(21000).then(function () { return patient(job, tries - 1); });
+    });
+  }
+  function each(list, job) {                              // three at a time
+    var q = list.slice();
+    function next() { var x = q.shift(); return x ? patient(function () { return job(x); }, 5).then(next) : null; }
+    return Promise.all([next(), next(), next()]);
+  }
+
+  function once() {
+    var mark = finger(code()), seen = read(SEEN);
+    if (!seen || seen.of !== mark) seen = { of: mark, at: {} };
+    var keep = function () { if (code() && finger(code()) === mark) write(SEEN, seen); };
+    return patient(function () { return S().small.list(REMOTE); }, 5).then(function (list) {
+      var there = {};
+      list.forEach(function (o) { there[o.name.slice(REMOTE.length)] = o.uploaded; });
+      var fetchThese = Object.keys(there).filter(function (id) { return ID.test(id) && (!seen.at[id] || seen.at[id][0] !== there[id] || !read(PRE + id)); });
+      return each(fetchThese, function (id) {
+        return S().small.get(REMOTE + id).then(function (e) {
+          if (!valid(e) || e.id !== id) { seen.at[id] = [there[id], 0]; return; }
+          e = clean(e);
+          var mine = read(PRE + id);
+          if ((!mine || newer(e, mine)) && !write(PRE + id, e)) throw new Error("full");
+          seen.at[id] = [there[id], e.t]; keep(); changed();
+        });
+      }).then(function () {
+        var send = entries().filter(function (e) { return !there[e.id] || !seen.at[e.id] || e.t > seen.at[e.id][1]; });
+        return each(send, function (e) {
+          return S().small.put(REMOTE + e.id, clean(e)).then(function () { seen.at[e.id] = ["sent", e.t]; keep(); });
+        });
+      }).then(keep);
+    });
+  }
+
+  function sync() {
+    if (!code()) { say("off"); return Promise.resolve(false); }
+    if (running) { again = true; return running; }
+    say("busy");
+    running = once().then(function () { say("ok"); return true; }, function (e) { say(e.full ? "full" : "later", e.message); return false; })
+      .then(function (r) { running = null; if (again) { again = false; return sync(); } return r; });
+    return running;
+  }
+  function syncSoon() { if (!code()) return; clearTimeout(timer); timer = setTimeout(sync, 700); }
+
+  if (root.addEventListener) {
+    root.addEventListener("online", syncSoon);
+    root.addEventListener("storage", function (e) { if (!e.key || e.key.indexOf(PRE) === 0) changed(); });
+    if (root.document) root.document.addEventListener("visibilitychange", function () { if (!root.document.hidden) syncSoon(); });
+  }
+
+  root.DuasMarks = {
+    save: save, remove: remove, get: function (id) { return read(PRE + id); }, change: function (id, v) { var e = read(PRE + id); return e ? put(Object.assign({}, e, v)) : null; },
+    tick: tick, margin: margin, last: last, readIn: readIn, now: now, setNow: setNow, names: names, today: today,
+    copy: copy, load: load, count: function () { return live("mark").length; },
+    sync: sync, code: code, state: function () { return code() ? state : { s: "off" }; },
+    on: function (f) { listeners.push(f); }
+  };
+})(window);

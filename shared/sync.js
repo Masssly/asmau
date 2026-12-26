@@ -23,6 +23,10 @@
   AsmauSync.dropOne(key)         remove one recording's online copy
   AsmauSync.usage()              { used, limit } in bytes, from the last listing
   AsmauSync.removeAll()          delete everything stored on the server for this family
+  AsmauSync.small                small entries of another tool beside the recordings (asmau.org/duas: the reader's marks),
+                                 encrypted the same way: list(prefix), get(name), put(name, value). They count toward the
+                                 space, but they are not recordings: sync() leaves names that start with "duas." alone.
+                                 Their names have no ":", so an older copy of this file does not keep them as recordings.
 */
 window.AsmauSync = (function () {
   "use strict";
@@ -141,6 +145,7 @@ window.AsmauSync = (function () {
   // A removal leaves a tiny marker ("del.<name>") so the other devices learn of it and remove
   // their copy too, instead of uploading it again. Recording the line again takes the marker away.
   var TOMB = "del.";
+  var SMALL = /^duas\./;       // not recordings: see AsmauSync.small above
   function markRemoved(k, key) { return fetch(url(k, TOMB + key), { method: "PUT", body: new Uint8Array([49]) }).then(ok); }
   function clearMarker(k, key) { return fetch(url(k, TOMB + key), { method: "DELETE" }).catch(function () { /* harmless */ }); }
 
@@ -204,7 +209,7 @@ window.AsmauSync = (function () {
         return fetch(url(k, key), { method: "DELETE" }).then(ok).then(function () { return markRemoved(k, key); }).then(function () { delete st.gone[key]; delete st.seen[key]; counts.removed += 1; });
       });
       return Promise.all(removals).then(function () { saveState(st); return listing(k); }).then(function (all) {
-        var remote = all.filter(function (o) { return o.name.indexOf(TOMB) !== 0; });
+        var remote = all.filter(function (o) { return o.name.indexOf(TOMB) !== 0 && !SMALL.test(o.name); });
         var removedElsewhere = {};
         all.forEach(function (o) { if (o.name.indexOf(TOMB) === 0) removedElsewhere[o.name.slice(TOMB.length)] = true; });
         var there = {};
@@ -238,7 +243,7 @@ window.AsmauSync = (function () {
           }));
         });
         return Promise.all(jobs);
-      }).then(function () { return listing(k); }).then(function (all) { noteSeen(all.filter(function (o) { return o.name.indexOf(TOMB) !== 0; })); });
+      }).then(function () { return listing(k); }).then(function (all) { noteSeen(all.filter(function (o) { return o.name.indexOf(TOMB) !== 0 && !SMALL.test(o.name); })); });
     }).then(function () { return counts; });
   }
 
@@ -251,7 +256,22 @@ window.AsmauSync = (function () {
     });
   }
 
+  var small = {
+    list: function (prefix) {
+      return derive().then(listing).then(function (all) { return all.filter(function (o) { return o.name.indexOf(prefix) === 0; }); });
+    },
+    get: function (name) {
+      return derive().then(function (k) {
+        return fetch(url(k, name)).then(ok).then(function (r) { return r.arrayBuffer(); }).then(function (b) { return open(k, b); });
+      }).then(function (blob) { return blob.text(); }).then(JSON.parse);
+    },
+    put: function (name, value) {
+      return derive().then(function (k) { return put(k, name, new Blob([JSON.stringify(value)], { type: "application/json" })); });
+    }
+  };
+
   return {
+    small: small,
     newCode: newCode,
     valid: valid,
     pretty: function (c) { return pretty(normalise(c)); },

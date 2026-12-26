@@ -1,14 +1,14 @@
-// Offline copy of the seven long duas, whole at the first visit.
+// Offline copy of Sahifa, the seven long duas, whole at the first visit.
 //
 // It shares its address with Asmau (asmau.org/sw.js, caches "asmau-…") and the Wird ("wird-…"), so it only ever touches
-// caches called "margin-…", and only answers for its own folder and the two files it uses from /shared/. The reader's marks
+// caches called "sahifa-…", and only answers for its own folder and the two files it uses from /shared/. The reader's marks
 // are not files of the site: they are in localStorage (marks.js), and nothing here can remove them.
 //
-// VERSION and FILES are written by scripts/duas.js.
-const VERSION = "213c0bf2d4";
+// VERSION and FILES are written by scripts/sahifa.js.
+const VERSION = "147ecb2f28";
 const FILES = ["data/kumayl.json","fonts/Amiri-Bold.ttf","fonts/Amiri-Regular.ttf","fonts/caveat-latin-500-normal.woff2","fonts/caveat-latin-ext-500-normal.woff2","fonts/hafs.18.ttf","home.js","","kumayl/","list.js","margin.js","marks.js","read.js","site.webmanifest","sky.js","style.css","when.js","words.js"];
 
-const SHELL = "margin-shell-" + VERSION, SHARED = "margin-shared";
+const SHELL = "sahifa-shell-" + VERSION, SHARED = "sahifa-shared";
 const SCOPE = self.registration.scope, BASE = new URL(SCOPE).pathname, ROOT = new URL("../", SCOPE).href;
 const USED = ["shared/config.js", "shared/sync.js"].map((f) => ROOT + f);
 
@@ -20,7 +20,7 @@ self.addEventListener("install", (e) => {
 });
 
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("margin-") && k !== SHELL && k !== SHARED).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("sahifa-") && k !== SHELL && k !== SHARED).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener("fetch", (e) => {

@@ -27,6 +27,6 @@
     if (hour >= 4 && hour < 10) return { id: "sabah", why: "sabah" };
     return null;
   }
-  root.DuasWhen = { hijri: hijri, fits: fits };
-  if (typeof module !== "undefined") module.exports = root.DuasWhen;
+  root.SahifaWhen = { hijri: hijri, fits: fits };
+  if (typeof module !== "undefined") module.exports = root.SahifaWhen;
 })(typeof window !== "undefined" ? window : globalThis);

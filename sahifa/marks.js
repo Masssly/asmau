@@ -1,8 +1,8 @@
 /*
   The reader's own marks: which dua was read, on which occasion, in which year. They must last for years.
 
-  Each mark is one small entry, kept in localStorage under its own key (margin:m:<id>). With a family code each entry is
-  also kept online under its own name (margin.<id>), encrypted on this device by shared/sync.js. There is never one big
+  Each mark is one small entry, kept in localStorage under its own key (sahifa:m:<id>). With a family code each entry is
+  also kept online under its own name (sahifa.<id>), encrypted on this device by shared/sync.js. There is never one big
   list, so two phones cannot overwrite each other:
     - an entry that is only on one side goes to the other side;
     - when both have it, the one changed last wins (t);
@@ -18,7 +18,7 @@
 (function (root) {
   "use strict";
 
-  var PRE = "margin:m:", SEEN = "margin:seen", REMOTE = "margin.", FORMAT = "asmau-margin";
+  var PRE = "sahifa:m:", SEEN = "sahifa:seen", REMOTE = "sahifa.", FORMAT = "asmau-sahifa";
   var listeners = [];
   function changed() { listeners.forEach(function (f) { f(); }); }
 
@@ -237,7 +237,7 @@
     if (root.document) root.document.addEventListener("visibilitychange", function () { if (!root.document.hidden) syncSoon(); });
   }
 
-  root.DuasMarks = {
+  root.SahifaMarks = {
     save: save, remove: remove, get: function (id) { return read(PRE + id); }, change: function (id, v) { var e = read(PRE + id); return e ? put(Object.assign({}, e, v)) : null; },
     tick: tick, margin: margin, last: last, markIn: markIn, now: now, setNow: setNow, names: names, today: today,
     copy: copy, load: load, count: function () { return live("mark").length; },

@@ -7,7 +7,7 @@ const crypto = require("crypto");
 const { execSync } = require("child_process");
 const { chromium } = require("playwright");
 const { serve, fakeWorker, useFakeWorker, checker } = require("./lib");
-const S = require("./duas-sample");
+const S = require("./sahifa-sample");
 
 const ROOT = path.join(__dirname, ".."), DIR = path.join(ROOT, S.AT);
 const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
@@ -30,7 +30,8 @@ function files(T) {
   });
   T.check(!bad.length, "every text is whole: title, source, and each part with its own id, Arabic and English" + (bad.length ? ": not " + bad.join() : ""));
   const code = fs.readdirSync(DIR).filter((f) => /\.(js|html|css)$/.test(f)).map((f) => fs.readFileSync(path.join(DIR, f), "utf8")).join("\n");
-  T.check(!/[\u0600-\u06ff]/.test(code), "no Arabic is typed into the pages");
+  const ar = code.match(/[\u0600-\u06ff]+/g) || [];
+  T.check(ar.length === 1 && ar[0] === "\u0635\u062d\u064a\u0641\u0629", "no Arabic is typed into the pages, except the name in the header");
   T.check(!/https?:\/\/(?!asmau\.org|www\.w3\.org)/.test(code) && !fs.readdirSync(DIR, { recursive: true }).some((f) => /\.(png|jpe?g|webp|gif|mp3|m4a|webm)$/i.test(f)), "no outside address, no picture and no sound file");
   const pages = list.filter((x) => fs.existsSync(path.join(DIR, x.id, "index.html"))).map((x) => fs.readFileSync(path.join(DIR, x.id, "index.html"), "utf8").replace(/<title>.*<\/title>/, "").replace(/content="#[0-9a-f]{6}"/, "").split(x.id).join("ID"));
   // the signs looked at in the King Fahd font on 26 December 2026. A new one in a later text: look at it first, then add it here
@@ -40,9 +41,9 @@ function files(T) {
   const taken = /font-family: Mushaf;[^}]*unicode-range: ([^;]+);/.exec(code)[1].split(",").map((r) => r.trim().slice(2).split("-").map((x) => parseInt(x, 16)));
   T.check([0x60c, 0x61b, 0x61f, 0x2e, 0x661, 0x31, 0x6cc].every((c) => !taken.some(([a, b]) => c >= a && c <= (b || a))), "commas, full stops, question marks and numbers do not come from it (there they are ornaments)");
   T.check(require("crypto").createHash("sha256").update(fs.readFileSync(path.join(DIR, "fonts/hafs.18.ttf"))).digest("hex") === "a0636e68e375af9552470d67773936f54d536e6586ce2608311b2fe7f9cbec3a", "the King Fahd font is the file as it was given out");
-  T.check(!new RegExp('"' + S.AT + "[:.]|asmau-" + S.AT).test(code), "no key and no saved copy holds the name or the address: both can change");
+  T.check(!/"(margin|duas)([:-]|\.(?!js"))|asmau-margin/.test(code) && /PRE = "sahifa:m:", SEEN = "sahifa:seen", REMOTE = "sahifa\.", FORMAT = "asmau-sahifa"/.test(code), "every key, online name, cache and saved copy is called sahifa");
   T.check(new Set(pages).size === 1, "the page of every dua is the same file");
-  T.check(require("../scripts/duas").current(), "the offline copy knows every file (node scripts/duas.js)");
+  T.check(require("../scripts/sahifa").current(), "the offline copy knows every file (node scripts/sahifa.js)");
   T.check(!fs.readdirSync(path.join(ROOT, "packs")).some((f) => new RegExp('"' + S.AT + "/").test(fs.readFileSync(path.join(ROOT, "packs", f), "utf8"))), "the duas are in no pack of the games");
 }
 
@@ -76,7 +77,7 @@ function when(T) {
 }
 
 module.exports = async function () {
-  const T = checker("duas"), errs = [];
+  const T = checker("sahifa"), errs = [];
   files(T); sky(T); when(T);
 
   const site = await serve(ROOT), fake = await fakeWorker(), browser = await chromium.launch();
@@ -90,9 +91,9 @@ module.exports = async function () {
   };
   const ready = (p) => p.waitForSelector("html[data-ready]", { timeout: 15000 });
   const open = async (p, u) => { await p.goto(u); await ready(p); };
-  const online = () => [...fake.store.keys()].filter((k) => /\/margin\./.test(k)).length;
-  const live = (p) => p.evaluate(() => JSON.parse(window.DuasMarks.copy()).marks.filter((m) => m.k === "mark"));
-  const sync = (p) => p.evaluate(() => window.DuasMarks.sync());
+  const online = () => [...fake.store.keys()].filter((k) => /\/sahifa\./.test(k)).length;
+  const live = (p) => p.evaluate(() => JSON.parse(window.SahifaMarks.copy()).marks.filter((m) => m.k === "mark"));
+  const sync = (p) => p.evaluate(() => window.SahifaMarks.sync());
 
   // ---------- reading
   const A = await device(), p = A.p;
@@ -111,7 +112,7 @@ module.exports = async function () {
   await p.waitForTimeout(2500);
   const sky1 = await p.evaluate(() => [document.documentElement.dataset.p, document.documentElement.dataset.lit].map(Number));
   T.check(sky0[0] < 0.1 && sky1[0] > 0.3 && sky1[0] < 0.75 && sky1[1] > sky0[1] + 5, "the sky turns with the place in the text, and the stars come out (" + sky0 + " → " + sky1 + ")");
-  const half = await p.evaluate(() => JSON.parse(localStorage.getItem("margin:place:kumayl")).part);
+  const half = await p.evaluate(() => JSON.parse(localStorage.getItem("sahifa:place:kumayl")).part);
   await p.click("#textBtn"); const before = await p.evaluate((id) => document.getElementById("p-" + id).getBoundingClientRect().top, half);
   await p.getByRole("switch", { name: "English" }).click(); await p.waitForTimeout(100);
   T.check(!(await p.locator(".part .en").first().isVisible()) && Math.abs(await p.evaluate((id) => document.getElementById("p-" + id).getBoundingClientRect().top, half) - before) < 3, "the English can be hidden, and the reader stays at the same words");
@@ -130,7 +131,7 @@ module.exports = async function () {
   T.check(/30 days 2026/.test(await p.textContent("#nowText")) && (await p.locator("#list .pencil", { hasText: "still open" }).count()) === 7, "the current occasion in his own words; all seven are still open in it");
   await open(p, K); await p.click("#readBtn");
   let m = await live(p);
-  T.check(m.length === 1 && m[0].occ === "30 days" && m[0].year === 2026 && m[0].day === (await p.evaluate(() => window.DuasMarks.today())) && await p.locator("#slipEnd .tick.fresh").count() === 1, "“I have read it”: one tap draws a tick, with today's date and the occasion");
+  T.check(m.length === 1 && m[0].occ === "30 days" && m[0].year === 2026 && m[0].day === (await p.evaluate(() => window.SahifaMarks.today())) && await p.locator("#slipEnd .tick.fresh").count() === 1, "“I have read it”: one tap draws a tick, with today's date and the occasion");
   T.check(await p.locator("#once").isVisible() && /only on this device/.test(await p.textContent("#once")), "after the first tick it says that marks can be lost, with two ways to keep them");
   await p.getByRole("button", { name: "Undo" }).click(); T.check(!(await live(p)).length && await p.locator("#readBtn").isVisible(), "undo takes it out again");
   await p.click("#readBtn"); T.check((await p.locator("#once").count()) === 1, "a second tick does not say it again");
@@ -154,7 +155,7 @@ module.exports = async function () {
   T.check(!/%|streak/i.test(await p.textContent("body")), "no percentages, no streaks");
 
   // the order inside a year, a long name on the narrow paper, and the last time beside a dash
-  const Y = await device(); await open(Y.p, K); await Y.p.evaluate(() => { const s = (o) => window.DuasMarks.save(Object.assign({ k: "mark", dua: "kumayl", s: "tick" }, o)); s({ occ: "Post Ramadan", year: 2026, day: "2026-04-02" }); s({ occ: "Ramadan", year: 2026, day: "2026-03-01" }); s({ occ: "The last ten nights at home", year: 2025, s: "ring" }); window.DuasMarks.setNow("30 days", 2026); });
+  const Y = await device(); await open(Y.p, K); await Y.p.evaluate(() => { const s = (o) => window.SahifaMarks.save(Object.assign({ k: "mark", dua: "kumayl", s: "tick" }, o)); s({ occ: "Post Ramadan", year: 2026, day: "2026-04-02" }); s({ occ: "Ramadan", year: 2026, day: "2026-03-01" }); s({ occ: "The last ten nights at home", year: 2025, s: "ring" }); window.SahifaMarks.setNow("30 days", 2026); });
   await Y.p.waitForTimeout(100);
   T.check((await Y.p.locator("#slipEnd .yr").last().locator(".o").allTextContents()).map((t) => t.replace(/\d+ \w{3}$/, "")).join() === "Ramadan,Post Ramadan,30 days", "the occasions of a year stand in the order of their days, whatever was written first");
   const slips = await Y.p.evaluate(() => [...document.querySelectorAll("#slipTop .nb")].map((e) => { const a = e.firstChild, r = document.createRange(); r.selectNodeContents(a); const t = r.getBoundingClientRect(), s = e.querySelector("svg").getBoundingClientRect(), box = document.querySelector("#slipTop").getBoundingClientRect(); return s.top < t.bottom && s.bottom > t.top && s.left >= t.right - 3 && s.right <= box.right; }));
@@ -164,7 +165,7 @@ module.exports = async function () {
 
   // ---------- a copy
   await p.click("#keepBtn"); const dl = p.waitForEvent("download"); await p.getByRole("button", { name: "Save a copy" }).click(); const file = await (await dl).path(), mine = await live(p);
-  const N = await device(); await open(N.p, HOME); await N.p.evaluate(() => window.DuasMarks.save({ k: "mark", dua: "sabah", occ: "Own", year: 2020, s: "tick" }));
+  const N = await device(); await open(N.p, HOME); await N.p.evaluate(() => window.SahifaMarks.save({ k: "mark", dua: "sabah", occ: "Own", year: 2020, s: "tick" }));
   await N.p.click("#keepBtn"); await N.p.setInputFiles("dialog [name=copy]", { name: "c.json", mimeType: "application/json", buffer: fs.readFileSync(file) }); await N.p.getByText(mine.length + " added.").waitFor({ timeout: 5000 });
   T.check((await live(N.p)).length === mine.length + 1, "a copy loaded on another device adds its marks and deletes nothing");
   await N.p.setInputFiles("dialog [name=copy]", { name: "c.json", mimeType: "application/json", buffer: fs.readFileSync(file) }); await N.p.getByText("0 added.").waitFor({ timeout: 5000 });
@@ -173,24 +174,24 @@ module.exports = async function () {
 
   // ---------- the family code
   await p.getByRole("button", { name: "I have a code" }).click(); await p.locator("dialog [name=code]").pressSequentially(CODE.toLowerCase()); await p.getByRole("button", { name: "Use this code" }).click(); await p.getByText("Everything is kept online.").waitFor({ timeout: 15000 });
-  const all = await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("margin:m:")).length);
+  const all = await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("sahifa:m:")).length);
   T.check(online() === all && all > 5, "with the family code every mark is one small entry online (" + online() + ")");
   T.check([...fake.store.values()].every((v) => !v.bytes.includes(Buffer.from("Ramadan")) && v.bytes.length < 600), "locked before it leaves the device, and small");
   const B = await device(); await B.c.addInitScript((c) => localStorage.setItem("asmau-sync-code", c), CODE); await open(B.p, HOME); await sync(B.p);
   const sorted = (x) => JSON.stringify(x.sort((a, b) => (a.id < b.id ? -1 : 1)));
   T.check(sorted(await live(B.p)) === sorted(await live(p)) && /30 days 2026/.test(await B.p.textContent("#nowText")), "an empty device with the code gets all marks back, and the occasion");
   // both without internet, one mark each
-  const add = (q, occ) => q.evaluate((o) => window.DuasMarks.save({ k: "mark", dua: "sabah", occ: o, year: 2026, s: "tick" }).id, occ);
+  const add = (q, occ) => q.evaluate((o) => window.SahifaMarks.save({ k: "mark", dua: "sabah", occ: o, year: 2026, s: "tick" }).id, occ);
   await A.c.setOffline(true); await B.c.setOffline(true); await A.c.route(REAL + "/**", (r) => r.abort()); await B.c.route(REAL + "/**", (r) => r.abort());
   const a1 = await add(p, "from A"), b1 = await add(B.p, "from B"); await sync(p); await sync(B.p);
-  T.check((await p.evaluate(() => window.DuasMarks.state().s)) === "later", "without internet a mark waits on the device");
+  T.check((await p.evaluate(() => window.SahifaMarks.state().s)) === "later", "without internet a mark waits on the device");
   await A.c.unroute(REAL + "/**"); await B.c.unroute(REAL + "/**"); await useFakeWorker(A.c, REAL, fake.url); await useFakeWorker(B.c, REAL, fake.url); await A.c.setOffline(false); await B.c.setOffline(false);
   await sync(p); await sync(B.p); await sync(p);
   const both = async (q) => (await live(q)).filter((x) => x.id === a1 || x.id === b1).length;
   T.check((await both(p)) === 2 && (await both(B.p)) === 2, "two devices without internet, then both online: both marks are on both");
-  await B.p.evaluate((id) => window.DuasMarks.remove(id), a1); await sync(B.p); await sync(p); await sync(B.p); await sync(p);
+  await B.p.evaluate((id) => window.SahifaMarks.remove(id), a1); await sync(B.p); await sync(p); await sync(B.p); await sync(p);
   T.check((await both(p)) === 1 && (await both(B.p)) === 1, "deleted on one, it is gone on the other and does not come back");
-  await p.evaluate((id) => window.DuasMarks.change(id, { occ: "later word" }), b1); await sync(p); await sync(B.p);
+  await p.evaluate((id) => window.SahifaMarks.change(id, { occ: "later word" }), b1); await sync(p); await sync(B.p);
   T.check((await live(B.p)).some((x) => x.id === b1 && x.occ === "later word"), "a change reaches the other device");
   await p.evaluate(() => window.AsmauSync.removeAll()); await sync(p); T.check(online() > 5 && (await live(p)).length > 3, "“delete everything online” in the recorder leaves the marks on the device, and they go online again");
 
@@ -220,14 +221,14 @@ module.exports = async function () {
   const games = () => w.evaluate(async () => (await (await caches.open("asmau-files")).keys()).map((r) => r.url));
   const kept = await games(); T.check(!kept.some((u) => u.includes("/" + S.AT + "/")), "visiting Asmau does not download the duas");
   await w.goto(HOME); await w.waitForFunction((at) => navigator.serviceWorker.controller && navigator.serviceWorker.controller.scriptURL.endsWith(at), "/" + S.AT + "/sw.js", { timeout: 20000 });
-  await w.evaluate(() => { window.DuasMarks.setNow("Ramadan", 2026); window.DuasMarks.tick("kumayl"); });
+  await w.evaluate(() => { window.SahifaMarks.setNow("Ramadan", 2026); window.SahifaMarks.tick("kumayl"); });
   await W.c.setOffline(true); await open(w, K);
   T.check((await w.locator("#slipEnd .tick:not(.dash)").count()) === 1 && (S.real ? (await w.locator(".part").count()) === dua.parts.length : await w.locator("#missing").isVisible()), "a dua never opened before opens without internet, with its marks");
   await w.click("#readBtn"); T.check((await w.locator("#slipEnd .tick:not(.dash)").count()) === 2, "and a tick can be made");
   T.check((await games()).length === kept.length, "Asmau's saved games are left alone");
   await w.goto(site.url, { waitUntil: "load" }); T.check(/Asmau/.test(await w.textContent("h1")), "and Asmau itself still opens");
   await W.c.setOffline(false); await w.goto(site.url + "reset.html", { waitUntil: "networkidle" }); const btn = w.locator("button").first(); if (await btn.count()) await btn.click().catch(() => {}); await w.waitForTimeout(1500);
-  await w.goto(HOME); T.check((await w.evaluate(() => window.DuasMarks.count())) === 2, "refreshing Asmau keeps the marks");
+  await w.goto(HOME); T.check((await w.evaluate(() => window.SahifaMarks.count())) === 2, "refreshing Asmau keeps the marks");
   await W.c.close();
 
   T.check(!errs.length, "no errors on the pages" + (errs.length ? ": " + errs.slice(0, 3).join(" | ") : ""));

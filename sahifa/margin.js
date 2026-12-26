@@ -4,7 +4,7 @@
 */
 (function () {
   "use strict";
-  var M = window.DuasMarks, T = window.DuasT;
+  var M = window.SahifaMarks, T = window.SahifaT;
 
   function el(tag, attrs, kids) {
     var e = document.createElement(tag);
@@ -171,7 +171,7 @@
 
   /* ---------- keeping the marks ---------- */
   function saveCopy() {
-    var name = "asmau-margin-" + M.today() + ".json", text = M.copy();
+    var name = "asmau-sahifa-" + M.today() + ".json", text = M.copy();
     var file = null;
     try { file = new File([text], name, { type: "application/json" }); } catch (e) { /* an old browser */ }
     if (file && navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia("(pointer: coarse)").matches) {
@@ -247,7 +247,7 @@
   // a device with marks asks the browser not to clear them when space runs low (as Asmau does, scripts/KEEPING.md)
   function hold() { try { navigator.storage.persist().catch(function () {}); } catch (e) { /* not supported */ } }
 
-  window.DuasMargin = { el: el, sign: sign, dash: dash, held: held, arabic: arabic, mixed: mixed, slip: slip, sheet: sheet, edit: editSheet, nowSheet: nowSheet, keepSheet: keepSheet, saveCopy: saveCopy, occText: occText, markText: markText, hold: hold };
+  window.SahifaMargin = { el: el, sign: sign, dash: dash, held: held, arabic: arabic, mixed: mixed, slip: slip, sheet: sheet, edit: editSheet, nowSheet: nowSheet, keepSheet: keepSheet, saveCopy: saveCopy, occText: occText, markText: markText, hold: hold };
 
   if ("serviceWorker" in navigator) {
     var here = document.currentScript.src;

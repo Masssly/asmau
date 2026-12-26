@@ -9,7 +9,7 @@ const { spawnSync } = require("child_process");
 const path = require("path");
 const { plan, changedFiles, fullDueToday, markFull } = require("./plan");
 
-const ALL = ["landing", "narration", "offline", "sync", "update", "playthrough", "counting", "gate", "notes", "sound", "live", "migrate", "lang", "why", "voice", "keep", "move", "record", "wird", "duas"];
+const ALL = ["landing", "narration", "offline", "sync", "update", "playthrough", "counting", "gate", "notes", "sound", "live", "migrate", "lang", "why", "voice", "keep", "move", "record", "wird", "sahifa"];
 const arg = process.argv[2];
 let groups, worker, full = false;
 if (arg === "quick") {

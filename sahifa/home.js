@@ -1,10 +1,10 @@
 // The first page: the contents page of the book, with the pencil in its margin.
 (function () {
   "use strict";
-  var M = window.DuasMarks, T = window.DuasT, G = window.DuasMargin, W = window.DuasWhen, el = G.el, list = window.DUAS_LIST;
+  var M = window.SahifaMarks, T = window.SahifaT, G = window.SahifaMargin, W = window.SahifaWhen, el = G.el, list = window.SAHIFA_LIST;
   var $ = function (id) { return document.getElementById(id); }, data = {};
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function shift() { var n = parseInt(get("margin:moon"), 10); return n === 1 || n === -1 ? n : 0; }
+  function shift() { var n = parseInt(get("sahifa:moon"), 10); return n === 1 || n === -1 ? n : 0; }
   // ?now=2027-02-08T20:00 shows the page as it is at that time (for the tests and for looking at it)
   function clock() { var q = /[?&]now=([\dT:-]+)/.exec(location.search), d = q ? new Date(q[1]) : new Date(); return isNaN(d) ? new Date() : d; }
 
@@ -12,7 +12,7 @@
   function drawSky(c, id, p, words) {
     var r = Math.min(window.devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight, x = c.getContext("2d");
     c.width = w * r; c.height = h * r; x.scale(r, r);
-    window.DuasSky.paint(x, w, h, id, p, { words: words ? window.DuasSky.lines(words, c.getBoundingClientRect()) : null });
+    window.SahifaSky.paint(x, w, h, id, p, { words: words ? window.SahifaSky.lines(words, c.getBoundingClientRect()) : null });
   }
 
   function top() {
@@ -21,7 +21,7 @@
     box.hidden = !f;
     if (f) {
       var ready = list.some(function (x) { return x.id === f.id && x.ready; }), c = el("canvas", { "aria-hidden": "true" });
-      box.appendChild(el(ready ? "a" : "div", { class: "fit" + (window.DuasSky.at(f.id, 0).day ? " day" : ""), href: ready ? f.id + "/" : null }, [c,
+      box.appendChild(el(ready ? "a" : "div", { class: "fit" + (window.SahifaSky.at(f.id, 0).day ? " day" : ""), href: ready ? f.id + "/" : null }, [c,
         el("span", { class: "fit-in" }, [el("small", { text: T("fits." + f.why) }), el("strong", { text: title(f.id) }), ready ? el("span", { class: "fit-go", text: T("open") }) : null])]));
       drawSky(c, f.id, f.id === "kumayl" ? 0.75 : 0.35, box.querySelectorAll(".fit-in > *"));
     }
@@ -57,7 +57,7 @@
       pick.textContent = "";
       [-1, 0, 1].forEach(function (v) {
         pick.appendChild(el("button", { type: "button", "aria-pressed": String(v === n), text: v ? T("dayShift", { n: v > 0 ? "+1" : "−1" }) : T("dayOff"), on: { click: function () {
-          try { localStorage.setItem("margin:moon", String(v)); } catch (e) { /* only for now */ }
+          try { localStorage.setItem("sahifa:moon", String(v)); } catch (e) { /* only for now */ }
           draw(); top();
         } } }));
       });

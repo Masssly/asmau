@@ -214,18 +214,18 @@ things work; this file holds the decisions that must not be lost between session
   `shared/recorder.js`, `narration.js`, `mp3.js`, `sync.js` and `config.js`, and keeps recordings as `wird:<line>` beside the
   stories': `tests/wird.test.js` tests that. It ships no recitation: nobody's voice, the owner's included, is
   ever published there. It is linked only from For parents → See our other tools, `web-only`: not in the store apps.
-- **asmau.org/duas** (owner, 26 December 2026): seven long duas (`duas/`), a tool for grown-ups, plain files with no build step. After any
-  change there: `node scripts/duas.js` (its own offline copy, caches `margin-…`), then `node tests/run.js duas`. Rules:
-  - **Its name and address stand in one place, `scripts/duas.json`.** To change them: `node scripts/duas.js name "<New name>" <new-folder>`, then
-    `node scripts/build-offline.js`. Storage keys (`margin:…`), online names (`margin.…`) and caches (`margin-…`) hold neither, and never change.
+- **asmau.org/sahifa**, "Sahifa" (owner, 26 December 2026): seven long duas (`sahifa/`), a tool for grown-ups, plain files with no build step. After any
+  change there: `node scripts/sahifa.js` (its own offline copy, caches `sahifa-…`), then `node tests/run.js sahifa`. Rules:
+  - The line below the name stays: "Seven duas of Imam Ali and Imam Zayn al-Abidin". People who know the whole Sahifa would expect all 54.
+  - Storage keys (`sahifa:…`) and online names (`sahifa.…`) never change once it is live: people's marks are under them.
   - Arabic is shown in the King Fahd Complex's Hafs font (`fonts/hafs.18.ttf`, owner's wish, 26 December 2026): never changed or cut down. Only on the
     screen the sukun becomes the mushaf's sign (`arabic()` in margin.js), and punctuation comes from Amiri. A sign that is new in a later text:
     look at it in this font first; the test stops until it is on its list.
   - `var` in a text (readings of other copies) is never in the running text, only behind the small asterisk.
-  - The texts are `duas/data/<id>.json`, copied as delivered, never typed, corrected or "improved"; `duas/SHA256SUMS` holds each one's
+  - The texts are `sahifa/data/<id>.json`, copied as delivered, never typed, corrected or "improved"; `sahifa/SHA256SUMS` holds each one's
     checksum. No recitation is published.
   - The sky (`sky.js`) never makes the words hard to read: the test measures every step. No people, no picture files; still with "reduce motion".
   - The marks (`marks.js`) are the reader's own and must last for years: one entry per mark, a deleted one stays as an empty entry, a
-    copy only adds. Online their names start with `margin.` and have no ":", so no recording page takes them. Never change this format
+    copy only adds. Online their names start with `sahifa.` and have no ":", so no recording page takes them. Never change this format
     without moving the old marks.
   - No streaks, reminders, percentages or blame. Nobody's real marks in this repository.

@@ -5,13 +5,13 @@
     - The sky behind the words stays on one side: dark with light words, or (Fitr and Friday) light with dark words.
       Bright things (the dawn, the sun, the moon) live in a band at the bottom of the screen, near the horizon, where a
       moon really is at the start of a month. The words fade out before they reach that band (style.css, #front).
-    - tests/duas.test.js measures the contrast of every colour on every step of every sky (WCAG AA, 4.5 to 1).
+    - tests/sahifa.test.js measures the contrast of every colour on every step of every sky (WCAG AA, 4.5 to 1).
 
-  DuasSky.at(id, p)                         the colours: { top, mid, low, ink, soft, accent, glow, gs, ground }
-  DuasSky.paint(ctx, w, h, id, p, opt)      draws it. opt: { parts, lit, words }: the number of parts, how many are reached,
+  SahifaSky.at(id, p)                         the colours: { top, mid, low, ink, soft, accent, glow, gs, ground }
+  SahifaSky.paint(ctx, w, h, id, p, opt)      draws it. opt: { parts, lit, words }: the number of parts, how many are reached,
                                             and where words stand: no star shines behind them (a dot there looks like a
                                             letter's dot), it comes back when they have moved on
-  DuasSky.lines(elements, box)              the lines of their words, for opt.words: [[left, top, right, bottom, 0 to 1]]
+  SahifaSky.lines(elements, box)              the lines of their words, for opt.words: [[left, top, right, bottom, 0 to 1]]
 */
 (function (root) {
   "use strict";
@@ -207,6 +207,6 @@
     hills(ctx, w, h, c.ground, small ? 0.93 : 0.985, small ? 0.05 : 0.01, 4.2, 1);
   }
 
-  root.DuasSky = { at: at, paint: paint, lines: lines, css: css, ids: Object.keys(SKIES), still: function (id) { return (SKIES[id] || SKIES.kumayl).still; } };
-  if (typeof module !== "undefined") module.exports = root.DuasSky;
+  root.SahifaSky = { at: at, paint: paint, lines: lines, css: css, ids: Object.keys(SKIES), still: function (id) { return (SKIES[id] || SKIES.kumayl).still; } };
+  if (typeof module !== "undefined") module.exports = root.SahifaSky;
 })(typeof window !== "undefined" ? window : globalThis);

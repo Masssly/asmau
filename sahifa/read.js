@@ -1,14 +1,14 @@
 // The reading page of one dua: the text on one long page, the sky that turns behind it, the margin at both ends.
 (function () {
   "use strict";
-  var M = window.DuasMarks, T = window.DuasT, G = window.DuasMargin, Sky = window.DuasSky, el = G.el;
+  var M = window.SahifaMarks, T = window.SahifaT, G = window.SahifaMargin, Sky = window.SahifaSky, el = G.el;
   var id = document.body.getAttribute("data-dua"), $ = function (x) { return document.getElementById(x); };
   var root = document.documentElement, calm = matchMedia("(prefers-reduced-motion: reduce)");
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function set(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* only for now */ } }
 
   /* ---------- how the text looks ---------- */
-  var look = Object.assign({ ar: true, en: true, size: 2 }, get("margin:look"));
+  var look = Object.assign({ ar: true, en: true, size: 2 }, get("sahifa:look"));
   var SIZES = [[24, 16], [27, 17], [31, 18.5], [36, 21], [42, 24], [49, 28]];
   function applyLook() {
     var s = SIZES[look.size] || SIZES[2];
@@ -16,7 +16,7 @@
     root.classList.toggle("no-ar", !look.ar); root.classList.toggle("no-en", !look.en);
   }
   // change the look and stay at the same words
-  function relook(f) { var at = here(), y = at ? at.getBoundingClientRect().top : 0; f(); set("margin:look", look); applyLook(); if (at) window.scrollBy(0, at.getBoundingClientRect().top - y); measure(); }
+  function relook(f) { var at = here(), y = at ? at.getBoundingClientRect().top : 0; f(); set("sahifa:look", look); applyLook(); if (at) window.scrollBy(0, at.getBoundingClientRect().top - y); measure(); }
   function textSheet() {
     var box = el("div");
     function draw() {
@@ -103,8 +103,8 @@
     placeTimer = setTimeout(function () {
       if (!moved) return;                                   // just opened: the place from last time stands
       var e = here(), last = parts[parts.length - 1];
-      if (last && last.getBoundingClientRect().bottom < window.innerHeight) set("margin:place:" + id, null);
-      else if (e && e !== parts[0]) set("margin:place:" + id, { part: e.getAttribute("data-part") });
+      if (last && last.getBoundingClientRect().bottom < window.innerHeight) set("sahifa:place:" + id, null);
+      else if (e && e !== parts[0]) set("sahifa:place:" + id, { part: e.getAttribute("data-part") });
     }, 400);
   }
   window.addEventListener("scroll", function () { if (!moved && window.scrollY > 40) moved = true; aim(); notePlace(); }, { passive: true });
@@ -131,15 +131,15 @@
     var m = M.tick(id), say = $("said");
     say.textContent = "";
     if (!m) { say.textContent = T("noSpace"); return; }
-    fresh = m.id; G.hold(); set("margin:place:" + id, null); margins();
+    fresh = m.id; G.hold(); set("sahifa:place:" + id, null); margins();
     $("readBtn").hidden = true;
     var undo = el("button", { type: "button", class: "quiet", text: T("undo"), on: { click: function () {
       M.remove(m.id); fresh = null; margins(); $("readBtn").hidden = false; say.textContent = T("undone"); $("readBtn").focus();
     } } });
     say.appendChild(el("span", { text: T("written") + " " })); say.appendChild(undo);
     // said once, after the first tick, when nothing else keeps the marks
-    if (!M.code() && !get("margin:told")) {
-      set("margin:told", 1);
+    if (!M.code() && !get("sahifa:told")) {
+      set("sahifa:told", 1);
       var note = el("div", { class: "once", id: "once" }, [el("p", { text: T("keepOnce") }), el("div", { class: "row" }, [
         el("button", { type: "button", class: "go", text: T("keepCode"), on: { click: G.keepSheet } }),
         el("button", { type: "button", class: "quiet", text: T("keepFile"), on: { click: function () { G.saveCopy(); } } })])]);
@@ -174,7 +174,7 @@
     row(T("aboutFrom"), j.from); row(T("aboutWhen"), j.when); row(T("aboutSource"), j.source);
     if (!/checked by a scholar/.test(j.source || "")) ab.appendChild(el("p", { class: "honest", text: T("englishNew") }));
     $("aboutBox").hidden = false; $("end").hidden = false;
-    var was = get("margin:place:" + id), e = was && document.getElementById("p-" + was.part);
+    var was = get("sahifa:place:" + id), e = was && document.getElementById("p-" + was.part);
     if (e) {
       var b = $("goOn"); b.hidden = false;
       b.addEventListener("click", function () { b.hidden = true; moved = true; window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.2); });

@@ -2,10 +2,10 @@
   Every word of the pages that is not part of a dua, in one place, so that other languages can follow: add a block with
   the same keys. {x} is filled in by the page. What belongs to one dua (title, source, about) is in data/<id>.json.
 */
-window.DUAS_WORDS = {
+window.SAHIFA_WORDS = {
   en: {
-    site: "Duas",
-    tagline: "Seven long duas, and a margin for your pencil",
+    site: "Sahifa",
+    tagline: "Seven duas of Imam Ali and Imam Zayn al-Abidin",
     home: "All duas",
     // short names, used until a dua's data file gives its own title
     names: {
@@ -84,9 +84,9 @@ window.DUAS_WORDS = {
   }
 };
 (function () {
-  var W = window.DUAS_WORDS.en;
+  var W = window.SAHIFA_WORDS.en;
   function get(key) { return key.split(".").reduce(function (o, k) { return o == null ? o : o[k]; }, W); }
-  window.DuasT = function (key, v) {
+  window.SahifaT = function (key, v) {
     var s = get(key);
     if (typeof s === "string" && v) s = s.replace(/\{(\w+)\}/g, function (m, k) { return v[k] == null ? "" : v[k]; });
     return s == null ? key : s;

@@ -3,7 +3,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const ROOT = path.join(__dirname, ".."), AT = require("../scripts/duas.json").folder, REAL = path.join(ROOT, AT, "data", "kumayl.json");
+const ROOT = path.join(__dirname, ".."), AT = "sahifa", REAL = path.join(ROOT, AT, "data", "kumayl.json");
 
 // forty passages of al-Wird al-Latif, taken as they are from the built Wird page
 function sample() {
@@ -26,8 +26,8 @@ async function route(context) {
 const MARKS = [["kumayl", "Ramadan", 2023], ["kumayl", "Ramadan", 2024], ["kumayl", "30 days", 2024], ["kumayl", "30 days", 2024, null, "ring"], ["kumayl", "Umrah", 2025, "2025-05-08"], ["kumayl", "Ramadan", 2026, null, "none"], ["kumayl", "Post Ramadan", 2026, "2026-04-02"],
   ["sabah", "Ramadan", 2025], ["sabah", "30 days", 2026, "2026-12-14"], ["tahmid", "Umrah", 2025], ["makarim", "30 days", 2026, "2026-12-20"], ["ramadan-welcome", "Ramadan", 2026, "2026-02-18"], ["ramadan-farewell", "Ramadan", 2025], ["fitr-jumua", "Post Ramadan", 2026, "2026-03-20"]];
 const marks = (page, set = MARKS) => page.evaluate(async (m) => {
-  for (const [dua, occ, year, day, s] of m) { window.DuasMarks.save({ k: "mark", dua, occ, year, day: day || null, s: s || "tick" }); await new Promise((r) => setTimeout(r, 5)); }
-  window.DuasMarks.setNow("30 days", 2026, new Date("2026-12-10T12:00"));
+  for (const [dua, occ, year, day, s] of m) { window.SahifaMarks.save({ k: "mark", dua, occ, year, day: day || null, s: s || "tick" }); await new Promise((r) => setTimeout(r, 5)); }
+  window.SahifaMarks.setNow("30 days", 2026, new Date("2026-12-10T12:00"));
 }, set);
 
 module.exports = { AT, dua, real, route, marks };

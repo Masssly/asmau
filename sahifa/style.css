@@ -1,9 +1,9 @@
-/* Duas. Two papers: the book (first page, slips, sheets) and the sky (reading). Pencil is always on paper. */
+/* Sahifa. Two papers: the book (first page, slips, sheets) and the sky (reading). Pencil is always on paper. */
 @font-face { font-family: Amiri; src: url(fonts/Amiri-Regular.ttf); font-weight: 400; font-display: swap; }
 @font-face { font-family: Amiri; src: url(fonts/Amiri-Bold.ttf); font-weight: 700; font-display: swap; }
 /* The King Fahd Complex's Hafs font, for the words of the duas. Its terms allow no change and no cutting down: the file is copied as it is.
    In it a comma, a full stop, a question mark and a number are the ornaments of the mushaf, so only letters and signs are taken
-   from it (tests/duas.test.js knows the ones that were looked at); all else comes from Amiri. The sukun: margin.js, arabic(). */
+   from it (tests/sahifa.test.js knows the ones that were looked at); all else comes from Amiri. The sukun: margin.js, arabic(). */
 @font-face { font-family: Mushaf; src: url(fonts/hafs.18.ttf); font-display: swap; unicode-range: U+20, U+621-63A, U+640-655, U+670-671, U+6E1; }
 @font-face { font-family: Caveat; src: url(fonts/caveat-latin-ext-500-normal.woff2); font-display: swap; unicode-range: U+0100-02FF, U+1E00-1EFF; }
 @font-face { font-family: Caveat; src: url(fonts/caveat-latin-500-normal.woff2); font-display: swap; unicode-range: U+0000-00FF, U+2010-2027, U+2212; }
@@ -55,7 +55,8 @@ button { cursor: pointer; }
 /* ---------- the first page: the contents page of the book ---------- */
 .book { background: var(--paper); color: var(--text); min-height: 100vh; }
 .book main { max-width: 640px; margin: 0 auto; padding: calc(26px + env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom)); }
-.book h1 { font: 700 34px/1.1 var(--serif); margin: 0; }
+.book h1 { font: 700 34px/1.1 var(--serif); margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.book h1 .ar { font: 400 36px/1.5 var(--mushaf); }
 .book .tag { margin: 4px 0 0; color: var(--quiet); }
 .fit { position: relative; display: block; height: 132px; margin: 20px 0 0; border-radius: 4px; overflow: hidden; color: #f3ecdc; text-decoration: none; }
 .fit canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

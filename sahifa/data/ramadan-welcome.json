@@ -1,0 +1,275 @@
+{
+ "id": "ramadan-welcome",
+ "title_ar": "دُعَاءُ دُخُولِ شَهْرِ رَمَضَانَ",
+ "title": "Dua for the beginning of Ramadan",
+ "from": "Imam Ali ibn al-Husayn, Zayn al-Abidin, known as al-Sajjad (peace be upon him): al-Sahifa al-Sajjadiyya, dua 44.",
+ "when": "At the beginning of the month of Ramadan: the heading in the Sahifa says that this was the Imam's dua when the month of Ramadan began (heading of dua 44, erfan.ir). Wikishia gives the same time (\"Forty-fourth Supplication of al-Sahifa al-Sajjadiyya\").",
+ "source": "Arabic compared letter by letter from several online copies: erfan.ir, Persian Wikishia (rev. 1555984), Arabic Wikisource (rev. 591900), Arabic Wikishia (rev. 319464). Where they differ, printed editions in the library lib.eshia.ir were looked up. The English is new and has not yet been checked by a scholar.",
+ "about": "The Imam thanks Allah for the month and describes what a true fast is: not only the stomach fasts, but also the eyes, the ears, the hands, the feet and the tongue. He names the duties of a believer in this month and asks for protection from Satan (Wikishia, \"Forty-fourth Supplication of al-Sahifa al-Sajjadiyya\"). Several verses of the Quran are woven into it.",
+ "parts": [
+  {
+   "id": "w001",
+   "ar": "الْحَمْدُ لِلَّهِ الَّذِي هَدَانَا لِحَمْدِهِ، وَجَعَلَنَا مِنْ أَهْلِهِ لِنَكُونَ لِإِحْسَانِهِ مِنَ الشَّاكِرِينَ، وَلِيَجْزِيَنَا عَلَى ذَلِكَ جَزَاءَ الْمُحْسِنِينَ",
+   "en": "Praise be to Allah, who guided us to praise Him. He made us people of praise, so that we would be thankful for His kindness, and so that He would reward us for it as He rewards those who do good."
+  },
+  {
+   "id": "w002",
+   "ar": "وَالْحَمْدُ لِلَّهِ الَّذِي حَبَانَا بِدِينِهِ، وَاخْتَصَّنَا بِمِلَّتِهِ، وَسَبَّلَنَا فِي سُبُلِ إِحْسَانِهِ لِنَسْلُكَهَا بِمَنِّهِ إِلَى رِضْوَانِهِ،",
+   "en": "Praise be to Allah, who gave us His religion and chose us for His faith. He set us on the paths of His kindness, so that by His grace we can walk them to where He is pleased with us."
+  },
+  {
+   "id": "w003",
+   "ar": "حَمْداً يَتَقَبَّلُهُ مِنَّا، وَيَرْضَى بِهِ عَنَّا",
+   "en": "Let it be a praise that He accepts from us, and that makes Him pleased with us."
+  },
+  {
+   "id": "w004",
+   "ar": "وَالْحَمْدُ لِلَّهِ الَّذِي جَعَلَ مِنْ تِلْكَ السُّبُلِ شَهْرَهُ شَهْرَ رَمَضَانَ،",
+   "en": "Praise be to Allah, who made one of those paths His month, the month of Ramadan,"
+  },
+  {
+   "id": "w005",
+   "ar": "شَهْرَ الصِّيَامِ، وَشَهْرَ الْإِسْلَامِ، وَشَهْرَ الطَّهُورِ، وَشَهْرَ التَّمْحِيصِ، وَشَهْرَ الْقِيَامِ",
+   "en": "the month of fasting, the month of Islam, the month of purity, the month of testing, the month of standing in prayer,"
+  },
+  {
+   "id": "w006",
+   "ar": "الَّذِي أُنْزِلَ فِيهِ الْقُرْآنُ، هُدىً لِلنَّاسِ، وَبَيِّنَاتٍ مِنَ الْهُدَى وَالْفُرْقَانِ",
+   "en": "in which the Quran was sent down as guidance for people, and as clear signs of guidance and of telling right from wrong.",
+   "quran": "2:185"
+  },
+  {
+   "id": "w007",
+   "ar": "فَأَبَانَ فَضِيلَتَهُ عَلَى سَائِرِ الشُّهُورِ بِمَا جَعَلَ لَهُ مِنَ الْحُرُمَاتِ الْمَوْفُورَةِ، وَالْفَضَائِلِ الْمَشْهُورَةِ،",
+   "en": "He made it clear how far this month stands above all other months, through the many sacred honours He gave it and its well-known merits."
+  },
+  {
+   "id": "w008",
+   "ar": "فَحَرَّمَ فِيهِ مَا أَحَلَّ فِي غَيْرِهِ إِعْظَاماً، وَحَجَرَ فِيهِ الْمَطَاعِمَ وَالْمَشَارِبَ إِكْرَاماً،",
+   "en": "To show how great it is, He forbade in it what He allows at other times. Out of respect for it, He held back food and drink in it."
+  },
+  {
+   "id": "w009",
+   "ar": "وَجَعَلَ لَهُ وَقْتاً بَيِّناً لَا يُجِيزُ جَلَّ وَعَزَّ أَنْ يُقَدَّمَ قَبْلَهُ، وَلَا يَقْبَلُ أَنْ يُؤَخَّرَ عَنْهُ.",
+   "en": "He gave it a clear time. He, the Great and Mighty, does not allow it to come earlier, and He does not accept that it is put off."
+  },
+  {
+   "id": "w010",
+   "ar": "ثُمَّ فَضَّلَ لَيْلَةً وَاحِدَةً مِنْ لَيَالِيهِ عَلَى لَيَالِي أَلْفِ شَهْرٍ، وَسَمَّاهَا لَيْلَةَ الْقَدْرِ،",
+   "en": "Then He raised one of its nights above the nights of a thousand months, and called it the Night of Decree.",
+   "quran": "cf. 97:3"
+  },
+  {
+   "id": "w011",
+   "ar": "تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِمْ مِنْ كُلِّ أَمْرٍ سَلَامٌ",
+   "en": "In that night the angels and the Spirit come down, with their Lord's permission, with every command. It is peace,",
+   "quran": "cf. 97:4"
+  },
+  {
+   "id": "w012",
+   "ar": "دَائِمُ الْبَرَكَةِ إِلَى طُلُوعِ الْفَجْرِ عَلَى مَنْ يَشَاءُ مِنْ عِبَادِهِ بِمَا أَحْكَمَ مِنْ قَضَائِهِ.",
+   "en": "and its blessing lasts until the break of dawn, for whoever He wills among His servants, through the decree He has made firm.",
+   "quran": "cf. 97:5"
+  },
+  {
+   "id": "w013",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَأَلْهِمْنَا مَعْرِفَةَ فَضْلِهِ وَإِجْلَالَ حُرْمَتِهِ، وَالتَّحَفُّظَ مِمَّا حَظَرْتَ فِيهِ،",
+   "en": "O Allah, bless Muhammad and his family. Inspire us to know how good this month is, to honour what is sacred in it, and to guard ourselves from what You have forbidden in it."
+  },
+  {
+   "id": "w014",
+   "ar": "وَأَعِنَّا عَلَى صِيَامِهِ بِكَفِّ الْجَوَارِحِ عَنْ مَعَاصِيكَ، وَاسْتِعْمَالِهَا فِيهِ بِمَا يُرْضِيكَ حَتَّى لَا نُصْغِيَ بِأَسْمَاعِنَا إِلَى لَغْوٍ، وَلَا نُسْرِعَ بِأَبْصَارِنَا إِلَى لَهْوٍ",
+   "en": "Help us to fast it by keeping our limbs from disobeying You, and by using them in this month for what pleases You. Then we will not listen to empty talk with our ears, or hurry to distractions with our eyes."
+  },
+  {
+   "id": "w015",
+   "ar": "وَحَتَّى لَا نَبْسُطَ أَيْدِيَنَا إِلَى مَحْظُورٍ، وَلَا نَخْطُوَ بِأَقْدَامِنَا إِلَى مَحْجُورٍ،",
+   "en": "Then we will not reach out our hands to what is forbidden, or walk with our feet to what is closed to us."
+  },
+  {
+   "id": "w016",
+   "ar": "وَحَتَّى لَا تَعِيَ بُطُونُنَا إِلَّا مَا أَحْلَلْتَ، وَلَا تَنْطِقَ أَلْسِنَتُنَا إِلَّا بِمَا مَثَّلْتَ،",
+   "en": "Then our stomachs will hold only what You have allowed, and our tongues will say only what You have set before us."
+  },
+  {
+   "id": "w017",
+   "ar": "وَلَا نَتَكَلَّفَ إِلَّا مَا يُدْنِي مِنْ ثَوَابِكَ، وَلَا نَتَعَاطَى إِلَّا الَّذِي يَقِي مِنْ عِقَابِكَ،",
+   "en": "Then we will work only for what brings us closer to Your reward, and do only what protects us from Your punishment."
+  },
+  {
+   "id": "w018",
+   "ar": "ثُمَّ خَلِّصْ ذَلِكَ كُلَّهُ مِنْ رِئَاءِ الْمُرَاءِينَ، وَسُمْعَةِ الْمُسْمِعِينَ،",
+   "en": "And cleanse all of this from the showing off of those who want to be seen, and from the fame-seeking of those who want to be heard of."
+  },
+  {
+   "id": "w019",
+   "ar": "لَا نُشْرِكُ فِيهِ أَحَداً دُونَكَ، وَلَا نَبْتَغِي فِيهِ مُرَاداً سِوَاكَ.",
+   "en": "Let us not make anyone a partner with You in it, and let us look for nothing in it but You."
+  },
+  {
+   "id": "w020",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَقِفْنَا فِيهِ عَلَى مَوَاقِيتِ الصَّلَوَاتِ الْخَمْسِ بِحُدُودِهَا الَّتِي حَدَّدْتَ، وَفُرُوضِهَا الَّتِي فَرَضْتَ،",
+   "en": "O Allah, bless Muhammad and his family. In this month, help us to keep to the times of the five prayers, with the limits You have set, the duties You have made binding,"
+  },
+  {
+   "id": "w021",
+   "ar": "وَوَظَائِفِهَا الَّتِي وَظَّفْتَ، وَأَوْقَاتِهَا الَّتِي وَقَّتَّ",
+   "en": "the tasks You have given, and the hours You have fixed."
+  },
+  {
+   "id": "w022",
+   "ar": "وَأَنْزِلْنَا فِيهَا مَنْزِلَةَ الْمُصِيبِينَ لِمَنَازِلِهَا، الْحَافِظِينَ لِأَرْكَانِهَا،",
+   "en": "In these prayers, give us the place of those who reach their high ranks and guard their pillars."
+  },
+  {
+   "id": "w023",
+   "ar": "الْمُؤَدِّينَ لَهَا فِي أَوْقَاتِهَا عَلَى مَا سَنَّهُ عَبْدُكَ وَرَسُولُكَ صَلَوَاتُكَ عَلَيْهِ وَآلِهِ فِي رُكُوعِهَا وَسُجُودِهَا وَجَمِيعِ فَوَاضِلِهَا",
+   "en": "They pray them on time, in the way that Your servant and messenger taught, Your blessings be on him and his family. They follow him in the bowing, the prostration and all the good acts of the prayer,"
+  },
+  {
+   "id": "w024",
+   "ar": "عَلَى أَتَمِّ الطَّهُورِ وَأَسْبَغِهِ، وَأَبْيَنِ الْخُشُوعِ وَأَبْلَغِهِ.",
+   "en": "with the fullest and most complete purity, and with the clearest and deepest humility."
+  },
+  {
+   "id": "w025",
+   "ar": "وَوَفِّقْنَا فِيهِ لِأَنْ نَصِلَ أَرْحَامَنَا بِالْبِرِّ وَالصِّلَةِ، وَأَنْ نَتَعَاهَدَ جِيرَانَنَا بِالْإِفْضَالِ وَالْعَطِيَّةِ،",
+   "en": "In this month, help us to stay close to our relatives with kindness and gifts, and to look after our neighbours with generosity and giving."
+  },
+  {
+   "id": "w026",
+   "ar": "وَأَنْ نُخَلِّصَ أَمْوَالَنَا مِنَ التَّبِعَاتِ، وَأَنْ نُطَهِّرَهَا بِإِخْرَاجِ الزَّكَوَاتِ،",
+   "en": "Help us to free our wealth from what we owe to others, and to make it pure by paying the zakat."
+  },
+  {
+   "id": "w027",
+   "ar": "وَأَنْ نُرَاجِعَ مَنْ هَاجَرَنَا، وَأَنْ نُنْصِفَ مَنْ ظَلَمَنَا،",
+   "en": "Help us to go back to those who have broken with us, and to be fair to those who have wronged us."
+  },
+  {
+   "id": "w028",
+   "ar": "وَأَنْ نُسَالِمَ مَنْ عَادَانَا حَاشَى مَنْ عُودِيَ فِيكَ وَلَكَ، فَإِنَّهُ الْعَدُوُّ الَّذِي لَا نُوَالِيهِ، وَالْحِزْبُ الَّذِي لَا نُصَافِيهِ.",
+   "en": "Help us to make peace with those who are against us, except those we oppose for Your sake and because of You. They are the enemy we do not befriend, and the group we are not close to."
+  },
+  {
+   "id": "w029",
+   "ar": "وَأَنْ نَتَقَرَّبَ إِلَيْكَ فِيهِ مِنَ الْأَعْمَالِ الزَّاكِيَةِ بِمَا تُطَهِّرُنَا بِهِ مِنَ الذُّنُوبِ، وَتَعْصِمُنَا فِيهِ مِمَّا نَسْتَأْنِفُ مِنَ الْعُيُوبِ،",
+   "en": "Help us to come close to You in this month with pure deeds. Through them, cleanse us of sins, and protect us from starting on new faults."
+  },
+  {
+   "id": "w030",
+   "ar": "حَتَّى لَا يُورِدَ عَلَيْكَ أَحَدٌ مِنْ مَلَائِكَتِكَ إِلَّا دُونَ مَا نُورِدُ مِنْ أَبْوَابِ الطَّاعَةِ لَكَ، وَأَنْوَاعِ الْقُرْبَةِ إِلَيْكَ.",
+   "en": "Then whatever any of Your angels brings before You will be less than what we bring, of every kind of obedience to You and every way of coming close to You."
+  },
+  {
+   "id": "w031",
+   "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِحَقِّ هَذَا الشَّهْرِ، وَبِحَقِّ مَنْ تَعَبَّدَ لَكَ فِيهِ مِنِ ابْتِدَائِهِ إِلَى وَقْتِ فَنَائِهِ مِنْ مَلَكٍ قَرَّبْتَهُ،",
+   "en": "O Allah, I ask You by the right of this month, and by the right of all who have worshipped You in it, from its beginning to its end: every angel You have brought near,"
+  },
+  {
+   "id": "w032",
+   "ar": "أَوْ نَبِيٍّ أَرْسَلْتَهُ، أَوْ عَبْدٍ صَالِحٍ اخْتَصَصْتَهُ، أَنْ تُصَلِّيَ عَلَى مُحَمَّدٍ وَآلِهِ،",
+   "en": "every prophet You have sent, and every good servant You have chosen. Bless Muhammad and his family."
+  },
+  {
+   "id": "w033",
+   "ar": "وَأَهِّلْنَا فِيهِ لِمَا وَعَدْتَ أَوْلِيَاءَكَ مِنْ كَرَامَتِكَ، وَأَوْجِبْ لَنَا فِيهِ مَا أَوْجَبْتَ لِأَهْلِ الْمُبَالَغَةِ فِي طَاعَتِكَ،",
+   "en": "Make us worthy in this month of the honour You have promised to those close to You. Give us in it what You give to those who do their utmost to obey You."
+  },
+  {
+   "id": "w034",
+   "ar": "وَاجْعَلْنَا فِي نَظْمِ مَنِ اسْتَحَقَّ الرَّفِيعَ الْأَعْلَى بِرَحْمَتِكَ.",
+   "en": "By Your mercy, place us in the ranks of those who have earned the highest place of all."
+  },
+  {
+   "id": "w035",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَجَنِّبْنَا الْإِلْحَادَ فِي تَوْحِيدِكَ، وَالتَّقْصِيرَ فِي تَمْجِيدِكَ، وَالشَّكَّ فِي دِينِكَ،",
+   "en": "O Allah, bless Muhammad and his family. Keep us from going astray in our belief that You are One, from falling short in glorifying You, from doubting Your religion,"
+  },
+  {
+   "id": "w036",
+   "ar": "وَالْعَمَى عَنْ سَبِيلِكَ، وَالْإِغْفَالَ لِحُرْمَتِكَ، وَالِانْخِدَاعَ لِعَدُوِّكَ الشَّيْطَانِ الرَّجِيمِ",
+   "en": "from being blind to Your path, from neglecting what You hold sacred, and from being fooled by Your enemy, Satan the outcast."
+  },
+  {
+   "id": "w037",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَإِذَا كَانَ لَكَ فِي كُلِّ لَيْلَةٍ مِنْ لَيَالِي شَهْرِنَا هَذَا رِقَابٌ يُعْتِقُهَا عَفْوُكَ، أَوْ يَهَبُهَا صَفْحُكَ فَاجْعَلْ رِقَابَنَا مِنْ تِلْكَ الرِّقَابِ،",
+   "en": "O Allah, bless Muhammad and his family. If in every night of this month of ours there are people Your pardon sets free, or people Your forgiveness releases, let us be among them."
+  },
+  {
+   "id": "w038",
+   "ar": "وَاجْعَلْنَا لِشَهْرِنَا مِنْ خَيْرِ أَهْلٍ وَأَصْحَابٍ.",
+   "en": "And make us some of the best people and companions our month has had."
+  },
+  {
+   "id": "w039",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَامْحَقْ ذُنُوبَنَا مَعَ امِّحَاقِ هِلَالِهِ،",
+   "en": "O Allah, bless Muhammad and his family. Wipe out our sins as the crescent of this month fades away."
+  },
+  {
+   "id": "w040",
+   "ar": "وَاسْلَخْ عَنَّا تَبِعَاتِنَا مَعَ انْسِلَاخِ أَيَّامِهِ حَتَّى يَنْقَضِيَ عَنَّا وَقَدْ صَفَّيْتَنَا فِيهِ مِنَ الْخَطِيئَاتِ، وَأَخْلَصْتَنَا فِيهِ مِنَ السَّيِّئَاتِ.",
+   "en": "Take from us the burden of our wrongs as its days slip away. By the time it leaves us, may You have cleared us in it of our mistakes and freed us from our bad deeds."
+  },
+  {
+   "id": "w041",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَإِنْ مِلْنَا فِيهِ فَعَدِّلْنَا، وَإِنْ زِغْنَا فِيهِ فَقَوِّمْنَا،",
+   "en": "O Allah, bless Muhammad and his family. If we lean the wrong way in this month, bring us back into balance. If we stray in it, set us straight.",
+   "var": "Some copies spell the word زُغْنَا instead of زِغْنَا (\"we stray\"). The meaning is the same."
+  },
+  {
+   "id": "w042",
+   "ar": "وَإِنِ اشْتَمَلَ عَلَيْنَا عَدُوُّكَ الشَّيْطَانُ فَاسْتَنْقِذْنَا مِنْهُ.",
+   "en": "And if Your enemy Satan closes in on us, rescue us from him."
+  },
+  {
+   "id": "w043",
+   "ar": "اللَّهُمَّ اشْحَنْهُ بِعِبَادَتِنَا إِيَّاكَ، وَزَيِّنْ أَوْقَاتَهُ بِطَاعَتِنَا لَكَ،",
+   "en": "O Allah, fill this month with our worship of You, and make its hours beautiful with our obedience to You."
+  },
+  {
+   "id": "w044",
+   "ar": "وَأَعِنَّا فِي نَهَارِهِ عَلَى صِيَامِهِ، وَفِي لَيْلِهِ عَلَى الصَّلَاةِ وَالتَّضَرُّعِ إِلَيْكَ، وَالْخُشُوعِ لَكَ،",
+   "en": "Help us to fast in its days. In its nights, help us to pray, to plead with You, to be humble before You,"
+  },
+  {
+   "id": "w045",
+   "ar": "وَالذِّلَّةِ بَيْنَ يَدَيْكَ حَتَّى لَا يَشْهَدَ نَهَارُهُ عَلَيْنَا بِغَفْلَةٍ، وَلَا لَيْلُهُ بِتَفْرِيطٍ.",
+   "en": "and to lower ourselves in front of You. Then its days will not be witnesses to our carelessness, and its nights will not be witnesses to our neglect."
+  },
+  {
+   "id": "w046",
+   "ar": "اللَّهُمَّ وَاجْعَلْنَا فِي سَائِرِ الشُّهُورِ وَالْأَيَّامِ كَذَلِكَ مَا عَمَّرْتَنَا،",
+   "en": "O Allah, make us like this in all other months and days, for as long as You let us live."
+  },
+  {
+   "id": "w047",
+   "ar": "وَاجْعَلْنَا مِنْ عِبَادِكَ الصَّالِحِينَ الَّذِينَ يَرِثُونَ الْفِرْدَوْسَ هُمْ فِيهَا خَالِدُونَ",
+   "en": "Make us some of Your good servants, who will inherit Paradise, where they will live for ever,",
+   "quran": "23:11"
+  },
+  {
+   "id": "w048",
+   "ar": "وَالَّذِينَ يُؤْتُونَ مَا آتَوْا وَقُلُوبُهُمْ وَجِلَةٌ، أَنَّهُمْ إِلَى رَبِّهِمْ رَاجِعُونَ",
+   "en": "who give what they give with hearts that tremble, because they will return to their Lord,",
+   "quran": "23:60"
+  },
+  {
+   "id": "w049",
+   "ar": "وَمِنَ الَّذِينَ يُسَارِعُونَ فِي الْخَيْرَاتِ وَهُمْ لَهَا سَابِقُونَ",
+   "en": "and some of those who hurry to good deeds and are the first to reach them.",
+   "quran": "23:61"
+  },
+  {
+   "id": "w050",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، فِي كُلِّ وَقْتٍ وَكُلِّ أَوَانٍ وَعَلَى كُلِّ حَالٍ عَدَدَ مَا صَلَّيْتَ عَلَى مَنْ صَلَّيْتَ عَلَيْهِ،",
+   "en": "O Allah, bless Muhammad and his family at every time, in every hour and in every situation, as many times as You have blessed anyone You have blessed,"
+  },
+  {
+   "id": "w051",
+   "ar": "وَأَضْعَافَ ذَلِكَ كُلِّهِ بِالْأَضْعَافِ الَّتِي لَا يُحْصِيهَا غَيْرُكَ، إِنَّكَ فَعَّالٌ لِمَا تُرِيدُ.",
+   "en": "and many times more than all of that, so many that no one but You can count them. You do whatever You will.",
+   "quran": "cf. 11:107"
+  }
+ ]
+}

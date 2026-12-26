@@ -224,8 +224,9 @@ things work; this file holds the decisions that must not be lost between session
   - `var` in a text (readings of other copies) is never in the running text, only behind the small asterisk.
   - The texts are `sahifa/data/<id>.json`, copied as delivered, never typed, corrected or "improved"; `sahifa/SHA256SUMS` holds each one's
     checksum. No recitation is published.
-  - The sky (`sky.js`) never makes the words hard to read: the test measures every step. No people, no picture files; still with "reduce motion".
+  - The sky (`sky.js`) never makes the words hard to read: the test measures every step, and the drawn sky behind the words of all seven at the usual
+    and the largest text. No people, no picture files; still with "reduce motion".
   - The marks (`marks.js`) are the reader's own and must last for years: one entry per mark, a deleted one stays as an empty entry, a
-    copy only adds. Online their names start with `sahifa.` and have no ":", so no recording page takes them. Never change this format
+    copy only adds, and a line with a word it does not know is left out and named, never guessed at. Online their names start with `sahifa.` and have no ":", so no recording page takes them. Never change this format
     without moving the old marks.
   - No streaks, reminders, percentages or blame. Nobody's real marks in this repository.

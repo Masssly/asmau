@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dua for Eid al-Fitr and Friday · Sahifa</title>
+<meta name="theme-color" content="#10163a">
+<link rel="canonical" href="https://asmau.org/sahifa/fitr-jumua/">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="icon" href="../../icons/favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<!-- The page of every dua is the same file: only data-dua, the title and the canonical address differ (tests/sahifa.test.js) -->
+<body class="reading" data-dua="fitr-jumua">
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="bar"><a id="homeBtn" href="../">‹</a><span id="barTitle"></span><button type="button" id="textBtn">Aa</button></header>
+<main>
+  <div class="head">
+    <div>
+      <h1><span id="titleAr" lang="ar" dir="rtl"></span><span id="title"></span></h1>
+      <button type="button" class="pill" id="goOn" data-t="goOn" hidden></button>
+    </div>
+    <button type="button" class="edge" id="slipTop"></button>
+    <p id="from"></p>
+  </div>
+  <p id="missing" hidden></p>
+  <div id="text"></div>
+</main>
+<canvas id="front" aria-hidden="true"></canvas>
+<section class="last" id="end" hidden><div>
+  <h2 id="marginHead" data-t="margin"></h2>
+  <div id="slipEnd"></div>
+  <p class="under"><span data-t="under"></span> <b id="under"></b> <button type="button" class="link" id="changeNow" data-t="change"></button></p>
+  <button type="button" class="go big-go" id="readBtn" data-t="readIt"></button>
+  <p class="said" id="said" role="status"></p>
+  <button type="button" class="link" id="addPast" data-t="addPast"></button>
+  <details class="about" id="aboutBox" hidden><summary data-t="about"></summary><div id="aboutBody"></div></details>
+  <p><a class="link" href="../" data-t="home"></a></p>
+</div></section>
+<script src="../../shared/config.js"></script>
+<script src="../../shared/sync.js"></script>
+<script src="../words.js"></script>
+<script src="../sky.js"></script>
+<script src="../marks.js"></script>
+<script src="../margin.js"></script>
+<script src="../read.js"></script>
+</body>
+</html>

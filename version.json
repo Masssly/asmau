@@ -1,11 +1,18 @@
 {
-  "version": "2026.12.14",
-  "date": "2026-12-22",
-  "buildId": "13bc624924d5",
+  "version": "2026.12.15",
+  "date": "2026-12-26",
+  "buildId": "1a074555ffce",
   "notes": [
-    "Asmau is now on Pinterest and Bluesky too, and a new page shows every place to follow us"
+    "Sahifa: seven duas of Imam Ali and Imam Zayn al-Abidin for grown-ups, in Arabic with their meaning"
   ],
   "history": [
+    {
+      "version": "2026.12.15",
+      "date": "2026-12-26",
+      "notes": [
+        "Sahifa: seven duas of Imam Ali and Imam Zayn al-Abidin for grown-ups, in Arabic with their meaning"
+      ]
+    },
     {
       "version": "2026.12.14",
       "date": "2026-12-22",

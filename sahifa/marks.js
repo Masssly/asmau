@@ -19,6 +19,8 @@
   "use strict";
 
   var PRE = "sahifa:m:", SEEN = "sahifa:seen", REMOTE = "sahifa.", FORMAT = "asmau-sahifa";
+  // the duas and the words for a mark: a copy with any other word in it is not guessed at (load)
+  var DUAS = ["kumayl", "sabah", "tahmid", "makarim", "ramadan-welcome", "ramadan-farewell", "fitr-jumua"], SIGNS = ["tick", "ring", "none", "hide"];
   var listeners = [];
   function changed() { listeners.forEach(function (f) { f(); }); }
 
@@ -56,11 +58,11 @@
     if (e.k === "mark") {
       o.dua = text(e.dua); o.occ = text(e.occ); o.year = year;
       o.day = /^\d{4}-\d\d-\d\d$/.test(e.day || "") ? e.day : null;
-      o.s = /^(ring|none|hide)$/.test(e.s) ? e.s : "tick";
+      o.s = e.s == null ? "tick" : e.s;
     } else { o.name = text(e.name); o.year = year; if (e.since) o.since = String(e.since).slice(0, 10); }
     return o;
   }
-  function valid(e) { return !!e && ID.test(e.id || "") && /^(mark|occ|now)$/.test(e.k) && (e.gone || (e.k === "mark" ? !!e.dua : true)); }
+  function valid(e) { return !!e && ID.test(e.id || "") && /^(mark|occ|now)$/.test(e.k) && (e.gone || (e.k === "mark" ? !!e.dua && SIGNS.indexOf(e.s) >= 0 : true)); }
 
   function put(e) {
     var old = read(PRE + e.id);
@@ -154,14 +156,31 @@
   function copy() {
     return JSON.stringify({ app: FORMAT, version: 1, saved: today(), marks: entries().filter(function (e) { return !e.gone; }).map(clean) }, null, 1);
   }
+  // what is wrong with one line of a copy: the name of the field that cannot be understood, or null
+  function wrong(e, had) {
+    if (!e || typeof e !== "object") return "line";
+    if (typeof e.id !== "string" || !ID.test(e.id)) return "id";
+    if (had[e.id]) return "twice";
+    if (!/^(mark|occ|now)$/.test(e.k)) return "k";
+    if (e.k !== "mark") return null;
+    if (DUAS.indexOf(e.dua) < 0) return "dua";
+    if (SIGNS.indexOf(e.s) < 0) return "s";
+    if (!(Number(e.year) >= 1900 && Number(e.year) <= 2200)) return "year";
+    if (e.day != null && e.day !== "" && !(/^\d{4}-\d\d-\d\d$/.test(e.day) && today(new Date(e.day + "T12:00")) === e.day)) return "day";
+    return null;
+  }
   // Loading only adds: nothing here is deleted or changed. A mark deleted here that is in the copy comes back, because
-  // the reader asks for it. Returns how many were added.
+  // the reader asks for it. A line that cannot be understood is left out and said, never guessed at.
+  // Returns { added: how many marks, left: [{ n: which line, why: a field (wrong), word: what stands there, occ, year }] }.
   function load(text) {
-    var j = null, n = 0;
+    var j = null, n = 0, left = [], had = {};
     try { j = JSON.parse(text); } catch (e) { /* said below */ }
     if (!j || j.app !== FORMAT || !Array.isArray(j.marks)) throw new Error("not a copy");
-    j.marks.forEach(function (e) {
-      if (!valid(e) || e.gone) return;
+    j.marks.forEach(function (e, i) {
+      if (e && e.gone) return;
+      var why = wrong(e, had);
+      if (why) { left.push({ n: i + 1, why: why, word: e && e[why === "twice" ? "id" : why], occ: e && e.occ, year: e && e.year }); return; }
+      had[e.id] = 1;
       var mine = read(PRE + e.id);
       if (mine && !mine.gone) return;
       if (e.k === "now" && mine) return;
@@ -171,7 +190,7 @@
       if (e.k === "mark") n += 1;
     });
     changed(); syncSoon();
-    return n;
+    return { added: n, left: left };
   }
 
   /* ---------- the family code ---------- */

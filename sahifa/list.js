@@ -4,10 +4,10 @@
 */
 window.SAHIFA_LIST = [
   { id: "kumayl", ready: true },
-  { id: "sabah", ready: false },
-  { id: "tahmid", ready: false },
-  { id: "makarim", ready: false },
-  { id: "ramadan-welcome", ready: false },
-  { id: "ramadan-farewell", ready: false },
-  { id: "fitr-jumua", ready: false }
+  { id: "sabah", ready: true },
+  { id: "tahmid", ready: true },
+  { id: "makarim", ready: true },
+  { id: "ramadan-welcome", ready: true },
+  { id: "ramadan-farewell", ready: true },
+  { id: "fitr-jumua", ready: true }
 ];

@@ -1,0 +1,411 @@
+{
+ "id": "makarim",
+ "title_ar": "دُعَاءُ مَكَارِمِ الْأَخْلَاقِ",
+ "title": "Dua Makarim al-Akhlaq (for a noble character)",
+ "from": "Imam Ali ibn al-Husayn, Zayn al-Abidin, known as al-Sajjad (peace be upon him): al-Sahifa al-Sajjadiyya, dua 20.",
+ "when": "No special time is given: the heading in the Sahifa only says that it is for noble character and pleasing deeds (heading of dua 20, Arabic Wikisource).",
+ "source": "Arabic compared letter by letter from several online copies: erfan.ir, Persian Wikishia (rev. 1556811), Arabic Wikisource (rev. 591900), Arabic Wikishia (rev. 174976), duas.org. Where they differ, printed editions in the library lib.eshia.ir were looked up. The English is new and has not yet been checked by a scholar.",
+ "about": "This is one of the best-known duas of Imam al-Sajjad, and many commentaries have been written on it (Wikishia, \"Makarim al-Akhlaq Supplication\"). Its sections begin with a blessing on the Prophet and his family, and then ask for good qualities and for freedom from bad ones (same article).",
+ "parts": [
+  {
+   "id": "m001",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَبَلِّغْ بِإِيمَانِي أَكْمَلَ الْإِيمَانِ، وَاجْعَلْ يَقِينِي أَفْضَلَ الْيَقِينِ،",
+   "en": "O Allah, bless Muhammad and his family. Make my faith the most perfect faith, and make my certainty the best certainty."
+  },
+  {
+   "id": "m002",
+   "ar": "وَانْتَهِ بِنِيَّتِي إِلَى أَحْسَنِ النِّيَّاتِ، وَبِعَمَلِي إِلَى أَحْسَنِ الْأَعْمَالِ.",
+   "en": "Raise my intention to the best of intentions, and my deeds to the best of deeds."
+  },
+  {
+   "id": "m003",
+   "ar": "اللَّهُمَّ وَفِّرْ بِلُطْفِكَ نِيَّتِي، وَصَحِّحْ بِمَا عِنْدَكَ يَقِينِي، وَاسْتَصْلِحْ بِقُدْرَتِكَ مَا فَسَدَ مِنِّي.",
+   "en": "O Allah, in Your gentleness make my intention complete. With what You have, make my certainty sound. By Your power, put right what has gone wrong in me."
+  },
+  {
+   "id": "m004",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَاكْفِنِي مَا يَشْغَلُنِي الِاهْتِمَامُ بِهِ،",
+   "en": "O Allah, bless Muhammad and his family. Take care for me of the things that keep me busy with worry."
+  },
+  {
+   "id": "m005",
+   "ar": "وَاسْتَعْمِلْنِي بِمَا تَسْأَلُنِي غَداً عَنْهُ، وَاسْتَفْرِغْ أَيَّامِي فِيمَا خَلَقْتَنِي لَهُ،",
+   "en": "Let me do what You will ask me about tomorrow, and let me spend my days on what You created me for."
+  },
+  {
+   "id": "m006",
+   "ar": "وَأَغْنِنِي وَأَوْسِعْ عَلَيَّ فِي رِزْقِكَ، وَلَا تَفْتِنِّي بِالْبَطَرِ،",
+   "en": "Free me from need, and give me plenty from what You provide. Do not test me by letting plenty make me arrogant.",
+   "var": "Some copies read بِالنَّظَرِ (\"through looking\") for بِالْبَطَرِ (\"through arrogance in plenty\")."
+  },
+  {
+   "id": "m007",
+   "ar": "وَأَعِزَّنِي وَلَا تَبْتَلِيَنِّي بِالْكِبْرِ، وَعَبِّدْنِي لَكَ وَلَا تُفْسِدْ عِبَادَتِي بِالْعُجْبِ،",
+   "en": "Give me honour, but do not test me with pride. Make me Your servant, and do not let self-admiration spoil my worship."
+  },
+  {
+   "id": "m008",
+   "ar": "وَأَجْرِ لِلنَّاسِ عَلَى يَدَيَّ الْخَيْرَ وَلَا تَمْحَقْهُ بِالْمَنِّ،",
+   "en": "Let good flow to people through my hands, and do not let me ruin it by reminding them of what I did for them.",
+   "var": "Some copies have the singular يَدِيَ (\"my hand\") for يَدَيَّ (\"my hands\")."
+  },
+  {
+   "id": "m009",
+   "ar": "وَهَبْ لِي مَعَالِيَ الْأَخْلَاقِ، وَاعْصِمْنِي مِنَ الْفَخْرِ.",
+   "en": "Give me the finest character, and protect me from boasting."
+  },
+  {
+   "id": "m010",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَلَا تَرْفَعْنِي فِي النَّاسِ دَرَجَةً إِلَّا حَطَطْتَنِي عِنْدَ نَفْسِي مِثْلَهَا،",
+   "en": "O Allah, bless Muhammad and his family. Do not raise me one step among people without lowering me just as much in my own eyes."
+  },
+  {
+   "id": "m011",
+   "ar": "وَلَا تُحْدِثْ لِي عِزّاً ظَاهِراً إِلَّا أَحْدَثْتَ لِي ذِلَّةً بَاطِنَةً عِنْدَ نَفْسِي بِقَدَرِهَا.",
+   "en": "Do not give me any honour on the outside without giving me, on the inside, just as much humility in my own eyes."
+  },
+  {
+   "id": "m012",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَمَتِّعْنِي بِهُدىً صَالِحٍ لَا أَسْتَبْدِلُ بِهِ،",
+   "en": "O Allah, bless Muhammad and the family of Muhammad. Let me enjoy good guidance that I would not exchange for anything,"
+  },
+  {
+   "id": "m013",
+   "ar": "وَطَرِيقَةِ حَقٍّ لَا أَزِيغُ عَنْهَا، وَنِيَّةِ رُشْدٍ لَا أَشُكُّ فِيهَا،",
+   "en": "a path of truth that I do not stray from, and a right intention that I do not doubt."
+  },
+  {
+   "id": "m014",
+   "ar": "وَعَمِّرْنِي مَا كَانَ عُمْرِي بِذْلَةً فِي طَاعَتِكَ،",
+   "en": "Let me live as long as I spend my life in obeying You."
+  },
+  {
+   "id": "m015",
+   "ar": "فَإِذَا كَانَ عُمْرِي مَرْتَعاً لِلشَّيْطَانِ فَاقْبِضْنِي إِلَيْكَ قَبْلَ أَنْ يَسْبِقَ مَقْتُكَ إِلَيَّ، أَوْ يَسْتَحْكِمَ غَضَبُكَ عَلَيَّ.",
+   "en": "But if my life becomes a field for Satan to graze in, take me to You, before Your displeasure reaches me or Your anger takes hold of me."
+  },
+  {
+   "id": "m016",
+   "ar": "اللَّهُمَّ لَا تَدَعْ خَصْلَةً تُعَابُ مِنِّي إِلَّا أَصْلَحْتَهَا،",
+   "en": "O Allah, leave no habit in me that is blamed without putting it right."
+  },
+  {
+   "id": "m017",
+   "ar": "وَلَا عَائِبَةً أُؤَنَّبُ بِهَا إِلَّا حَسَّنْتَهَا، وَلَا أُكْرُومَةً فِيَّ نَاقِصَةً إِلَّا أَتْمَمْتَهَا.",
+   "en": "Leave no fault that I am criticised for without making it good, and no good quality that is incomplete in me without completing it."
+  },
+  {
+   "id": "m018",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَأَبْدِلْنِي مِنْ بِغْضَةِ أَهْلِ الشَّنَآنِ الْمَحَبَّةَ، وَمِنْ حَسَدِ أَهْلِ الْبَغْيِ الْمَوَدَّةَ،",
+   "en": "O Allah, bless Muhammad and the family of Muhammad. Turn the hatred of those who hate me into love, and the envy of those who are unjust into affection."
+  },
+  {
+   "id": "m019",
+   "ar": "وَمِنْ ظِنَّةِ أَهْلِ الصَّلَاحِ الثِّقَةَ، وَمِنْ عَدَاوَةِ الْأَدْنَيْنَ الْوَلَايَةَ، وَمِنْ عُقُوقِ ذَوِي الْأَرْحَامِ الْمَبَرَّةَ،",
+   "en": "Turn the mistrust of good people into trust, the hostility of those close to me into friendship, and the neglect of my relatives into kindness."
+  },
+  {
+   "id": "m020",
+   "ar": "وَمِنْ خِذْلَانِ الْأَقْرَبِينَ النُّصْرَةَ، وَمِنْ حُبِّ الْمُدَارِينَ تَصْحِيحَ الْمِقَةِ، وَمِنْ رَدِّ الْمُلَابِسِينَ كَرَمَ الْعِشْرَةِ،",
+   "en": "Where those near to me let me down, turn it into help. Turn the love of those who are only being polite into real love, and the rejection of those around me into warm friendship."
+  },
+  {
+   "id": "m021",
+   "ar": "وَمِنْ مَرَارَةِ خَوْفِ الظَّالِمِينَ حَلَاوَةَ الْأَمَنَةِ",
+   "en": "And turn the bitterness of fearing wrongdoers into the sweetness of safety."
+  },
+  {
+   "id": "m022",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَاجْعَلْ لِي يَداً عَلَى مَنْ ظَلَمَنِي، وَلِسَاناً عَلَى مَنْ خَاصَمَنِي،",
+   "en": "O Allah, bless Muhammad and his family. Give me a hand against those who wrong me, a tongue against those who quarrel with me,"
+  },
+  {
+   "id": "m023",
+   "ar": "وَظَفَراً بِمَنْ عَانَدَنِي، وَهَبْ لِي مَكْراً عَلَى مَنْ كَايَدَنِي، وَقُدْرَةً عَلَى مَنِ اضْطَهَدَنِي،",
+   "en": "and victory over those who stubbornly oppose me. Give me a plan against those who plot against me, and power against those who oppress me."
+  },
+  {
+   "id": "m024",
+   "ar": "وَتَكْذِيباً لِمَنْ قَصَبَنِي، وَسَلَامَةً مِمَّنْ تَوَعَّدَنِي،",
+   "en": "Let those who slander me be proved wrong, and keep me safe from those who threaten me."
+  },
+  {
+   "id": "m025",
+   "ar": "وَوَفِّقْنِي لِطَاعَةِ مَنْ سَدَّدَنِي، وَمُتَابَعَةِ مَنْ أَرْشَدَنِي.",
+   "en": "Help me to obey those who correct me, and to follow those who show me the right way."
+  },
+  {
+   "id": "m026",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَسَدِّدْنِي لِأَنْ أُعَارِضَ مَنْ غَشَّنِي بِالنُّصْحِ، وَأَجْزِيَ مَنْ هَجَرَنِي بِالْبِرِّ،",
+   "en": "O Allah, bless Muhammad and his family. Guide me to be sincere with those who deceive me, and to repay with kindness those who have left me."
+  },
+  {
+   "id": "m027",
+   "ar": "وَأُثِيبَ مَنْ حَرَمَنِي بِالْبَذْلِ، وَأُكَافِيَ مَنْ قَطَعَنِي بِالصِّلَةِ،",
+   "en": "Guide me to reward with generosity those who gave me nothing, and to answer those who cut me off by holding on to them."
+  },
+  {
+   "id": "m028",
+   "ar": "وَأُخَالِفَ مَنِ اغْتَابَنِي إِلَى حُسْنِ الذِّكْرِ، وَأَنْ أَشْكُرَ الْحَسَنَةَ، وَأُغْضِيَ عَنِ السَّيِّئَةِ.",
+   "en": "Let me speak well of those who spoke badly of me behind my back. Let me be thankful for the good, and close my eyes to the bad."
+  },
+  {
+   "id": "m029",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَحَلِّنِي بِحِلْيَةِ الصَّالِحِينَ، وَأَلْبِسْنِي زِينَةَ الْمُتَّقِينَ،",
+   "en": "O Allah, bless Muhammad and his family. Let me wear the jewels of good people, and dress me in the beauty of the God-fearing:"
+  },
+  {
+   "id": "m030",
+   "ar": "فِي بَسْطِ الْعَدْلِ، وَكَظْمِ الْغَيْظِ، وَإِطْفَاءِ النَّائِرَةِ، وَضَمِّ أَهْلِ الْفُرْقَةِ، وَإِصْلَاحِ ذَاتِ الْبَيْنِ،",
+   "en": "let me spread justice, hold back anger, and put out the fire of hatred. Let me bring divided people together, and make peace between people."
+  },
+  {
+   "id": "m031",
+   "ar": "وَإِفْشَاءِ الْعَارِفَةِ، وَسَتْرِ الْعَائِبَةِ، وَلِينِ الْعَرِيكَةِ، وَخَفْضِ الْجَنَاحِ، وَحُسْنِ السِّيرَةِ،",
+   "en": "Let me make good deeds known, and cover faults. Let me be gentle and humble, and live in a good way."
+  },
+  {
+   "id": "m032",
+   "ar": "وَسُكُونِ الرِّيحِ، وَطِيبِ الْمُخَالَقَةِ، وَالسَّبْقِ إِلَى الْفَضِيلَةِ، وَإِيثَارِ التَّفَضُّلِ، وَتَرْكِ التَّعْيِيرِ،",
+   "en": "Let me be calm, and kind to others. Let me be the first to do good, choose to be generous, and stop shaming people."
+  },
+  {
+   "id": "m033",
+   "ar": "وَالْإِفْضَالِ عَلَى غَيْرِ الْمُسْتَحِقِّ، وَالْقَوْلِ بِالْحَقِّ وَإِنْ عَزَّ،",
+   "en": "Let me give even to those who do not deserve it, and speak the truth, even when it is hard."
+  },
+  {
+   "id": "m034",
+   "ar": "وَاسْتِقْلَالِ الْخَيْرِ وَإِنْ كَثُرَ مِنْ قَوْلِي وَفِعْلِي، وَاسْتِكْثَارِ الشَّرِّ وَإِنْ قَلَّ مِنْ قَوْلِي وَفِعْلِي،",
+   "en": "Let me see the good that I say and do as little, even if it is much. Let me see the bad that I say and do as much, even if it is little."
+  },
+  {
+   "id": "m035",
+   "ar": "وَأَكْمِلْ ذَلِكَ لِي بِدَوَامِ الطَّاعَةِ، وَلُزُومِ الْجَمَاعَةِ، وَرَفْضِ أَهْلِ الْبِدَعِ، وَمُسْتَعْمِلِ الرَّأْيِ الْمُخْتَرَعِ.",
+   "en": "Make this complete in me: let me always obey, and stay with the community. Let me leave those who bring false new things into religion, and those who act on opinions they made up."
+  },
+  {
+   "id": "m036",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَاجْعَلْ أَوْسَعَ رِزْقِكَ عَلَيَّ إِذَا كَبِرْتُ، وَأَقْوَى قُوَّتِكَ فِيَّ إِذَا نَصِبْتُ،",
+   "en": "O Allah, bless Muhammad and his family. Provide for me most generously when I grow old, and give me Your greatest strength when I am tired."
+  },
+  {
+   "id": "m037",
+   "ar": "وَلَا تَبْتَلِيَنِّي بِالْكَسَلِ عَنْ عِبَادَتِكَ، وَلَا الْعَمَى عَنْ سَبِيلِكَ، وَلَا بِالتَّعَرُّضِ لِخِلَافِ مَحَبَّتِكَ،",
+   "en": "Do not test me with laziness in worshipping You, with blindness to Your path, or with going against what You love."
+  },
+  {
+   "id": "m038",
+   "ar": "وَلَا مُجَامَعَةِ مَنْ تَفَرَّقَ عَنْكَ، وَلَا مُفَارَقَةِ مَنِ اجْتَمَعَ إِلَيْكَ.",
+   "en": "Do not let me join those who have parted from You, or part from those who have come together to You."
+  },
+  {
+   "id": "m039",
+   "ar": "اللَّهُمَّ اجْعَلْنِي أَصُولُ بِكَ عِنْدَ الضَّرُورَةِ، وَأَسْأَلُكَ عِنْدَ الْحَاجَةِ، وَأَتَضَرَّعُ إِلَيْكَ عِنْدَ الْمَسْكَنَةِ،",
+   "en": "O Allah, let me go forward with Your strength in times of trouble, ask You in times of need, and beg You humbly in times of misery."
+  },
+  {
+   "id": "m040",
+   "ar": "وَلَا تَفْتِنِّي بِالِاسْتِعَانَةِ بِغَيْرِكَ إِذَا اضْطُرِرْتُ، وَلَا بِالْخُضُوعِ لِسُؤَالِ غَيْرِكَ إِذَا افْتَقَرْتُ، وَلَا بِالتَّضَرُّعِ إِلَى مَنْ دُونَكَ إِذَا رَهِبْتُ،",
+   "en": "Do not test me by letting me look for help from anyone but You when I am desperate. Do not let me lower myself to ask anyone but You when I am poor, or beg anyone below You when I am afraid."
+  },
+  {
+   "id": "m041",
+   "ar": "فَأَسْتَحِقَّ بِذَلِكَ خِذْلَانَكَ وَمَنْعَكَ وَإِعْرَاضَكَ، يَا أَرْحَمَ الرَّاحِمِينَ.",
+   "en": "For then I would deserve that You leave me without help, hold back from me and turn away from me, O Most Merciful of all who show mercy."
+  },
+  {
+   "id": "m042",
+   "ar": "اللَّهُمَّ اجْعَلْ مَا يُلْقِي الشَّيْطَانُ فِي رُوعِي مِنَ التَّمَنِّي وَالتَّظَنِّي وَالْحَسَدِ ذِكْراً لِعَظَمَتِكَ، وَتَفَكُّراً فِي قُدْرَتِكَ، وَتَدْبِيراً عَلَى عَدُوِّكَ،",
+   "en": "O Allah, Satan throws wishes, suspicions and envy into my heart. Turn them into remembering Your greatness, thinking about Your power, and planning against Your enemy.",
+   "var": "Some copies read رَوْعِي for رُوعِي (\"my heart\")."
+  },
+  {
+   "id": "m043",
+   "ar": "وَمَا أَجْرَى عَلَى لِسَانِي مِنْ لَفْظَةِ فُحْشٍ أَوْ هُجْرٍ أَوْ شَتْمِ عِرْضٍ",
+   "en": "He also brings words to my tongue: foul or indecent words, insults to someone's honour,"
+  },
+  {
+   "id": "m044",
+   "ar": "أَوْ شَهَادَةِ بَاطِلٍ أَوِ اغْتِيَابِ مُؤْمِنٍ غَائِبٍ أَوْ سَبِّ حَاضِرٍ وَمَا أَشْبَهَ ذَلِكَ نُطْقاً بِالْحَمْدِ لَكَ،",
+   "en": "false witness, bad talk about a believer who is not there, insults to someone who is there, and things like these. Turn them into words of praise for You."
+  },
+  {
+   "id": "m045",
+   "ar": "وَإِغْرَاقاً فِي الثَّنَاءِ عَلَيْكَ، وَذَهَاباً فِي تَمْجِيدِكَ، وَشُكْراً لِنِعْمَتِكَ، وَاعْتِرَافاً بِإِحْسَانِكَ، وَإِحْصَاءً لِمِنَنِكَ.",
+   "en": "Turn them into praising You with all I have, and glorifying You more and more. Let me thank You for Your blessings, recognise Your kindness, and count Your gifts."
+  },
+  {
+   "id": "m046",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَلَا أُظْلَمَنَّ وَأَنْتَ مُطِيقٌ لِلدَّفْعِ عَنِّي، وَلَا أَظْلِمَنَّ وَأَنْتَ الْقَادِرُ عَلَى الْقَبْضِ مِنِّي،",
+   "en": "O Allah, bless Muhammad and his family. Do not let me be wronged, when You are able to defend me. Do not let me do wrong, when You have the power to hold me back."
+  },
+  {
+   "id": "m047",
+   "ar": "وَلَا أَضِلَّنَّ وَقَدْ أَمْكَنَتْكَ هِدَايَتِي، وَلَا أَفْتَقِرَنَّ وَمِنْ عِنْدِكَ وُسْعِي، وَلَا أَطْغَيَنَّ وَمِنْ عِنْدِكَ وُجْدِي.",
+   "en": "Do not let me go astray, when You are able to guide me. Do not let me be poor, when my plenty comes from You. Do not let me go beyond the limits, when my wealth comes from You."
+  },
+  {
+   "id": "m048",
+   "ar": "اللَّهُمَّ إِلَى مَغْفِرَتِكَ وَفَدْتُ، وَإِلَى عَفْوِكَ قَصَدْتُ، وَإِلَى تَجَاوُزِكَ اشْتَقْتُ، وَبِفَضْلِكَ وَثِقْتُ،",
+   "en": "O Allah, I have come to Your forgiveness. I have set out for Your pardon. I have longed for You to overlook my faults, and I have trusted in Your grace."
+  },
+  {
+   "id": "m049",
+   "ar": "وَلَيْسَ عِنْدِي مَا يُوجِبُ لِي مَغْفِرَتَكَ، وَلَا فِي عَمَلِي مَا أَسْتَحِقُّ بِهِ عَفْوَكَ، وَمَا لِي بَعْدَ أَنْ حَكَمْتُ عَلَى نَفْسِي إِلَّا فَضْلُكَ،",
+   "en": "I have nothing that earns me Your forgiveness, and nothing in my deeds makes me deserve Your pardon. Now that I have judged myself, I have nothing but Your grace."
+  },
+  {
+   "id": "m050",
+   "ar": "فَصَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَتَفَضَّلْ عَلَيَّ.",
+   "en": "So bless Muhammad and his family, and show me Your grace."
+  },
+  {
+   "id": "m051",
+   "ar": "اللَّهُمَّ وَأَنْطِقْنِي بِالْهُدَى، وَأَلْهِمْنِي التَّقْوَى، وَوَفِّقْنِي لِلَّتِي هِيَ أَزْكَى، وَاسْتَعْمِلْنِي بِمَا هُوَ أَرْضَى.",
+   "en": "O Allah, let me speak words of guidance, and inspire me to be mindful of You. Lead me to what is purest, and let me do what is most pleasing to You."
+  },
+  {
+   "id": "m052",
+   "ar": "اللَّهُمَّ اسْلُكْ بِيَ الطَّرِيقَةَ الْمُثْلَى، وَاجْعَلْنِي عَلَى مِلَّتِكَ أَمُوتُ وَأَحْيَا.",
+   "en": "O Allah, take me along the best path, and let me die and live in Your religion."
+  },
+  {
+   "id": "m053",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَمَتِّعْنِي بِالِاقْتِصَادِ، وَاجْعَلْنِي مِنْ أَهْلِ السَّدَادِ،",
+   "en": "O Allah, bless Muhammad and his family. Let me enjoy a balanced life, and make me one of those who do what is right,"
+  },
+  {
+   "id": "m054",
+   "ar": "وَمِنْ أَدِلَّةِ الرَّشَادِ، وَمِنْ صَالِحِي الْعِبَادِ، وَارْزُقْنِي فَوْزَ الْمَعَادِ، وَسَلَامَةَ الْمِرْصَادِ.",
+   "en": "one of those who guide to the right way, and one of the good servants. Give me success on the Day of Return, and safety where everyone is watched.",
+   "var": "Some copies have the singular صَالِحِ for the plural صَالِحِي (\"the good\")."
+  },
+  {
+   "id": "m055",
+   "ar": "اللَّهُمَّ خُذْ لِنَفْسِكَ مِنْ نَفْسِي مَا يُخَلِّصُهَا، وَأَبْقِ لِنَفْسِي مِنْ نَفْسِي مَا يُصْلِحُهَا، فَإِنَّ نَفْسِي هَالِكَةٌ أَوْ تَعْصِمَهَا.",
+   "en": "O Allah, take for Yourself from my soul what will set it free, and leave to my soul what will put it right. For my soul is lost unless You protect it."
+  },
+  {
+   "id": "m056",
+   "ar": "اللَّهُمَّ أَنْتَ عُدَّتِي إِنْ حَزِنْتُ، وَأَنْتَ مُنْتَجَعِي إِنْ حُرِمْتُ، وَبِكَ اسْتِغَاثَتِي إِنْ كَرِثْتُ،",
+   "en": "O Allah, You are my support when I am sad. You are the one I turn to when I have to go without. You are the one I call for help when I am weighed down."
+  },
+  {
+   "id": "m057",
+   "ar": "وَعِنْدَكَ مِمَّا فَاتَ خَلَفٌ، وَلِمَا فَسَدَ صَلَاحٌ، وَفِيمَا أَنْكَرْتَ تَغْيِيرٌ،",
+   "en": "With You, what is lost can be replaced, what is spoiled can be repaired, and what You do not like can be changed."
+  },
+  {
+   "id": "m058",
+   "ar": "فَامْنُنْ عَلَيَّ قَبْلَ الْبَلَاءِ بِالْعَافِيَةِ، وَقَبْلَ الطَّلَبِ بِالْجِدَةِ، وَقَبْلَ الضَّلَالِ بِالرَّشَادِ،",
+   "en": "So be kind to me: give me well-being before hardship comes, plenty before I ask, and right guidance before I go astray."
+  },
+  {
+   "id": "m059",
+   "ar": "وَاكْفِنِي مَؤُونَةَ مَعَرَّةِ الْعِبَادِ، وَهَبْ لِي أَمْنَ يَوْمِ الْمَعَادِ، وَامْنَحْنِي حُسْنَ الْإِرْشَادِ.",
+   "en": "Spare me the burden of being shamed by people. Keep me safe on the Day of Return, and give me the gift of good guidance."
+  },
+  {
+   "id": "m060",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَادْرَأْ عَنِّي بِلُطْفِكَ، وَاغْذُنِي بِنِعْمَتِكَ، وَأَصْلِحْنِي بِكَرَمِكَ،",
+   "en": "O Allah, bless Muhammad and his family. In Your gentleness, turn harm away from me. Feed me with Your blessings, and make me better through Your generosity."
+  },
+  {
+   "id": "m061",
+   "ar": "وَدَاوِنِي بِصُنْعِكَ، وَأَظِلَّنِي فِي ذَرَاكَ، وَجَلِّلْنِي رِضَاكَ،",
+   "en": "Heal me with Your goodness, give me shade in Your shelter, and cover me with Your good pleasure."
+  },
+  {
+   "id": "m062",
+   "ar": "وَوَفِّقْنِي إِذَا اشْتَكَلَتْ عَلَيَّ الْأُمُورُ لِأَهْدَاهَا، وَإِذَا تَشَابَهَتِ الْأَعْمَالُ لِأَزْكَاهَا، وَإِذَا تَنَاقَضَتِ الْمِلَلُ لِأَرْضَاهَا.",
+   "en": "When things confuse me, help me to find what is best guided. When deeds look alike, help me to find the purest. When beliefs contradict each other, help me to find the one that pleases You most."
+  },
+  {
+   "id": "m063",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَتَوِّجْنِي بِالْكِفَايَةِ، وَسُمْنِي حُسْنَ الْوِلَايَةِ، وَهَبْ لِي صِدْقَ الْهِدَايَةِ،",
+   "en": "O Allah, bless Muhammad and his family. Crown me with having enough, mark me with Your good care, and give me true guidance."
+  },
+  {
+   "id": "m064",
+   "ar": "وَلَا تَفْتِنِّي بِالسَّعَةِ، وَامْنَحْنِي حُسْنَ الدَّعَةِ، وَلَا تَجْعَلْ عَيْشِي كَدّاً كَدّاً، وَلَا تَرُدَّ دُعَائِي عَلَيَّ رَدّاً،",
+   "en": "Do not test me with plenty, but give me a good and peaceful life. Do not make my life one struggle after another, and do not throw my prayer back to me."
+  },
+  {
+   "id": "m065",
+   "ar": "فَإِنِّي لَا أَجْعَلُ لَكَ ضِدّاً، وَلَا أَدْعُو مَعَكَ نِدّاً.",
+   "en": "For I set up no rival against You, and I call on no equal beside You."
+  },
+  {
+   "id": "m066",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَامْنَعْنِي مِنَ السَّرَفِ، وَحَصِّنْ رِزْقِي مِنَ التَّلَفِ،",
+   "en": "O Allah, bless Muhammad and his family. Keep me from being wasteful, and protect what You provide for me from being lost."
+  },
+  {
+   "id": "m067",
+   "ar": "وَوَفِّرْ مَلَكَتِي بِالْبَرَكَةِ فِيهِ، وَأَصِبْ بِي سَبِيلَ الْهِدَايَةِ لِلْبِرِّ فِيمَا أُنْفِقُ مِنْهُ.",
+   "en": "Increase what I own by blessing it, and lead me on the right road to goodness in what I spend of it."
+  },
+  {
+   "id": "m068",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَاكْفِنِي مَؤُونَةَ الِاكْتِسَابِ، وَارْزُقْنِي مِنْ غَيْرِ احْتِسَابٍ،",
+   "en": "O Allah, bless Muhammad and his family. Spare me the burden of earning a living, and provide for me from where I do not expect it,"
+  },
+  {
+   "id": "m069",
+   "ar": "فَلَا أَشْتَغِلَ عَنْ عِبَادَتِكَ بِالطَّلَبِ، وَلَا أَحْتَمِلَ إِصْرَ تَبِعَاتِ الْمَكْسَبِ.",
+   "en": "so that looking for a living does not keep me from worshipping You, and I do not have to carry the heavy burden that comes with what I earn."
+  },
+  {
+   "id": "m070",
+   "ar": "اللَّهُمَّ فَأَطْلِبْنِي بِقُدْرَتِكَ مَا أَطْلُبُ، وَأَجِرْنِي بِعِزَّتِكَ مِمَّا أَرْهَبُ.",
+   "en": "O Allah, by Your power let me reach what I look for, and by Your might shelter me from what I fear."
+  },
+  {
+   "id": "m071",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَصُنْ وَجْهِي بِالْيَسَارِ، وَلَا تَبْتَذِلْ جَاهِي بِالْإِقْتَارِ فَأَسْتَرْزِقَ أَهْلَ رِزْقِكَ،",
+   "en": "O Allah, bless Muhammad and his family. Protect my dignity by giving me enough, and do not lower my standing through poverty. Otherwise I would ask for my living from those who live on what You provide,"
+  },
+  {
+   "id": "m072",
+   "ar": "وَأَسْتَعْطِيَ شِرَارَ خَلْقِكَ، فَأَفْتَتِنَ بِحَمْدِ مَنْ أَعْطَانِي، وَأُبْتَلَى بِذَمِّ مَنْ مَنَعَنِي،",
+   "en": "and beg from the worst of Your creatures. Then I would be tempted to praise the one who gave to me, and driven to blame the one who refused me,"
+  },
+  {
+   "id": "m073",
+   "ar": "وَأَنْتَ مِنْ دُونِهِمْ وَلِيُّ الْإِعْطَاءِ وَالْمَنْعِ.",
+   "en": "when it is You, not they, who give and hold back."
+  },
+  {
+   "id": "m074",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَارْزُقْنِي صِحَّةً فِي عِبَادَةٍ، وَفَرَاغاً فِي زَهَادَةٍ، وَعِلْماً فِي اسْتِعْمَالٍ، وَوَرَعاً فِي إِجْمَالٍ.",
+   "en": "O Allah, bless Muhammad and his family. Give me health that I use for worship, free time without greed for this world, knowledge that I put into practice, and piety that does not go too far."
+  },
+  {
+   "id": "m075",
+   "ar": "اللَّهُمَّ اخْتِمْ بِعَفْوِكَ أَجَلِي، وَحَقِّقْ فِي رَجَاءِ رَحْمَتِكَ أَمَلِي، وَسَهِّلْ إِلَى بُلُوغِ رِضَاكَ سُبُلِي، وَحَسِّنْ فِي جَمِيعِ أَحْوَالِي عَمَلِي.",
+   "en": "O Allah, let my life end with Your forgiveness. Make my wish come true in the hope of Your mercy. Make my roads to Your pleasure easy, and make my deeds good in every situation."
+  },
+  {
+   "id": "m076",
+   "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، وَنَبِّهْنِي لِذِكْرِكَ فِي أَوْقَاتِ الْغَفْلَةِ، وَاسْتَعْمِلْنِي بِطَاعَتِكَ فِي أَيَّامِ الْمُهْلَةِ،",
+   "en": "O Allah, bless Muhammad and his family. Wake me to remember You when I become careless, and let me obey You in the days I still have."
+  },
+  {
+   "id": "m077",
+   "ar": "وَانْهَجْ لِي إِلَى مَحَبَّتِكَ سَبِيلاً سَهْلَةً، أَكْمِلْ لِي بِهَا خَيْرَ الدُّنْيَا وَالْآخِرَةِ.",
+   "en": "Open an easy road for me to Your love, and with it complete for me the good of this world and the next."
+  },
+  {
+   "id": "m078",
+   "ar": "اللَّهُمَّ وَصَلِّ عَلَى مُحَمَّدٍ وَآلِهِ، كَأَفْضَلِ مَا صَلَّيْتَ عَلَى أَحَدٍ مِنْ خَلْقِكَ قَبْلَهُ، وَأَنْتَ مُصَلٍّ عَلَى أَحَدٍ بَعْدَهُ،",
+   "en": "O Allah, bless Muhammad and his family with the best blessing You have given to anyone You created before him, and will give to anyone after him."
+  },
+  {
+   "id": "m079",
+   "ar": "وَآتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً، وَقِنِي بِرَحْمَتِكَ عَذَابَ النَّارِ.",
+   "en": "\"Give us good in this world and good in the next\", and in Your mercy protect me from the punishment of the fire.",
+   "quran": "cf. 2:201"
+  }
+ ]
+}

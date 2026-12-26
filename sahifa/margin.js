@@ -186,6 +186,17 @@
     }
   }
 
+  // how many marks a copy brought, and each line that was left out, with the word nobody knows
+  function loaded(box, r) {
+    box.textContent = T("fileAdded", { n: r.added });
+    if (!r.left.length) return;
+    box.appendChild(el("b", { class: "left", text: r.left.length === 1 ? T("fileLeft1") : T("fileLeft", { n: r.left.length }) }));
+    box.appendChild(el("ul", {}, r.left.map(function (x) {
+      var where = [x.occ, x.year].filter(Boolean).join(" "), word = x.word == null || x.word === "" ? null : String(x.word).slice(0, 40);
+      return el("li", { text: T("fileLine", { n: x.n }) + (where ? " (" + where.slice(0, 70) + ")" : "") + ": " + (word ? T("fileWrong." + x.why, { word: word }) : T("fileEmpty." + x.why)) });
+    })));
+  }
+
   function keepSheet() {
     var body = el("div", { class: "keep" }), d;
     var S = window.AsmauSync, open = false;
@@ -224,7 +235,7 @@
       var pick = el("input", { type: "file", accept: ".json,application/json", hidden: true, name: "copy" });
       pick.addEventListener("change", function () {
         var f = pick.files[0]; if (!f) return;
-        f.text().then(function (t) { told.textContent = T("fileAdded", { n: M.load(t) }); }).catch(function (e) { told.textContent = e.message === "full" ? T("noSpace") : T("fileBad"); });
+        f.text().then(function (t) { loaded(told, M.load(t)); }).catch(function (e) { told.textContent = e.message === "full" ? T("noSpace") : T("fileBad"); });
         pick.value = "";
       });
       body.appendChild(el("hr"));

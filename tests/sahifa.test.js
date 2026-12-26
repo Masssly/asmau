@@ -22,6 +22,9 @@ function files(T) {
   T.check(data.every((f) => sums.some((s) => s[1] === "data/" + f)), "no text without a checksum (" + data.length + " of 7 texts are here)");
   const list = [...fs.readFileSync(path.join(DIR, "list.js"), "utf8").matchAll(/id: "([a-z-]+)", ready: (true|false)/g)].map((m) => ({ id: m[1], ready: m[2] === "true" }));
   T.check(list.map((x) => x.id).join() === "kumayl,sabah,tahmid,makarim,ramadan-welcome,ramadan-farewell,fitr-jumua", "the seven duas in the order of the book");
+  T.check(JSON.parse(/DUAS = (\[[^\]]+\])/.exec(fs.readFileSync(path.join(DIR, "marks.js"), "utf8"))[1]).join() === list.map((x) => x.id).join(), "loading a copy knows the same seven");
+  const tools = /data-view="tools"[\s\S]*?<\/div>/.exec(fs.readFileSync(path.join(ROOT, "index.html"), "utf8"))[0];
+  T.check(/href="sahifa\/"/.test(tools) && /Seven duas of Imam Ali and Imam Zayn al-Abidin/.test(tools), "it is linked under See our other tools");
   T.check(list.every((x) => x.ready === data.includes(x.id + ".json") && (!x.ready || fs.existsSync(path.join(DIR, x.id, "index.html")))), "a dua can be opened exactly when its text is here");
   const bad = [];
   data.forEach((f) => {
@@ -76,6 +79,39 @@ function when(T) {
   T.check(W.fits(eid, -1).id === "ramadan-farewell" && W.fits(new Date(eid - 864e5), 1).why === "fitr", "one day earlier or later moves both");
 }
 
+// the words against the pixels that are really drawn behind them: all seven, start, middle and end, at the usual and the largest text
+async function behind(T, open, device, HOME, ids) {
+  const low = [], jobs = ids.flatMap((id) => [[id, 2], [id, 5]]); let least = 99, seen = 0;
+  const lane = async () => {
+    for (let j; (j = jobs.shift());) {
+      const D = await device({ viewport: { width: 375, height: 667 } }), p = D.p;
+      await D.c.addInitScript((size) => localStorage.setItem("sahifa:look", JSON.stringify({ size })), j[1]); await open(p, HOME + j[0] + "/");
+      for (const at of ["start", "middle", "end"]) {
+        await p.evaluate((w) => { const q = [...document.querySelectorAll(".part")], y = (e) => e.getBoundingClientRect(); scrollTo(0, w === "start" ? 0 : w === "middle" ? y(q[q.length >> 1]).top + scrollY - 120 : y(q[q.length - 1]).bottom + scrollY - innerHeight * 0.74); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 60)))); }, at);
+        await p.waitForSelector("html[data-still]", { timeout: 20000 });
+        const r = await p.evaluate(() => {
+          const lum = (c) => { const f = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+          const sky = document.getElementById("sky"), x = sky.getContext("2d"), k = sky.width / sky.clientWidth; let least = 99, n = 0;
+          document.querySelectorAll("#titleAr, #title, #from, .part p, .differ").forEach((e) => {
+            const L = lum(getComputedStyle(e).color.match(/[\d.]+/g).slice(0, 3).map(Number)), g = document.createRange(); g.selectNodeContents(e);
+            for (const q of g.getClientRects()) {
+              const t = Math.max(q.top, 74), h = Math.min(q.bottom, innerHeight * 0.79) - t, l = Math.max(q.left, 0), w = Math.min(q.right, innerWidth) - l;   // outside, the words fade away on purpose
+              if (h < 4 || w < 2) continue;
+              const d = x.getImageData(l * k, t * k, w * k, h * k).data; n++;
+              for (let i = 0; i < d.length; i += 4) { const b = lum([d[i], d[i + 1], d[i + 2]]); least = Math.min(least, (Math.max(L, b) + 0.05) / (Math.min(L, b) + 0.05)); }
+            }
+          });
+          return { least, n, wide: document.documentElement.scrollWidth > innerWidth };
+        });
+        seen += r.n; least = Math.min(least, r.least); if (r.least < 4.5 || !r.n || r.wide) low.push(j.join(" size ") + " " + at + ": " + r.least.toFixed(2) + (r.wide ? ", wider than the phone" : ""));
+      }
+      await D.c.close();
+    }
+  };
+  await Promise.all([lane(), lane(), lane(), lane()]);
+  T.check(!low.length, "every dua at the start, middle and end, usual and largest text: at least 4.5 against the sky as it is drawn, stars and clouds too (lowest " + least.toFixed(2) + ", " + seen + " lines)" + (low.length ? ": " + low.slice(0, 4).join("; ") : ""));
+}
+
 module.exports = async function () {
   const T = checker("sahifa"), errs = [];
   files(T); sky(T); when(T);
@@ -125,6 +161,8 @@ module.exports = async function () {
   const R = await device({ reducedMotion: "reduce" }); await open(R.p, K); const s0 = await R.p.getAttribute("html", "data-p"); await R.p.evaluate(() => scrollTo(0, document.body.scrollHeight / 2)); await R.p.waitForTimeout(500);
   T.check((await R.p.getAttribute("html", "data-p")) === s0, "with “reduce motion” the sky stands still"); await R.c.close();
 
+  if (S.real) await behind(T, open, device, HOME, require(DIR + "/sky.js").ids);
+
   // ---------- the pencil margin
   await open(p, HOME); await p.click("#nowBtn"); await p.fill("dialog [name=occ]", "30 days"); await p.fill("dialog [name=year]", "2026"); await p.click("dialog .go");
   await p.locator("#list .pencil", { hasText: "still open" }).first().waitFor({ timeout: 3000 }).catch(() => {});
@@ -163,6 +201,26 @@ module.exports = async function () {
   await open(Y.p, HOME); const lines = await Y.p.evaluate(() => [...document.querySelectorAll("#list .pencil")].map((e) => e.getBoundingClientRect().height));
   T.check(/last: Post Ramadan 2026/.test(await Y.p.textContent('[data-dua="kumayl"] .pencil')) && Math.max(...lines) < 34, "the first page: the last time in one line of pencil (" + Math.round(Math.max(...lines)) + " px high)"); await Y.c.close();
 
+  // ---------- the margin at its longest: ten marks over six years, on the shortest and the longest title, at 375 and 320
+  const TEN = [["Ramadan", 2021], ["Ramadan", 2022], ["30 days", 2022, "2022-11-20"], ["Ramadan", 2023, null, "ring"], ["The last ten nights at home", 2023], ["Ramadan", 2024], ["Umrah", 2024, "2024-12-28"], ["Post Ramadan", 2025, "2025-04-11"], ["30 days", 2025, "2025-11-02"], ["30 days", 2025, "2025-11-29"], ["Ramadan", 2026, null, "none"]];
+  const long = (await Promise.all([["makarim", 375], ["kumayl", 375], ["makarim", 320]].filter(() => S.real).map(async ([id, width]) => {
+    const D = await device({ viewport: { width, height: 667 } }); await open(D.p, HOME + id + "/"); await S.marks(D.p, TEN.map((x) => [id, ...x])); await D.p.reload(); await ready(D.p);
+    const r = await D.p.evaluate(() => {
+      const bad = [], box = (e) => e.getBoundingClientRect(), w = innerWidth;
+      ["#slipTop", "#slipEnd"].forEach((s) => {
+        document.querySelectorAll(s + " .nb").forEach((e) => { const g = document.createRange(); g.selectNodeContents(e.firstChild); const a = g.getBoundingClientRect(), b = box(e.querySelector("svg")); if (b.top >= a.bottom || b.bottom <= a.top) bad.push(s + ": a sign on a line of its own"); });
+        const all = [...document.querySelectorAll(s + " .o")]; if (all.some((e) => box(e).right > w - 4)) bad.push(s + ": over the edge");
+        all.forEach((e, i) => { if (all[i + 1] && box(all[i + 1]).left < box(e).right - 4 && box(all[i + 1]).top < box(e).bottom - 8) bad.push(s + ": one over the other"); });
+        if (document.querySelectorAll(s + " .tick:not(.dash)").length !== 10 || document.querySelectorAll(s + " .yr").length !== 6) bad.push(s + ": not ten in six years");
+      });
+      if (box(document.getElementById("slipTop")).bottom > box(document.getElementById("from")).top || box(document.getElementById("title")).right > box(document.getElementById("slipTop")).left) bad.push("the paper lies on words");
+      if (document.documentElement.scrollWidth > w) bad.push("wider than the phone");
+      return bad;
+    });
+    await D.c.close(); return r.map((x) => id + " " + width + " " + x);
+  }))).flat();
+  T.check(!long.length, "ten marks over six years: every sign beside its name, nothing over the edge or over other words, at 375 and 320" + (long.length ? ": " + long.slice(0, 3).join("; ") : ""));
+
   // ---------- a copy
   await p.click("#keepBtn"); const dl = p.waitForEvent("download"); await p.getByRole("button", { name: "Save a copy" }).click(); const file = await (await dl).path(), mine = await live(p);
   const N = await device(); await open(N.p, HOME); await N.p.evaluate(() => window.SahifaMarks.save({ k: "mark", dua: "sabah", occ: "Own", year: 2020, s: "tick" }));
@@ -170,7 +228,16 @@ module.exports = async function () {
   T.check((await live(N.p)).length === mine.length + 1, "a copy loaded on another device adds its marks and deletes nothing");
   await N.p.setInputFiles("dialog [name=copy]", { name: "c.json", mimeType: "application/json", buffer: fs.readFileSync(file) }); await N.p.getByText("0 added.").waitFor({ timeout: 5000 });
   await N.p.setInputFiles("dialog [name=copy]", { name: "x.json", mimeType: "application/json", buffer: Buffer.from("{}") }); await N.p.getByText("not a copy").waitFor({ timeout: 5000 });
-  T.check((await live(N.p)).length === mine.length + 1, "loaded twice nothing doubles, and a wrong file is refused"); await N.c.close();
+  T.check((await live(N.p)).length === mine.length + 1, "loaded twice nothing doubles, and a wrong file is refused");
+  // lines nobody can understand are left out and said, the others come in
+  const line = (o) => Object.assign({ k: "mark", dua: "sabah", occ: "Ramadan", year: 2021, day: null, s: "tick", t: 1 }, o), before2 = (await live(N.p)).length;
+  const typed = { app: "asmau-sahifa", version: 1, marks: [line({ id: "ok1" }), line({ id: "bad1", dua: "kumail" }), line({ id: "bad2", s: "tik" }), line({ id: "ok2", s: "ring", day: "2021-05-02" }), line({ id: "ok1", year: 2020 }), line({ id: "bad3", s: undefined }), line({ id: "bad4", year: "20x1" }), line({ id: "bad5", day: "2021-02-31" }), line({ id: "Bad 6" }), line({ id: "ok3", s: "none" })] };
+  await N.p.setInputFiles("dialog [name=copy]", { name: "t.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(typed)) }); await N.p.getByText("3 added.").waitFor({ timeout: 5000 });
+  const told = await N.p.locator("dialog .say li").allTextContents(), now2 = await live(N.p);
+  T.check(now2.length === before2 + 3 && !now2.some((x) => /^bad/i.test(x.id)) && now2.find((x) => x.id === "ok1").year === 2021 && now2.find((x) => x.id === "ok2").s === "ring", "a copy with typing mistakes: the good lines are added, no bad one becomes a tick");
+  T.check(told.length === 7 && /^Line 2 \(Ramadan 2021\): there is no dua called “kumail”/.test(told[0]) && /^Line 3 .*“tik” is not a word for a mark/.test(told[1]) && /^Line 5 .*twice/.test(told[2]) && /^Line 6 .*missing/.test(told[3]) && /7 lines were left out/.test(await N.p.textContent("dialog")), "and it names each line that was left out, and the word");
+  typed.marks[1].dua = "kumayl"; typed.marks[2].s = "tick"; await N.p.setInputFiles("dialog [name=copy]", { name: "t.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(typed)) }); await N.p.getByText("2 added.").waitFor({ timeout: 5000 });
+  T.check((await live(N.p)).length === before2 + 5, "the corrected file adds only what was missing"); await N.c.close();
 
   // ---------- the family code
   await p.getByRole("button", { name: "I have a code" }).click(); await p.locator("dialog [name=code]").pressSequentially(CODE.toLowerCase()); await p.getByRole("button", { name: "Use this code" }).click(); await p.getByText("Everything is kept online.").waitFor({ timeout: 15000 });

@@ -72,8 +72,8 @@
     var els = window.scrollY < h ? [$("title"), $("titleAr"), $("from"), $("goOn")] : [];
     near.forEach(function (e) { els.push.apply(els, e.querySelectorAll("p")); });
     return Sky.lines(bar, box).concat(Sky.lines(els, box).filter(function (r) {
-      var y = (r[1] + r[3]) / 2;
-      r[4] = Math.max(0, Math.min(1, (y - 50) / 24, (h * 0.86 - y) / (h * 0.07)));
+      // as long as any part of the line can be read, top or bottom, no star shines in it
+      r[4] = Math.max(0, Math.min(1, (r[3] - 50) / 24, (h * 0.86 - r[1]) / (h * 0.07)));
       return r[4] > 0 && r[1] < h;
     }));
   }
@@ -85,9 +85,10 @@
     x.setTransform(r, 0, 0, r, 0, 0);
     Sky.paint(x, w, h, id, p, { parts: parts.length, lit: lit, words: words(w, h) });
     f.clearRect(0, 0, front.width, front.height); f.drawImage(back, 0, 0);
-    root.style.setProperty("--halo", Sky.css(c.mid)); root.style.setProperty("--ink", c.ink); root.style.setProperty("--soft", c.soft); root.style.setProperty("--accent", c.accent);
+    // on the body, where style.css has the colours of the first moment: on <html> those would win
+    var b = document.body.style; b.setProperty("--halo", Sky.css(c.mid)); b.setProperty("--ink", c.ink); b.setProperty("--soft", c.soft); b.setProperty("--accent", c.accent);
     var m = document.querySelector('meta[name="theme-color"]'), top = Sky.css(c.top); if (m.content !== top) m.content = top;
-    root.setAttribute("data-p", p.toFixed(3)); root.setAttribute("data-lit", Math.round(lit));
+    root.setAttribute("data-p", p.toFixed(3)); root.setAttribute("data-lit", Math.round(lit)); root.toggleAttribute("data-still", p === want && lit === wantLit);
   }
 
   /* ---------- the place in the text ---------- */
@@ -155,8 +156,10 @@
     return s;
   }
   function fill(j) {
-    $("title").textContent = j.title; $("titleAr").textContent = G.arabic(j.title_ar); $("barTitle").textContent = j.title; $("from").textContent = j.from || "";
+    $("title").textContent = j.title; $("titleAr").textContent = G.arabic(j.title_ar); $("barTitle").textContent = j.title.replace(/ \(.*$/, ""); $("from").textContent = j.from || "";
     document.title = j.title + " · " + T("site");
+    // a title of three or four words gets the whole width; beside the paper it would stand one word to a line
+    document.querySelector(".head").classList.toggle("long", j.title_ar.trim().split(/\s+/).length > 2);
     var box = $("text");
     j.parts.forEach(function (x) {
       var ar = el("p", { class: "ar", lang: "ar", dir: "rtl", text: G.arabic(x.ar) }), note = null;

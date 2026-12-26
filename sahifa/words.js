@@ -79,6 +79,13 @@ window.SAHIFA_WORDS = {
     codeYear: "Open this page at least once a year: codes nobody uses for a year are cleared online.",
     fileHelp: "A copy is a small file. Keep it in your files or send it to yourself. Loading a copy only adds marks, it never deletes any.",
     fileSave: "Save a copy", fileLoad: "Load a copy",
+    fileLeft1: "1 line was left out, because it can’t be understood:", fileLeft: "{n} lines were left out, because they can’t be understood:",
+    fileLine: "Line {n}",
+    fileWrong: {
+      dua: "there is no dua called “{word}”.", s: "“{word}” is not a word for a mark. It must be tick, ring or none.", year: "“{word}” is not a year.", day: "“{word}” is not a day.",
+      id: "“{word}” can’t be its id.", twice: "the id “{word}” is there twice.", k: "“{word}” is not a kind of line.", line: "it is not a mark."
+    },
+    fileEmpty: { dua: "the dua is missing.", s: "the word for the mark is missing.", year: "the year is missing.", day: "the day is empty.", id: "its id is missing.", twice: "its id is there twice.", k: "its kind (k) is missing.", line: "it is not a mark." },
     fileAdded: "{n} added.", fileBad: "This is not a copy from this page.", fileDone: "The copy is made.",
     sync: { off: "", busy: "Checking …", ok: "Everything is kept online.", later: "Not online right now. It will go by itself later.", full: "The online space of this family code is full. Your marks are still on this device." }
   }

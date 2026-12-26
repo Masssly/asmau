@@ -57,6 +57,7 @@ function when(T) {
   const W = require("../duas/when.js"), at = (s, n) => { const f = W.fits(new Date(s), n); return f ? f.id : null; };
   T.check(at("2026-12-24T19:30") === "kumayl" && at("2026-12-25T01:00") === "kumayl" && at("2026-12-24T12:00") === null, "Thursday evening and the night after it: Kumayl");
   T.check(at("2026-12-22T06:00") === "sabah" && at("2026-12-25T11:00") === "fitr-jumua" && at("2026-12-22T15:00") === null, "early morning: Sabah; Friday: Fitr and Friday; otherwise nothing");
+  T.check(W.fits(new Date("2027-01-22T20:00"), 0).why === "shaban" && W.hijri(new Date("2027-01-22T20:00"), 0).d === 15, "the night of 15 Shaban: Kumayl, as its data file says");
   // Ramadan 1448 begins on 8 February 2027 in the Umm al-Qura calendar, and Eid al-Fitr is on 9 March 2027
   const h = W.hijri(new Date("2027-02-08T12:00"), 0);
   T.check(h && h.y === 1448 && h.m === 9 && h.d === 1, "the Islamic date: 8 February 2027 is 1 Ramadan 1448 (" + JSON.stringify(h) + ")");

@@ -1,0 +1,620 @@
+{
+ "id": "kumayl",
+ "title_ar": "دُعَاءُ كُمَيْلٍ",
+ "title": "Dua Kumayl",
+ "from": "Imam Ali ibn Abi Talib (peace be upon him), passed on by his companion Kumayl ibn Ziyad al-Nakha'i",
+ "when": "On the eve of Friday (Thursday night) and on the night of 15 Sha'ban (Ibn Tawus, Iqbal al-a'mal, as cited by Wikishia, \"Du'a Kumayl\"). According to the report, Imam Ali told Kumayl to read it every Friday night, or once a month, or once a year, or at least once in his life (Persian Wikishia, same article).",
+ "source": "Arabic compared word by word from six online copies: erfan.ir (Mafatih al-jinan), the typed print edition of Mafatih al-jinan on Persian Wikisource (rev. 144947), Persian Wikishia (rev. 1403977), Arabic Wikishia (rev. 351984), English Wikishia, Arabic text only (rev. 191733), and Arabic Wikisource (rev. 244127). The English is new and has not yet been checked by a scholar.",
+ "about": "The dua is named after Kumayl ibn Ziyad, who passed it on from Imam Ali (Wikishia, \"Supplication of Kumayl\"). Its oldest source there is Misbah al-mutahajjid by Shaykh al-Tusi, who calls it the \"Supplication of Khidr\" and reports that Kumayl saw Imam Ali reciting it in prostration on the night of 15 Sha'ban (Wikishia, same article). It also stands in Mafatih al-jinan by Shaykh Abbas Qummi, and al-Majlisi called it the best of supplications (Wikishia, same article).",
+ "parts": [
+  {
+   "id": "k001",
+   "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ، وَبِقُوَّتِكَ الَّتِي قَهَرْتَ بِهَا كُلَّ شَيْءٍ،",
+   "en": "O Allah, I ask You by Your mercy, which embraces all things, and by Your strength, with which You overpower all things,"
+  },
+  {
+   "id": "k002",
+   "ar": "وَخَضَعَ لَهَا كُلُّ شَيْءٍ، وَذَلَّ لَهَا كُلُّ شَيْءٍ، وَبِجَبَرُوتِكَ الَّتِي غَلَبْتَ بِهَا كُلَّ شَيْءٍ،",
+   "en": "to which all things bow and before which all things are humble; by Your might, with which You prevail over all things,"
+  },
+  {
+   "id": "k003",
+   "ar": "وَبِعِزَّتِكَ الَّتِي لَا يَقُومُ لَهَا شَيْءٌ، وَبِعَظَمَتِكَ الَّتِي مَلَأَتْ كُلَّ شَيْءٍ،",
+   "en": "by Your majesty, which nothing can withstand; by Your greatness, which has filled all things,"
+  },
+  {
+   "id": "k004",
+   "ar": "وَبِسُلْطَانِكَ الَّذِي عَلَا كُلَّ شَيْءٍ، وَبِوَجْهِكَ الْبَاقِي بَعْدَ فَنَاءِ كُلِّ شَيْءٍ،",
+   "en": "by Your authority, which stands high above all things; by Your Face, which remains when all things have passed away,"
+  },
+  {
+   "id": "k005",
+   "ar": "وَبِأَسْمَائِكَ الَّتِي مَلَأَتْ أَرْكَانَ كُلِّ شَيْءٍ، وَبِعِلْمِكَ الَّذِي أَحَاطَ بِكُلِّ شَيْءٍ،",
+   "en": "by Your Names, which have filled the foundations of all things; by Your knowledge, which encompasses all things,",
+   "var": "Some copies read غَلَبْتَ (\"prevailed over\") for مَلَأَتْ (\"filled\")."
+  },
+  {
+   "id": "k006",
+   "ar": "وَبِنُورِ وَجْهِكَ الَّذِي أَضَاءَ لَهُ كُلُّ شَيْءٍ، يَا نُورُ يَا قُدُّوسُ، يَا أَوَّلَ الْأَوَّلِينَ، وَيَا آخِرَ الْآخِرِينَ.",
+   "en": "and by the light of Your Face, by which all things shine. O Light! O Most Holy! O First of the first, and O Last of the last!"
+  },
+  {
+   "id": "k007",
+   "ar": "اللَّهُمَّ اغْفِرْ لِيَ الذُّنُوبَ الَّتِي تَهْتِكُ الْعِصَمَ. اللَّهُمَّ اغْفِرْ لِيَ الذُّنُوبَ الَّتِي تُنْزِلُ النِّقَمَ.",
+   "en": "O Allah, forgive me the sins that tear away what protects us. O Allah, forgive me the sins that bring down punishment."
+  },
+  {
+   "id": "k008",
+   "ar": "اللَّهُمَّ اغْفِرْ لِيَ الذُّنُوبَ الَّتِي تُغَيِّرُ النِّعَمَ. اللَّهُمَّ اغْفِرْ لِيَ الذُّنُوبَ الَّتِي تَحْبِسُ الدُّعَاءَ.",
+   "en": "O Allah, forgive me the sins that change blessings into something else. O Allah, forgive me the sins that hold back prayer.",
+   "var": "One copy adds here: اللَّهُمَّ اغْفِرْ لِيَ الذُّنُوبَ الَّتِي تَقْطَعُ الرَّجَاءَ (\"O Allah, forgive me the sins that cut off hope\")."
+  },
+  {
+   "id": "k009",
+   "ar": "اللَّهُمَّ اغْفِرْ لِيَ الذُّنُوبَ الَّتِي تُنْزِلُ الْبَلَاءَ، اللَّهُمَّ اغْفِرْ لِي كُلَّ ذَنْبٍ أَذْنَبْتُهُ، وَكُلَّ خَطِيئَةٍ أَخْطَأْتُهَا.",
+   "en": "O Allah, forgive me the sins that bring down hardship. O Allah, forgive me every sin I have committed and every wrong I have done."
+  },
+  {
+   "id": "k010",
+   "ar": "اللَّهُمَّ إِنِّي أَتَقَرَّبُ إِلَيْكَ بِذِكْرِكَ، وَأَسْتَشْفِعُ بِكَ إِلَى نَفْسِكَ،",
+   "en": "O Allah, I draw near to You by remembering You, and I ask You Yourself to plead for me with You."
+  },
+  {
+   "id": "k011",
+   "ar": "وَأَسْأَلُكَ بِجُودِكَ أَنْ تُدْنِيَنِي مِنْ قُرْبِكَ، وَأَنْ تُوزِعَنِي شُكْرَكَ، وَأَنْ تُلْهِمَنِي ذِكْرَكَ.",
+   "en": "I ask You by Your generosity to bring me close to You, to move me to thank You, and to inspire me to remember You."
+  },
+  {
+   "id": "k012",
+   "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ سُؤَالَ خَاضِعٍ مُتَذَلِّلٍ خَاشِعٍ، أَنْ تُسَامِحَنِي وَتَرْحَمَنِي،",
+   "en": "O Allah, I ask You as one who is lowly, humbled and full of awe, to be lenient with me and to have mercy on me,"
+  },
+  {
+   "id": "k013",
+   "ar": "وَتَجْعَلَنِي بِقِسْمِكَ رَاضِياً قَانِعاً، وَفِي جَمِيعِ الْأَحْوَالِ مُتَوَاضِعاً،",
+   "en": "and to make me content and satisfied with the share You have given me, and humble in every situation."
+  },
+  {
+   "id": "k014",
+   "ar": "اللَّهُمَّ وَأَسْأَلُكَ سُؤَالَ مَنِ اشْتَدَّتْ فَاقَتُهُ، وَأَنْزَلَ بِكَ عِنْدَ الشَّدَائِدِ حَاجَتَهُ، وَعَظُمَ فِيمَا عِنْدَكَ رَغْبَتُهُ.",
+   "en": "O Allah, I ask You as one whose need has become severe, who in hardship has laid his need before You, and whose longing for what is with You has grown great."
+  },
+  {
+   "id": "k015",
+   "ar": "اللَّهُمَّ عَظُمَ سُلْطَانُكَ، وَعَلَا مَكَانُكَ، وَخَفِيَ مَكْرُكَ، وَظَهَرَ أَمْرُكَ،",
+   "en": "O Allah, great is Your authority, high is Your place, hidden is Your plan, and manifest is Your command."
+  },
+  {
+   "id": "k016",
+   "ar": "وَغَلَبَ قَهْرُكَ، وَجَرَتْ قُدْرَتُكَ، وَلَا يُمْكِنُ الْفِرَارُ مِنْ حُكُومَتِكَ،",
+   "en": "Your force prevails, Your power runs through all things, and there is no escaping Your rule."
+  },
+  {
+   "id": "k017",
+   "ar": "اللَّهُمَّ لَا أَجِدُ لِذُنُوبِي غَافِراً، وَلَا لِقَبَائِحِي سَاتِراً،",
+   "en": "O Allah, I find no one to forgive my sins and no one to cover my ugly deeds,"
+  },
+  {
+   "id": "k018",
+   "ar": "وَلَا لِشَيْءٍ مِنْ عَمَلِيَ الْقَبِيحِ بِالْحَسَنِ مُبَدِّلاً غَيْرَكَ، لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ وَبِحَمْدِكَ،",
+   "en": "and no one to change any of my ugly deeds into good, except You. There is no god but You. Glory be to You, and praise be Yours."
+  },
+  {
+   "id": "k019",
+   "ar": "ظَلَمْتُ نَفْسِي، وَتَجَرَّأْتُ بِجَهْلِي، وَسَكَنْتُ إِلَى قَدِيمِ ذِكْرِكَ لِي وَمَنِّكَ عَلَيَّ.",
+   "en": "I have wronged my own soul. In my ignorance I grew bold, and I relied on Your remembering me from of old and on Your kindness to me."
+  },
+  {
+   "id": "k020",
+   "ar": "اللَّهُمَّ مَوْلَايَ كَمْ مِنْ قَبِيحٍ سَتَرْتَهُ، وَكَمْ مِنْ فَادِحٍ مِنَ الْبَلَاءِ أَقَلْتَهُ،",
+   "en": "O Allah, my Protector, how many ugly things You have covered! How many heavy hardships You have lifted from me!",
+   "var": "Some copies read أَمَلْتَهُ (\"turned aside\") for أَقَلْتَهُ (\"lifted\")."
+  },
+  {
+   "id": "k021",
+   "ar": "وَكَمْ مِنْ عِثَارٍ وَقَيْتَهُ، وَكَمْ مِنْ مَكْرُوهٍ دَفَعْتَهُ، وَكَمْ مِنْ ثَنَاءٍ جَمِيلٍ لَسْتُ أَهْلاً لَهُ نَشَرْتَهُ،",
+   "en": "How many stumbles You have guarded me from! How many harmful things You have driven away! And how much fair praise, which I did not deserve, You have spread about me!"
+  },
+  {
+   "id": "k022",
+   "ar": "اللَّهُمَّ عَظُمَ بَلَائِي، وَأَفْرَطَ بِي سُوءُ حَالِي، وَقَصُرَتْ بِي أَعْمَالِي،",
+   "en": "O Allah, my trial is great, my bad state has gone beyond all bounds, and my deeds fall short.",
+   "var": "Some copies read قَصَّرَتْ (\"have held me back\") for قَصُرَتْ (\"fall short\")."
+  },
+  {
+   "id": "k023",
+   "ar": "وَقَعَدَتْ بِي أَغْلَالِي، وَحَبَسَنِي عَنْ نَفْعِي بُعْدُ أَمَلِي،",
+   "en": "My chains have held me down, and my far-reaching hopes have kept me from what is good for me.",
+   "var": "Some copies have the plural آمَالِي (\"hopes\") for أَمَلِي (\"hope\")."
+  },
+  {
+   "id": "k024",
+   "ar": "وَخَدَعَتْنِي الدُّنْيَا بِغُرُورِهَا، وَنَفْسِي بِجِنَايَتِهَا وَمِطَالِي،",
+   "en": "This world has deceived me with its illusions, and so have my own soul with its crimes and my putting things off.",
+   "var": "Some copies read بِخِيَانَتِهَا (\"its betrayal\") for بِجِنَايَتِهَا (\"its crimes\")."
+  },
+  {
+   "id": "k025",
+   "ar": "يَا سَيِّدِي فَأَسْأَلُكَ بِعِزَّتِكَ أَنْ لَا يَحْجُبَ عَنْكَ دُعَائِي سُوءُ عَمَلِي وَفِعَالِي،",
+   "en": "O my Master, I ask You by Your might: do not let the evil of my deeds and actions keep my prayer from You."
+  },
+  {
+   "id": "k026",
+   "ar": "وَلَا تَفْضَحْنِي بِخَفِيِّ مَا اطَّلَعْتَ عَلَيْهِ مِنْ سِرِّي،",
+   "en": "Do not disgrace me by the hidden things You know of my secrets."
+  },
+  {
+   "id": "k027",
+   "ar": "وَلَا تُعَاجِلْنِي بِالْعُقُوبَةِ عَلَى مَا عَمِلْتُهُ فِي خَلَوَاتِي مِنْ سُوءِ فِعْلِي وَإِسَاءَتِي، وَدَوَامِ تَفْرِيطِي وَجَهَالَتِي، وَكَثْرَةِ شَهَوَاتِي وَغَفْلَتِي،",
+   "en": "Do not hasten to punish me for what I have done when I was alone: my evil acts and wrongs, my constant neglect and ignorance, my many desires and my heedlessness."
+  },
+  {
+   "id": "k028",
+   "ar": "وَكُنِ اللَّهُمَّ بِعِزَّتِكَ لِي فِي كُلِّ الْأَحْوَالِ رَؤُوفاً، وَعَلَيَّ فِي جَمِيعِ الْأُمُورِ عَطُوفاً،",
+   "en": "By Your might, O Allah, be kind to me in every situation, and be gentle with me in all matters.",
+   "var": "Some copies word this as فِي الْأَحْوَالِ كُلِّهَا (\"in all situations\")."
+  },
+  {
+   "id": "k029",
+   "ar": "إِلَهِي وَرَبِّي مَنْ لِي غَيْرُكَ، أَسْأَلُهُ كَشْفَ ضُرِّي، وَالنَّظَرَ فِي أَمْرِي،",
+   "en": "My God and my Lord, whom do I have but You, whom I could ask to lift my distress and to look after my affairs?"
+  },
+  {
+   "id": "k030",
+   "ar": "إِلَهِي وَمَوْلَايَ أَجْرَيْتَ عَلَيَّ حُكْماً اتَّبَعْتُ فِيهِ هَوَى نَفْسِي، وَلَمْ أَحْتَرِسْ فِيهِ مِنْ تَزْيِينِ عَدُوِّي،",
+   "en": "My God and my Protector, You laid a rule upon me, but in it I followed the desire of my own soul, and I was not on my guard against the way my enemy makes things look fair."
+  },
+  {
+   "id": "k031",
+   "ar": "فَغَرَّنِي بِمَا أَهْوَى وَأَسْعَدَهُ عَلَى ذَلِكَ الْقَضَاءُ، فَتَجَاوَزْتُ بِمَا جَرَى عَلَيَّ مِنْ ذَلِكَ بَعْضَ حُدُودِكَ، وَخَالَفْتُ بَعْضَ أَوَامِرِكَ،",
+   "en": "So he deceived me through what I desire, and in this the decree helped him. Through what came upon me in this way I overstepped some of Your limits and disobeyed some of Your commands.",
+   "var": "Some copies read مِنْ نَقْضِ (\"by breaking\" Your limits) for بَعْضَ (\"some of\")."
+  },
+  {
+   "id": "k032",
+   "ar": "فَلَكَ الْحَمْدُ عَلَيَّ فِي جَمِيعِ ذَلِكَ،",
+   "en": "So praise is due to You from me for all of that.",
+   "var": "Some copies read الْحُجَّةُ (\"the argument\": You have the case against me) for الْحَمْدُ (\"the praise\")."
+  },
+  {
+   "id": "k033",
+   "ar": "وَلَا حُجَّةَ لِي فِيمَا جَرَى عَلَيَّ فِيهِ قَضَاؤُكَ، وَأَلْزَمَنِي حُكْمُكَ وَبَلَاؤُكَ،",
+   "en": "I have no argument of my own about what Your decree brought upon me, and about what Your judgement and Your testing laid on me."
+  },
+  {
+   "id": "k034",
+   "ar": "وَقَدْ أَتَيْتُكَ يَا إِلَهِي بَعْدَ تَقْصِيرِي وَإِسْرَافِي عَلَى نَفْسِي، مُعْتَذِراً نَادِماً مُنْكَسِراً مُسْتَقِيلاً مُسْتَغْفِراً مُنِيباً مُقِرّاً مُذْعِناً مُعْتَرِفاً،",
+   "en": "And now I have come to You, my God, after my failings and my excesses against my own soul: apologising, regretful, broken, asking to be released, asking forgiveness, turning back, admitting, submitting, confessing."
+  },
+  {
+   "id": "k035",
+   "ar": "لَا أَجِدُ مَفَرّاً مِمَّا كَانَ مِنِّي وَلَا مَفْزَعاً أَتَوَجَّهُ إِلَيْهِ فِي أَمْرِي، غَيْرَ قَبُولِكَ عُذْرِي وَإِدْخَالِكَ إِيَّايَ فِي سَعَةِ رَحْمَتِكَ.",
+   "en": "I find no escape from what I have done, and no refuge to turn to in my affair, except that You accept my excuse and let me into the breadth of Your mercy.",
+   "var": "Some copies read سَعَةٍ مِنْ (\"into a breadth of\") for سَعَةِ (\"the breadth of\")."
+  },
+  {
+   "id": "k036",
+   "ar": "اللَّهُمَّ فَاقْبَلْ عُذْرِي، وَارْحَمْ شِدَّةَ ضُرِّي، وَفُكَّنِي مِنْ شَدِّ وَثَاقِي،",
+   "en": "O Allah, accept my excuse, have mercy on my severe distress, and free me from my tight bonds.",
+   "var": "Some copies read إِلَهِي (\"my God\") for اللَّهُمَّ (\"O Allah\")."
+  },
+  {
+   "id": "k037",
+   "ar": "يَا رَبِّ ارْحَمْ ضَعْفَ بَدَنِي، وَرِقَّةَ جِلْدِي، وَدِقَّةَ عَظْمِي،",
+   "en": "O Lord, have mercy on the weakness of my body, the thinness of my skin and the frailness of my bones."
+  },
+  {
+   "id": "k038",
+   "ar": "يَا مَنْ بَدَأَ خَلْقِي وَذِكْرِي وَتَرْبِيَتِي وَبِرِّي وَتَغْذِيَتِي، هَبْنِي لِابْتِدَاءِ كَرَمِكَ وَسَالِفِ بِرِّكَ بِي.",
+   "en": "O You who began my creation, my being remembered, my upbringing, the good done to me and my nourishment: forgive me for the sake of Your first generosity and Your earlier goodness to me."
+  },
+  {
+   "id": "k039",
+   "ar": "يَا إِلَهِي وَسَيِّدِي وَرَبِّي، أَتُرَاكَ مُعَذِّبِي بِنَارِكَ بَعْدَ تَوْحِيدِكَ، وَبَعْدَ مَا انْطَوَى عَلَيْهِ قَلْبِي مِنْ مَعْرِفَتِكَ،",
+   "en": "My God, my Master and my Lord, could You be seen punishing me with Your fire after I have professed that You are One, after my heart has been filled with knowledge of You,"
+  },
+  {
+   "id": "k040",
+   "ar": "وَلَهِجَ بِهِ لِسَانِي مِنْ ذِكْرِكَ، وَاعْتَقَدَهُ ضَمِيرِي مِنْ حُبِّكَ، وَبَعْدَ صِدْقِ اعْتِرَافِي وَدُعَائِي خَاضِعاً لِرُبُوبِيَّتِكَ،",
+   "en": "after my tongue has spoken constantly of You and my inmost heart has held fast to the love of You, and after my sincere confession and my prayer, humbled before Your lordship?"
+  },
+  {
+   "id": "k041",
+   "ar": "هَيْهَاتَ أَنْتَ أَكْرَمُ مِنْ أَنْ تُضَيِّعَ مَنْ رَبَّيْتَهُ، أَوْ تُبْعِدَ مَنْ أَدْنَيْتَهُ،",
+   "en": "Far from it! You are more generous than to let someone be lost whom You have raised, or to send far away someone whom You have brought near,",
+   "var": "Some copies read تُبَعِّدَ, with the same meaning, for تُبْعِدَ."
+  },
+  {
+   "id": "k042",
+   "ar": "أَوْ تُشَرِّدَ مَنْ آوَيْتَهُ، أَوْ تُسَلِّمَ إِلَى الْبَلَاءِ مَنْ كَفَيْتَهُ وَرَحِمْتَهُ،",
+   "en": "or to drive away someone to whom You have given shelter, or to hand over to hardship someone whom You have provided for and shown mercy."
+  },
+  {
+   "id": "k043",
+   "ar": "وَلَيْتَ شِعْرِي يَا سَيِّدِي وَإِلَهِي وَمَوْلَايَ، أَتُسَلِّطُ النَّارَ عَلَى وُجُوهٍ خَرَّتْ لِعَظَمَتِكَ سَاجِدَةً،",
+   "en": "If only I knew, my Master, my God and my Protector: will You give the fire power over faces that have fallen down in prostration before Your greatness,"
+  },
+  {
+   "id": "k044",
+   "ar": "وَعَلَى أَلْسُنٍ نَطَقَتْ بِتَوْحِيدِكَ صَادِقَةً، وَبِشُكْرِكَ مَادِحَةً،",
+   "en": "over tongues that have truthfully declared that You are One, and have praised You with thanks,"
+  },
+  {
+   "id": "k045",
+   "ar": "وَعَلَى قُلُوبٍ اعْتَرَفَتْ بِإِلَهِيَّتِكَ مُحَقِّقَةً، وَعَلَى ضَمَائِرَ حَوَتْ مِنَ الْعِلْمِ بِكَ حَتَّى صَارَتْ خَاشِعَةً،",
+   "en": "over hearts that have acknowledged with certainty that You are God, over inmost minds that hold so much knowledge of You that they have become full of awe,"
+  },
+  {
+   "id": "k046",
+   "ar": "وَعَلَى جَوَارِحَ سَعَتْ إِلَى أَوْطَانِ تَعَبُّدِكَ طَائِعَةً، وَأَشَارَتْ بِاسْتِغْفَارِكَ مُذْعِنَةً،",
+   "en": "and over limbs that have gone willingly to the places of Your worship, and have turned to You, submissive, to ask Your forgiveness?"
+  },
+  {
+   "id": "k047",
+   "ar": "مَا هَكَذَا الظَّنُّ بِكَ، وَلَا أُخْبِرْنَا بِفَضْلِكَ عَنْكَ يَا كَرِيمُ،",
+   "en": "This is not what is thought of You, nor has anything like it been told to us about You, for we know of Your grace, O Generous One."
+  },
+  {
+   "id": "k048",
+   "ar": "يَا رَبِّ وَأَنْتَ تَعْلَمُ ضَعْفِي عَنْ قَلِيلٍ مِنْ بَلَاءِ الدُّنْيَا وَعُقُوبَاتِهَا، وَمَا يَجْرِي فِيهَا مِنَ الْمَكَارِهِ عَلَى أَهْلِهَا،",
+   "en": "O Lord, You know how weak I am before even a little of this world's hardship and its punishments, and before the troubles that befall its people,"
+  },
+  {
+   "id": "k049",
+   "ar": "عَلَى أَنَّ ذَلِكَ بَلَاءٌ وَمَكْرُوهٌ قَلِيلٌ مَكْثُهُ، يَسِيرٌ بَقَاؤُهُ، قَصِيرٌ مُدَّتُهُ،",
+   "en": "although that is a hardship and a trouble that stays only a little while, lasts only briefly and is soon over."
+  },
+  {
+   "id": "k050",
+   "ar": "فَكَيْفَ احْتِمَالِي لِبَلَاءِ الْآخِرَةِ وَجَلِيلِ وُقُوعِ الْمَكَارِهِ فِيهَا؟",
+   "en": "So how could I bear the hardship of the next world and the great troubles that occur there?",
+   "var": "Some copies read حُلُولِ (\"the coming down of\") for جَلِيلِ (\"the great\")."
+  },
+  {
+   "id": "k051",
+   "ar": "وَهُوَ بَلَاءٌ تَطُولُ مُدَّتُهُ، وَيَدُومُ مَقَامُهُ، وَلَا يُخَفَّفُ عَنْ أَهْلِهِ،",
+   "en": "That is a hardship whose time is long, whose stay endures, and which is not made lighter for those who are in it,"
+  },
+  {
+   "id": "k052",
+   "ar": "لِأَنَّهُ لَا يَكُونُ إِلَّا عَنْ غَضَبِكَ وَانْتِقَامِكَ وَسَخَطِكَ، وَهَذَا مَا لَا تَقُومُ لَهُ السَّمَاوَاتُ وَالْأَرْضُ،",
+   "en": "because it comes only from Your anger, Your retribution and Your displeasure; and this is something that the heavens and the earth cannot withstand."
+  },
+  {
+   "id": "k053",
+   "ar": "يَا سَيِّدِي فَكَيْفَ لِي وَأَنَا عَبْدُكَ الضَّعِيفُ الذَّلِيلُ الْحَقِيرُ الْمِسْكِينُ الْمُسْتَكِينُ،",
+   "en": "O my Master, then how will it be for me, Your weak, lowly, insignificant, poor and helpless servant?",
+   "var": "Some copies read بِي (\"with me\") for لِيَ (\"for me\")."
+  },
+  {
+   "id": "k054",
+   "ar": "يَا إِلَهِي وَرَبِّي وَسَيِّدِي وَمَوْلَايَ، لِأَيِّ الْأُمُورِ إِلَيْكَ أَشْكُو، وَلِمَا مِنْهَا أَضِجُّ وَأَبْكِي،",
+   "en": "My God, my Lord, my Master and my Protector, which of these things shall I complain of to You, and for which of them shall I cry out and weep?"
+  },
+  {
+   "id": "k055",
+   "ar": "لِأَلِيمِ الْعَذَابِ وَشِدَّتِهِ، أَمْ لِطُولِ الْبَلَاءِ وَمُدَّتِهِ.",
+   "en": "For the pain and severity of the punishment, or for the length and duration of the hardship?"
+  },
+  {
+   "id": "k056",
+   "ar": "فَلَئِنْ صَيَّرْتَنِي لِلْعُقُوبَاتِ مَعَ أَعْدَائِكَ، وَجَمَعْتَ بَيْنِي وَبَيْنَ أَهْلِ بَلَائِكَ، وَفَرَّقْتَ بَيْنِي وَبَيْنَ أَحِبَّائِكَ وَأَوْلِيَائِكَ،",
+   "en": "If You send me to the punishments together with Your enemies, if You put me together with the people of Your trial, and if You part me from those You love and those close to You,"
+  },
+  {
+   "id": "k057",
+   "ar": "فَهَبْنِي يَا إِلَهِي وَسَيِّدِي وَمَوْلَايَ وَرَبِّي، صَبَرْتُ عَلَى عَذَابِكَ، فَكَيْفَ أَصْبِرُ عَلَى فِرَاقِكَ،",
+   "en": "then suppose, my God, my Master, my Protector and my Lord, that I could endure Your punishment: how could I endure being parted from You?"
+  },
+  {
+   "id": "k058",
+   "ar": "وَهَبْنِي صَبَرْتُ عَلَى حَرِّ نَارِكَ، فَكَيْفَ أَصْبِرُ عَنِ النَّظَرِ إِلَى كَرَامَتِكَ؟",
+   "en": "And suppose that I could endure the heat of Your fire: how could I endure not seeing Your generosity?",
+   "var": "Some copies add يَا إِلَهِي (\"O my God\") after هَبْنِي (\"suppose\")."
+  },
+  {
+   "id": "k059",
+   "ar": "أَمْ كَيْفَ أَسْكُنُ فِي النَّارِ وَرَجَائِي عَفْوُكَ؟",
+   "en": "Or how could I stay in the fire, when my hope is Your pardon?"
+  },
+  {
+   "id": "k060",
+   "ar": "فَبِعِزَّتِكَ يَا سَيِّدِي وَمَوْلَايَ أُقْسِمُ صَادِقاً، لَئِنْ تَرَكْتَنِي نَاطِقاً لَأَضِجَّنَّ إِلَيْكَ بَيْنَ أَهْلِهَا ضَجِيجَ الْآمِلِينَ،",
+   "en": "By Your might, my Master and my Protector, I swear in truth: if You leave me able to speak, I will cry out to You from among its people with the cry of those who hope.",
+   "var": "Some copies read الْآلِمِينَ (\"those in pain\") for الْآمِلِينَ (\"those who hope\")."
+  },
+  {
+   "id": "k061",
+   "ar": "وَلَأَصْرُخَنَّ إِلَيْكَ صُرَاخَ الْمُسْتَصْرِخِينَ، وَلَأَبْكِيَنَّ عَلَيْكَ بُكَاءَ الْفَاقِدِينَ،",
+   "en": "I will call out to You with the call of those who shout for help, and I will weep for You with the weeping of the bereaved."
+  },
+  {
+   "id": "k062",
+   "ar": "وَلَأُنَادِيَنَّكَ أَيْنَ كُنْتَ يَا وَلِيَّ الْمُؤْمِنِينَ،",
+   "en": "And I will call to You: Where are You, O Guardian of the believers?",
+   "var": "One copy also gives كُنْتُ (\"I was\") for كُنْتَ (\"You were\")."
+  },
+  {
+   "id": "k063",
+   "ar": "يَا غَايَةَ آمَالِ الْعَارِفِينَ، يَا غِيَاثَ الْمُسْتَغِيثِينَ، يَا حَبِيبَ قُلُوبِ الصَّادِقِينَ، وَيَا إِلَهَ الْعَالَمِينَ،",
+   "en": "O goal of the hopes of those who know You! O helper of those who call for help! O beloved of the hearts of the truthful! And O God of all the worlds!"
+  },
+  {
+   "id": "k064",
+   "ar": "أَفَتُرَاكَ سُبْحَانَكَ يَا إِلَهِي وَبِحَمْدِكَ تَسْمَعُ فِيهَا صَوْتَ عَبْدٍ مُسْلِمٍ سُجِنَ فِيهَا بِمُخَالَفَتِهِ،",
+   "en": "Glory and praise be to You, my God: could You be seen hearing in it the voice of a servant who has submitted to You, who is imprisoned there for his disobedience,",
+   "var": "Some copies read يُسْجَنُ (\"is being imprisoned\") for سُجِنَ (\"has been imprisoned\")."
+  },
+  {
+   "id": "k065",
+   "ar": "وَذَاقَ طَعْمَ عَذَابِهَا بِمَعْصِيَتِهِ، وَحُبِسَ بَيْنَ أَطْبَاقِهَا بِجُرْمِهِ وَجَرِيرَتِهِ،",
+   "en": "who has tasted its punishment for his defiance, and who is locked between its layers for his crime and his offence,"
+  },
+  {
+   "id": "k066",
+   "ar": "وَهُوَ يَضِجُّ إِلَيْكَ ضَجِيجَ مُؤَمِّلٍ لِرَحْمَتِكَ، وَيُنَادِيكَ بِلِسَانِ أَهْلِ تَوْحِيدِكَ، وَيَتَوَسَّلُ إِلَيْكَ بِرُبُوبِيَّتِكَ؟",
+   "en": "while he cries out to You with the cry of one who hopes for Your mercy, calls to You in the language of those who profess that You are One, and pleads with You by Your lordship?"
+  },
+  {
+   "id": "k067",
+   "ar": "يَا مَوْلَايَ فَكَيْفَ يَبْقَى فِي الْعَذَابِ وَهُوَ يَرْجُو مَا سَلَفَ مِنْ حِلْمِكَ؟",
+   "en": "O my Protector, how could he remain in the punishment while he hopes for the forbearance You have shown before?"
+  },
+  {
+   "id": "k068",
+   "ar": "أَمْ كَيْفَ تُؤْلِمُهُ النَّارُ وَهُوَ يَأْمُلُ فَضْلَكَ وَرَحْمَتَكَ؟",
+   "en": "Or how could the fire hurt him while he hopes for Your grace and Your mercy?"
+  },
+  {
+   "id": "k069",
+   "ar": "أَمْ كَيْفَ يُحْرِقُهُ لَهِيبُهَا وَأَنْتَ تَسْمَعُ صَوْتَهُ وَتَرَى مَكَانَهُ؟",
+   "en": "Or how could its flame burn him while You hear his voice and see where he is?"
+  },
+  {
+   "id": "k070",
+   "ar": "أَمْ كَيْفَ يَشْتَمِلُ عَلَيْهِ زَفِيرُهَا وَأَنْتَ تَعْلَمُ ضَعْفَهُ؟",
+   "en": "Or how could its roaring surround him while You know his weakness?"
+  },
+  {
+   "id": "k071",
+   "ar": "أَمْ كَيْفَ يَتَقَلْقَلُ بَيْنَ أَطْبَاقِهَا وَأَنْتَ تَعْلَمُ صِدْقَهُ؟",
+   "en": "Or how could he be thrown about between its layers while You know his sincerity?"
+  },
+  {
+   "id": "k072",
+   "ar": "أَمْ كَيْفَ تَزْجُرُهُ زَبَانِيَتُهَا وَهُوَ يُنَادِيكَ يَا رَبَّهُ؟",
+   "en": "Or how could its keepers drive him back while he calls to You, \"O my Lord\"?"
+  },
+  {
+   "id": "k073",
+   "ar": "أَمْ كَيْفَ يَرْجُو فَضْلَكَ فِي عِتْقِهِ مِنْهَا فَتَتْرُكُهُ فِيهَا،",
+   "en": "Or how could he hope for Your grace to set him free from it, and You then leave him there?",
+   "var": "Some copies read فَتَتْرُكَهُ, another ending of the same verb, for فَتَتْرُكُهُ."
+  },
+  {
+   "id": "k074",
+   "ar": "هَيْهَاتَ مَا ذَلِكَ الظَّنُّ بِكَ، وَلَا الْمَعْرُوفُ مِنْ فَضْلِكَ، وَلَا مُشْبِهٌ لِمَا عَامَلْتَ بِهِ الْمُوَحِّدِينَ مِنْ بِرِّكَ وَإِحْسَانِكَ،",
+   "en": "Far from it! This is not what is thought of You, nor what is known of Your grace, nor is it like the goodness and kindness with which You have treated those who profess that You are One."
+  },
+  {
+   "id": "k075",
+   "ar": "فَبِالْيَقِينِ أَقْطَعُ، لَوْلَا مَا حَكَمْتَ بِهِ مِنْ تَعْذِيبِ جَاحِدِيكَ، وَقَضَيْتَ بِهِ مِنْ إِخْلَادِ مُعَانِدِيكَ،",
+   "en": "So I declare with certainty: if You had not ruled that those who deny You will be punished, and decreed that those who stubbornly oppose You will stay there for ever,"
+  },
+  {
+   "id": "k076",
+   "ar": "لَجَعَلْتَ النَّارَ كُلَّهَا بَرْداً وَسَلَاماً، وَمَا كَانَ لِأَحَدٍ فِيهَا مَقَرّاً وَلَا مُقَاماً،",
+   "en": "You would have made all the fire cool and safe, and no one would have had a place to stay or to live in it.",
+   "var": "Some copies read كَانَتْ, the feminine form of the same verb, for كَانَ, and مَقَاماً (\"a place to stand\") for مُقَاماً (\"a place to stay\")."
+  },
+  {
+   "id": "k077",
+   "ar": "لَكِنَّكَ تَقَدَّسَتْ أَسْمَاؤُكَ أَقْسَمْتَ أَنْ تَمْلَأَهَا مِنَ الْكَافِرِينَ، مِنَ الْجِنَّةِ وَالنَّاسِ أَجْمَعِينَ،",
+   "en": "But You, holy are Your Names, have sworn to fill it with the unbelievers, jinn and people all together,",
+   "quran": "cf. 32:13"
+  },
+  {
+   "id": "k078",
+   "ar": "وَأَنْ تُخَلِّدَ فِيهَا الْمُعَانِدِينَ، وَأَنْتَ جَلَّ ثَنَاؤُكَ قُلْتَ مُبْتَدِئاً، وَتَطَوَّلْتَ بِالْإِنْعَامِ مُتَكَرِّماً،",
+   "en": "and to keep in it for ever those who stubbornly oppose You. And You, exalted is Your praise, said at the very beginning, in Your grace and generous giving:"
+  },
+  {
+   "id": "k079",
+   "ar": "أَفَمَنْ كَانَ مُؤْمِناً كَمَنْ كَانَ فَاسِقاً لَا يَسْتَوُونَ",
+   "en": "\"Is someone who believes like someone who is defiant? They are not equal.\"",
+   "quran": "32:18"
+  },
+  {
+   "id": "k080",
+   "ar": "إِلَهِي وَسَيِّدِي، فَأَسْأَلُكَ بِالْقُدْرَةِ الَّتِي قَدَّرْتَهَا،",
+   "en": "My God and my Master, I ask You by the power that You have determined,"
+  },
+  {
+   "id": "k081",
+   "ar": "وَبِالْقَضِيَّةِ الَّتِي حَتَمْتَهَا وَحَكَمْتَهَا، وَغَلَبْتَ مَنْ عَلَيْهِ أَجْرَيْتَهَا،",
+   "en": "and by the decision that You have made final and pronounced, and by which You have prevailed over those on whom You carried it out,"
+  },
+  {
+   "id": "k082",
+   "ar": "أَنْ تَهَبَ لِي فِي هَذِهِ اللَّيْلَةِ وَفِي هَذِهِ السَّاعَةِ، كُلَّ جُرْمٍ أَجْرَمْتُهُ، وَكُلَّ ذَنْبٍ أَذْنَبْتُهُ،",
+   "en": "to forgive me, in this night and in this hour, every offence I have committed, every sin I have done,"
+  },
+  {
+   "id": "k083",
+   "ar": "وَكُلَّ قَبِيحٍ أَسْرَرْتُهُ، وَكُلَّ جَهْلٍ عَمِلْتُهُ، كَتَمْتُهُ أَوْ أَعْلَنْتُهُ، أَخْفَيْتُهُ أَوْ أَظْهَرْتُهُ،",
+   "en": "every ugly thing I have kept secret, and every foolish thing I have done, whether I hid it or made it known, whether I concealed it or showed it,"
+  },
+  {
+   "id": "k084",
+   "ar": "وَكُلَّ سَيِّئَةٍ أَمَرْتَ بِإِثْبَاتِهَا الْكِرَامَ الْكَاتِبِينَ،",
+   "en": "and every bad deed that You have ordered the noble writers to record,"
+  },
+  {
+   "id": "k085",
+   "ar": "الَّذِينَ وَكَّلْتَهُمْ بِحِفْظِ مَا يَكُونُ مِنِّي، وَجَعَلْتَهُمْ شُهُوداً عَلَيَّ مَعَ جَوَارِحِي،",
+   "en": "those whom You have charged with keeping what comes from me, and whom You have made witnesses over me together with my own limbs."
+  },
+  {
+   "id": "k086",
+   "ar": "وَكُنْتَ أَنْتَ الرَّقِيبَ عَلَيَّ مِنْ وَرَائِهِمْ، وَالشَّاهِدَ لِمَا خَفِيَ عَنْهُمْ،",
+   "en": "And You Yourself were watching over me from behind them, and were the witness of what was hidden from them,"
+  },
+  {
+   "id": "k087",
+   "ar": "وَبِرَحْمَتِكَ أَخْفَيْتَهُ، وَبِفَضْلِكَ سَتَرْتَهُ،",
+   "en": "while in Your mercy You concealed it, and in Your grace You covered it."
+  },
+  {
+   "id": "k088",
+   "ar": "وَأَنْ تُوَفِّرَ حَظِّي مِنْ كُلِّ خَيْرٍ أَنْزَلْتَهُ، أَوْ إِحْسَانٍ فَضَّلْتَهُ،",
+   "en": "And I ask You to make my share plentiful in every good thing You have sent down, in every kindness You have granted,",
+   "var": "Some copies have the present form تُنَزِّلُهُ (\"You send down\") for أَنْزَلْتَهُ (\"You have sent down\"), and تُفَضِّلُهُ (\"You grant\") for فَضَّلْتَهُ (\"You have granted\")."
+  },
+  {
+   "id": "k089",
+   "ar": "أَوْ بِرٍّ نَشَرْتَهُ، أَوْ رِزْقٍ بَسَطْتَهُ، أَوْ ذَنْبٍ تَغْفِرُهُ، أَوْ خَطَأٍ تَسْتُرُهُ،",
+   "en": "in every goodness You have spread, in every provision You have given freely, in every sin You forgive and in every mistake You cover.",
+   "var": "Some copies have the present forms تَنْشُرُهُ (\"You spread\") and تَبْسُطُهُ (\"You give freely\")."
+  },
+  {
+   "id": "k090",
+   "ar": "يَا رَبِّ يَا رَبِّ يَا رَبِّ، يَا إِلَهِي وَسَيِّدِي وَمَوْلَايَ وَمَالِكَ رِقِّي،",
+   "en": "O Lord, O Lord, O Lord! O my God, my Master, my Protector, and You to whom I belong!"
+  },
+  {
+   "id": "k091",
+   "ar": "يَا مَنْ بِيَدِهِ نَاصِيَتِي، يَا عَلِيماً بِضُرِّي وَمَسْكَنَتِي، يَا خَبِيراً بِفَقْرِي وَفَاقَتِي،",
+   "en": "O You in whose hand is my forelock! O You who know my distress and my poverty! O You who are aware of my need and my want!",
+   "var": "Some copies read بِفَقْرِي (\"my need\") for بِضُرِّي (\"my distress\")."
+  },
+  {
+   "id": "k092",
+   "ar": "يَا رَبِّ يَا رَبِّ يَا رَبِّ، أَسْأَلُكَ بِحَقِّكَ وَقُدْسِكَ وَأَعْظَمِ صِفَاتِكَ وَأَسْمَائِكَ،",
+   "en": "O Lord, O Lord, O Lord! I ask You by Your right, by Your holiness, and by the greatest of Your attributes and Your Names,"
+  },
+  {
+   "id": "k093",
+   "ar": "أَنْ تَجْعَلَ أَوْقَاتِي مِنَ اللَّيْلِ وَالنَّهَارِ بِذِكْرِكَ مَعْمُورَةً، وَبِخِدْمَتِكَ مَوْصُولَةً، وَأَعْمَالِي عِنْدَكَ مَقْبُولَةً،",
+   "en": "to fill my times, by night and by day, with Your remembrance, to join them to Your service, and to accept my deeds,",
+   "var": "Some copies read فِي (\"in\") for مِنْ (\"of\") the night."
+  },
+  {
+   "id": "k094",
+   "ar": "حَتَّى تَكُونَ أَعْمَالِي وَأَوْرَادِي كُلُّهَا وِرْداً وَاحِداً، وَحَالِي فِي خِدْمَتِكَ سَرْمَداً.",
+   "en": "until all my deeds and all my prayers are one single prayer, and my whole state is for ever in Your service.",
+   "var": "Some copies read وَإِرَادَتِي (\"and my will\") for وَأَوْرَادِي (\"and my prayers\")."
+  },
+  {
+   "id": "k095",
+   "ar": "يَا سَيِّدِي يَا مَنْ عَلَيْهِ مُعَوَّلِي، يَا مَنْ إِلَيْهِ شَكَوْتُ أَحْوَالِي، يَا رَبِّ يَا رَبِّ يَا رَبِّ،",
+   "en": "O my Master! O You on whom I rely! O You to whom I bring my complaint about my state! O Lord, O Lord, O Lord!"
+  },
+  {
+   "id": "k096",
+   "ar": "قَوِّ عَلَى خِدْمَتِكَ جَوَارِحِي، وَاشْدُدْ عَلَى الْعَزِيمَةِ جَوَانِحِي،",
+   "en": "Strengthen my limbs for Your service, and make my heart firm in its resolve."
+  },
+  {
+   "id": "k097",
+   "ar": "وَهَبْ لِيَ الْجِدَّ فِي خَشْيَتِكَ، وَالدَّوَامَ فِي الِاتِّصَالِ بِخِدْمَتِكَ،",
+   "en": "Give me earnestness in my awe of You, and constancy in staying joined to Your service,"
+  },
+  {
+   "id": "k098",
+   "ar": "حَتَّى أَسْرَحَ إِلَيْكَ فِي مَيَادِينِ السَّابِقِينَ، وَأُسْرِعَ إِلَيْكَ فِي الْبَارِزِينَ،",
+   "en": "so that I may move freely towards You in the fields of those who go ahead, and hurry to You among those who come forward,",
+   "var": "Some copies read الْمُبَادِرِينَ (\"those who hasten\") for الْبَارِزِينَ (\"those who come forward\")."
+  },
+  {
+   "id": "k099",
+   "ar": "وَأَشْتَاقَ إِلَى قُرْبِكَ فِي الْمُشْتَاقِينَ، وَأَدْنُوَ مِنْكَ دُنُوَّ الْمُخْلِصِينَ،",
+   "en": "that I may long to be near You among those who long for You, come close to You with the closeness of the sincere,"
+  },
+  {
+   "id": "k100",
+   "ar": "وَأَخَافَكَ مَخَافَةَ الْمُوقِنِينَ، وَأَجْتَمِعَ فِي جِوَارِكَ مَعَ الْمُؤْمِنِينَ.",
+   "en": "fear You with the fear of those who are certain, and be gathered near You together with the believers."
+  },
+  {
+   "id": "k101",
+   "ar": "اللَّهُمَّ وَمَنْ أَرَادَنِي بِسُوءٍ فَأَرِدْهُ، وَمَنْ كَادَنِي فَكِدْهُ،",
+   "en": "O Allah, if anyone wishes me evil, turn it upon him, and if anyone plots against me, let Your plan be against him."
+  },
+  {
+   "id": "k102",
+   "ar": "وَاجْعَلْنِي مِنْ أَحْسَنِ عَبِيدِكَ نَصِيباً عِنْدَكَ، وَأَقْرَبِهِمْ مَنْزِلَةً مِنْكَ، وَأَخَصِّهِمْ زُلْفَةً لَدَيْكَ،",
+   "en": "Make me one of the best of Your servants in the share they have with You, one of the nearest to You in rank, and one of the most special in closeness to You,"
+  },
+  {
+   "id": "k103",
+   "ar": "فَإِنَّهُ لَا يُنَالُ ذَلِكَ إِلَّا بِفَضْلِكَ، وَجُدْ لِي بِجُودِكَ، وَاعْطِفْ عَلَيَّ بِمَجْدِكَ،",
+   "en": "for that is reached only by Your grace. Be generous to me with Your generosity, turn to me kindly in Your glory,"
+  },
+  {
+   "id": "k104",
+   "ar": "وَاحْفَظْنِي بِرَحْمَتِكَ، وَاجْعَلْ لِسَانِي بِذِكْرِكَ لَهِجاً، وَقَلْبِي بِحُبِّكَ مُتَيَّماً،",
+   "en": "and protect me in Your mercy. Make my tongue speak constantly of You, and make my heart captive to the love of You."
+  },
+  {
+   "id": "k105",
+   "ar": "وَمُنَّ عَلَيَّ بِحُسْنِ إِجَابَتِكَ، وَأَقِلْنِي عَثْرَتِي، وَاغْفِرْ زَلَّتِي،",
+   "en": "Be gracious to me with a good answer, raise me up when I stumble, and forgive my slip."
+  },
+  {
+   "id": "k106",
+   "ar": "فَإِنَّكَ قَضَيْتَ عَلَى عِبَادِكَ بِعِبَادَتِكَ، وَأَمَرْتَهُمْ بِدُعَائِكَ، وَضَمِنْتَ لَهُمُ الْإِجَابَةَ،",
+   "en": "For You have decreed that Your servants should worship You, You have commanded them to call on You, and You have guaranteed them an answer."
+  },
+  {
+   "id": "k107",
+   "ar": "فَإِلَيْكَ يَا رَبِّ نَصَبْتُ وَجْهِي، وَإِلَيْكَ يَا رَبِّ مَدَدْتُ يَدِي،",
+   "en": "So to You, O Lord, I have turned my face, and to You, O Lord, I have stretched out my hand."
+  },
+  {
+   "id": "k108",
+   "ar": "فَبِعِزَّتِكَ اسْتَجِبْ لِي دُعَائِي، وَبَلِّغْنِي مُنَايَ، وَلَا تَقْطَعْ مِنْ فَضْلِكَ رَجَائِي،",
+   "en": "By Your might, answer my prayer, let me reach what I wish for, and do not cut off my hope of Your grace."
+  },
+  {
+   "id": "k109",
+   "ar": "وَاكْفِنِي شَرَّ الْجِنِّ وَالْإِنْسِ مِنْ أَعْدَائِي،",
+   "en": "Protect me from the evil of my enemies among jinn and people."
+  },
+  {
+   "id": "k110",
+   "ar": "يَا سَرِيعَ الرِّضَا، اغْفِرْ لِمَنْ لَا يَمْلِكُ إِلَّا الدُّعَاءَ، فَإِنَّكَ فَعَّالٌ لِمَا تَشَاءُ،",
+   "en": "O You who are quickly pleased, forgive one who owns nothing but prayer, for You do whatever You will."
+  },
+  {
+   "id": "k111",
+   "ar": "يَا مَنِ اسْمُهُ دَوَاءٌ، وَذِكْرُهُ شِفَاءٌ، وَطَاعَتُهُ غِنىً،",
+   "en": "O You whose Name is a remedy, whose remembrance is healing, and whose obedience is riches:"
+  },
+  {
+   "id": "k112",
+   "ar": "ارْحَمْ مَنْ رَأْسُ مَالِهِ الرَّجَاءُ، وَسِلَاحُهُ الْبُكَاءُ،",
+   "en": "have mercy on one whose only capital is hope and whose weapon is weeping."
+  },
+  {
+   "id": "k113",
+   "ar": "يَا سَابِغَ النِّعَمِ، يَا دَافِعَ النِّقَمِ،",
+   "en": "O You who give blessings in abundance! O You who drive away misfortunes!"
+  },
+  {
+   "id": "k114",
+   "ar": "يَا نُورَ الْمُسْتَوْحِشِينَ فِي الظُّلَمِ، يَا عَالِماً لَا يُعَلَّمُ،",
+   "en": "O light of those who are lonely in the darkness! O You who know and were never taught!"
+  },
+  {
+   "id": "k115",
+   "ar": "صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَافْعَلْ بِي مَا أَنْتَ أَهْلُهُ،",
+   "en": "Bless Muhammad and the family of Muhammad, and do with me what is worthy of You."
+  },
+  {
+   "id": "k116",
+   "ar": "وَصَلَّى اللَّهُ عَلَى رَسُولِهِ وَالْأَئِمَّةِ الْمَيَامِينَ مِنْ آلِهِ وَسَلَّمَ تَسْلِيماً كَثِيراً.",
+   "en": "And may Allah bless His Messenger and the blessed Imams of his family, and give them abundant peace.",
+   "var": "Some copies read أَهْلِهِ (\"his household\") for آلِهِ (\"his family\")."
+  }
+ ]
+}

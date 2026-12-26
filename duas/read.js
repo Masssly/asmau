@@ -144,12 +144,18 @@
     var ab = $("aboutBody"), row = function (h, t) { if (t) { ab.appendChild(el("h3", { text: h })); ab.appendChild(el("p", { text: t })); } };
     if (j.about) [].concat(j.about).forEach(function (t) { ab.appendChild(el("p", { text: t })); });
     row(T("aboutFrom"), j.from); row(T("aboutWhen"), j.when); row(T("aboutSource"), j.source);
-    ab.appendChild(el("p", { class: "honest", text: T("englishNew") }));
+    if (!/checked by a scholar/.test(j.source || "")) ab.appendChild(el("p", { class: "honest", text: T("englishNew") }));
+    // where the copies differ (part.var in the data file): said here, not between the lines
+    var differ = j.parts.filter(function (x) { return x.var; });
+    if (differ.length) {
+      ab.appendChild(el("h3", { text: T("aboutVar") }));
+      ab.appendChild(el("ul", { class: "vars" }, differ.map(function (x) { return el("li", {}, el("a", { href: "#p-" + x.id, dir: "auto", text: x.var })); })));
+    }
     $("aboutBox").hidden = false; $("end").hidden = false;
     var was = get("duas:place:" + id), e = was && document.getElementById("p-" + was.part);
     if (e) {
       var b = $("goOn"); b.hidden = false;
-      b.addEventListener("click", function () { b.hidden = true; moved = true; window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.2, behavior: calm.matches ? "auto" : "smooth" }); });
+      b.addEventListener("click", function () { b.hidden = true; moved = true; window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.2); });
     }
   }
 

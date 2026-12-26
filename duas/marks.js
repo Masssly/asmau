@@ -103,24 +103,24 @@
   // the margin of one dua: [{ year, items: [{ occ, ticks: [mark], none: mark or null }] }], the oldest year first
   function margin(dua) {
     var groups = [], hidden = [];
-    function group(occ, year, t) {
+    function group(occ, year, t, w) {
       var g = groups.filter(function (x) { return x.year === year && same(x.occ, occ); })[0];
-      if (!g) { g = { occ: occ, year: year, ticks: [], none: null, t: t }; groups.push(g); }
-      g.t = Math.min(g.t, t);
+      if (!g) { g = { occ: occ, year: year, ticks: [], none: null, t: t, w: w }; groups.push(g); }
+      g.t = Math.min(g.t, t); g.w = Math.min(g.w, w);
       return g;
     }
     // in the order of the year: a day where one is known, else the start of its year, in the order written
-    var when = function (m) { return m.day ? new Date(m.day + "T12:00").getTime() : new Date(m.year || 2000, 0, 1).getTime() + m.t / 1e6; };
+    var when = function (m) { return m.day ? new Date(m.day + "T12:00").getTime() : new Date(m.year || 2000, 0, 1).getTime(); };
     live("mark").filter(function (m) { return m.dua === dua; }).forEach(function (m) {
       if (m.s === "hide") { hidden.push(m); return; }
-      var g = group(m.occ, m.year, when(m));
+      var g = group(m.occ, m.year, when(m), m.t);
       if (m.s === "none") g.none = m; else g.ticks.push(m);
     });
     live("occ").forEach(function (o) {
-      if (!hidden.some(function (m) { return same(m.occ, o.name) && m.year === o.year; })) group(o.name, o.year, new Date(o.t).getFullYear() === o.year ? o.t : new Date(o.year, 0, 1).getTime() + o.t / 1e6);
+      if (!hidden.some(function (m) { return same(m.occ, o.name) && m.year === o.year; })) group(o.name, o.year, new Date(o.t).getFullYear() === o.year ? o.t : new Date(o.year, 0, 1).getTime(), o.t);
     });
-    groups.forEach(function (g) { g.ticks.sort(function (a, b) { return when(a) - when(b); }); });
-    groups.sort(function (a, b) { return (a.year || 0) - (b.year || 0) || a.t - b.t; });
+    groups.forEach(function (g) { g.ticks.sort(function (a, b) { return when(a) - when(b) || a.t - b.t; }); });
+    groups.sort(function (a, b) { return (a.year || 0) - (b.year || 0) || a.t - b.t || a.w - b.w; });
     var years = [];
     groups.forEach(function (g) {
       var y = years[years.length - 1];

@@ -3,7 +3,7 @@
   ready: its data file is here and its page (<id>/index.html) can be read.
 */
 window.DUAS_LIST = [
-  { id: "kumayl", ready: false },
+  { id: "kumayl", ready: true },
   { id: "sabah", ready: false },
   { id: "tahmid", ready: false },
   { id: "makarim", ready: false },

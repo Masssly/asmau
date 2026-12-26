@@ -67,7 +67,7 @@ button { cursor: pointer; }
 .item { display: grid; grid-template-columns: 50px 1fr 62px; gap: 13px; align-items: center; padding: 12px 0; min-height: 84px; color: inherit; text-decoration: none; }
 .port { width: 50px; height: 50px; border-radius: 50%; }
 .names { display: flex; flex-direction: column; min-width: 0; }
-.names .ar { font-size: 23px; line-height: 1.5; text-align: left; }
+.names .ar { font-size: 23px; line-height: 1.6; padding-bottom: 7px; text-align: left; }
 .names .en { font-size: 18px; line-height: 1.25; }
 .names small { font-size: 14.5px; color: var(--quiet); }
 .pencil { font: 20px/1 var(--hand); color: var(--lead); display: grid; place-content: center; text-align: center; border-left: 1px solid var(--line); padding-left: 8px; align-self: stretch; }
@@ -89,9 +89,9 @@ button { cursor: pointer; }
 .reading main { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: calc(84px + env(safe-area-inset-top)) 22px 0; }
 .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 182px); gap: 16px; align-items: start; padding-bottom: 64px; }
 .head h1 { margin: 0; font-weight: 400; text-shadow: 0 0 10px var(--halo); }
-#titleAr { display: block; font: 700 44px/1.45 var(--serif); }
+#titleAr { display: block; font: 700 42px/1.6 var(--serif); padding-bottom: 12px; }
 #title { display: block; font-size: 23px; line-height: 1.25; }
-#from { margin: 8px 0 0; color: var(--soft); font-size: 17px; line-height: 1.4; text-shadow: 0 0 8px var(--halo); }
+#from { grid-column: 1 / -1; margin: 6px 0 0; color: var(--soft); font-size: 17px; line-height: 1.4; text-shadow: 0 0 8px var(--halo); }
 /* the margin of the paper book reaches in from the right edge */
 .edge { display: block; width: calc(100% + 22px); margin-right: -22px; text-align: left; border: 0; padding: 12px 14px 14px 14px; background: var(--paper); color: var(--text); clip-path: polygon(1.5% 0, 100% 0, 100% 100%, 0 99%, 2% 82%, .6% 63%, 2.2% 41%, .4% 22%); }
 @media (min-width: 725px) { .edge { width: 100%; margin-right: 0; } }
@@ -122,6 +122,10 @@ button { cursor: pointer; }
 .about summary { padding: 14px 0; cursor: pointer; font-weight: 700; }
 .about h3 { font-size: 17px; margin: 14px 0 0; }
 .about p { margin: 0 0 10px; }
+.about .vars { padding-left: 18px; margin: 6px 0; }
+.about .vars li { margin: 0 0 8px; }
+.about .vars a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.part { scroll-margin-top: 110px; }
 .honest { color: var(--quiet); }
 
 /* ---------- sheets ---------- */

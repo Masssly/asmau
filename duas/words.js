@@ -17,7 +17,7 @@ window.DUAS_WORDS = {
 
     // the one that fits now
     fits: {
-      kumayl: "It is the night before Friday", sabah: "It is early morning", "ramadan-welcome": "Ramadan is beginning",
+      kumayl: "It is the night before Friday", shaban: "It is the night of 15 Shaban", sabah: "It is early morning", "ramadan-welcome": "Ramadan is beginning",
       "ramadan-farewell": "Ramadan is ending", fitr: "It is Eid al-Fitr", friday: "It is Friday"
     },
     open: "Open",
@@ -32,7 +32,7 @@ window.DUAS_WORDS = {
     text: "Text",
     showArabic: "Arabic", showEnglish: "English", size: "Size", smaller: "Smaller", larger: "Larger",
     about: "About this dua",
-    aboutFrom: "Who it comes from", aboutWhen: "When it is read", aboutSource: "Where this text is from",
+    aboutFrom: "Who it comes from", aboutWhen: "When it is read", aboutSource: "Where this text is from", aboutVar: "Where the copies differ",
     englishNew: "The English is a new translation. It has not been checked by a scholar yet.",
     close: "Close",
 

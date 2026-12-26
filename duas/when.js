@@ -21,6 +21,7 @@
     if (h && ((h.m === 8 && h.d === 30) || (h.m === 9 && h.d <= 2))) return { id: "ramadan-welcome", why: "ramadan-welcome" };
     if (h && h.m === 9 && h.d >= 28) return { id: "ramadan-farewell", why: "ramadan-farewell" };
     if (h && h.m === 10 && h.d === 1) return { id: "fitr-jumua", why: "fitr" };
+    if (h && h.m === 8 && h.d === 15 && (hour >= 18 || hour < 4)) return { id: "kumayl", why: "shaban" };
     if ((wd === 4 && hour >= 17) || (wd === 5 && hour < 4)) return { id: "kumayl", why: "kumayl" };
     if (wd === 5 && hour >= 7 && hour < 17) return { id: "fitr-jumua", why: "friday" };
     if (hour >= 4 && hour < 10) return { id: "sabah", why: "sabah" };

@@ -94,6 +94,7 @@
     try { S.connect(pretty); } catch (e) { say("err", "✕ " + e.message); $("joinYes").disabled = false; return; }
     S.sync().then(function (n) {
       $("joinYes").hidden = true; $("acts").hidden = false;
+      if (n.stopped) { say("ok", "✓ Added. The online copy of the recordings was deleted, so none arrive here. To keep them online again, tap the button in My recordings."); return; }
       say("ok", "✓ Done. " + (n.down ? n.down + " recording" + (n.down === 1 ? "" : "s") + " arrived" : "No recordings yet, they arrive as they are made") +
         ". They play in every story on this device.");
     }, function (e) {

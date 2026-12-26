@@ -117,7 +117,13 @@
       </div>
     </div>
     <div id="syncOn" hidden>
-      <p>✓ <strong>On for this device.</strong> Your recordings are locked here before they travel, so nobody else,
+      <!-- after "Delete my online copy", on every device: shared/sync.js -->
+      <div id="syncStopped" hidden>
+        <p>The online copy of your recordings was deleted. The recordings on your devices stay, and they don’t go online again by themselves.</p>
+        <p class="hint">The button is for all devices with your family code.</p>
+        <div class="controls"><button class="mini-btn download" id="syncAgain">Keep them online again</button></div>
+      </div>
+      <p id="syncIsOn">✓ <strong>On for this device.</strong> Your recordings are locked here before they travel, so nobody else,
         including whoever runs Asmau, can listen to them.</p>
       <div class="controls">
         <button class="mini-btn download" id="syncAdd">📱 Add another device</button>
@@ -403,6 +409,8 @@
     $("syncOn").hidden = !c;
     if (!c) $("addBox").hidden = true;
     if (c) $("syncBox").open = true;
+    var off = !!S.stopped && S.stopped();          // (this page can meet an older sync.js still in the browser's cache)
+    $("syncStopped").hidden = !off; $("syncIsOn").hidden = $("syncNow").hidden = off;
   }
   // the code to scan: a link to join.html with the family code after the #, the part of a link a browser never sends
   function showAdd() {
@@ -415,13 +423,14 @@
     } catch (e) { $("qr").textContent = ""; }
     $("addBox").hidden = false;
   }
-  function runSync() {
+  function runSync(how) {
     syncSay("Syncing…");
-    return S.sync().then(function (n) {
-      syncSay("Done. Sent " + n.up + ", received " + n.down + (n.removed ? ", removed " + n.removed : "") + ".");
+    return (how === "again" ? S.keepOnline() : S.sync()).then(function (n) {
+      syncView();
+      syncSay(n.stopped ? "" : "Done. Sent " + n.up + ", received " + n.down + (n.removed ? ", removed " + n.removed : "") + ".");
       showUsage();
       if (n.down) location.reload();
-    }).catch(function (e) { if (e && e.full) window.__asmauFull = true; showUsage(); syncSay(e && e.full ? e.message : "Could not sync: " + e.message); });
+    }).catch(function (e) { if (e && e.full) window.__asmauFull = true; syncView(); showUsage(); syncSay(e && e.full ? e.message : "Could not sync: " + e.message); });
   }
   $("syncNew").addEventListener("click", function () {
     S.connect(S.newCode()); syncView(); showAdd(); runSync();
@@ -444,6 +453,7 @@
     try { S.connect($("syncCodeIn").value); $("syncCodeIn").value = ""; syncView(); runSync(); } catch (e) { syncSay(e.message); }
   });
   $("syncNow").addEventListener("click", runSync);
+  $("syncAgain").addEventListener("click", function () { var b = this; b.disabled = true; runSync("again").then(function () { b.disabled = false; }); });
   $("syncOffBtn").addEventListener("click", function () { S.disconnect(); syncSay("Sync is off on this device. Your online copy is still there until you delete it."); syncView(); });
   $("syncWipe").addEventListener("click", function () {
     // the marks of Sahifa (asmau.org/sahifa) are named only where this family code has some, or where that is not known yet
@@ -451,6 +461,7 @@
       : "Delete everything kept online for this family code, the recordings and the marks of Sahifa? Everything on your devices stays.";
     if (!confirm(window.AsmauLang ? window.AsmauLang.t(ask) : ask)) return;
     S.removeAll().then(function (r) {
+      syncView(); showUsage();
       syncSay("Deleted " + r.deleted + " online recording" + (r.deleted === 1 ? "" : "s") + ".");
       if (!r.marks) return;
       var more = document.createElement("span"); more.textContent = "The marks of Sahifa are deleted online too. They stay on your devices and do not go online again by themselves.";

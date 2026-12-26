@@ -8,6 +8,7 @@ store apps. This is what a family has on a device, what may never remove it, and
 | What | Where | If it is lost |
 |---|---|---|
 | Family code (`asmau-sync-code`) and sync state (`asmau-sync-state`) | localStorage | recordings on other devices and online are unreachable from this one until the code is entered again |
+| "Not kept online any more" (`asmau-sync-off`: which family code's recordings, after "Delete my online copy") | localStorage | nothing: the note online (`del._online`) says it again |
 | A parent's recordings | IndexedDB `asmau-voice` | gone, unless sync was on (then they come back with the code) |
 | The child's place in each story (`asmau-<slug>`) | localStorage | the story starts from the beginning |
 | Voice, language, sound levels (`asmau-voice`, `asmau-lang`, `asmau-sound`) | localStorage | back to the defaults |

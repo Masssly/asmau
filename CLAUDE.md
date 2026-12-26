@@ -199,6 +199,11 @@ things work; this file holds the decisions that must not be lost between session
   on the GitHub Pages site. Before shipping store apps, follow scripts/KEEPING.md: a new address is a new, empty
   storage on every device.
 
+- **"Delete my online copy" lasts for the recordings too** (owner, 26 December 2026, 22A): they stay on every device, none puts them online
+  again by itself, and "Keep them online again" in My recordings does it for all devices. The locked note `del._online` says so online
+  (`shared/sync.js`; its name is one that older copies pass over: never rename it). **Nothing in this may ever delete or replace a recording on a
+  device**: `tests/sync.test.js` tries it with several phones, also with older copies of sync.js. privacy.html says how it works.
+
 ## Releasing
 - `node scripts/release.js "note"` → `node scripts/validate.js` → tests: `node tests/run.js quick` →
   commit → `scripts/publish-media.js` (needs ADMIN_TOKEN, never committed; **required** whenever pictures or sounds
@@ -231,4 +236,5 @@ things work; this file holds the decisions that must not be lost between session
     without moving the old marks.
   - "Delete my online copy" lasts for the marks (owner, 26 December 2026, 21A): they stay on the devices, and none puts them online again by itself.
     `shared/sync.js` leaves the locked note `sahifa._online` for that; only "Keep them online again" in Sahifa changes it. privacy.html says so.
+    The recordings have the same (below) with their own note and their own button: one never puts the other online.
   - No streaks, reminders, percentages or blame. Nobody's real marks in this repository.

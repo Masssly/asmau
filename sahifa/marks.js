@@ -207,7 +207,8 @@
   // the marks of this family code were deleted online, and nobody has asked to keep them there again
   function stopped() { var o = code() && read(OFF); return !!o && o.of === finger(code()); }
 
-  var running = null, again = false, resume = false, timer = null, state = { s: "off" };
+  // resume: the reader tapped "Keep them online again". asking: the check now under way carries that request
+  var running = null, again = false, resume = false, asking = false, timer = null, state = { s: "off" };
   function say(s, why) { state = { s: s, why: why || null }; listeners.forEach(function (f) { f("sync"); }); }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   // the server allows 120 requests a minute: when it says slow down, wait and go on
@@ -250,7 +251,8 @@
       }).then(function () { return "stopped"; });
     }
     // the reader asked to keep them online again: that is written down online first, for all devices
-    var asked = resume ? patient(function () { return small.keep(true); }, 5).then(function () { resume = false; seen.at = {}; keep(); if (mine()) localStorage.removeItem(OFF); }) : Promise.resolve();
+    asking = resume;
+    var asked = asking ? patient(function () { return small.keep(true); }, 5).then(function () { resume = false; seen.at = {}; keep(); if (mine()) localStorage.removeItem(OFF); }) : Promise.resolve();
     return asked.then(look).then(function (now) {
       var there = now.there;
       if (now.note === false) return stop(now, Object.keys(there));
@@ -284,7 +286,7 @@
     if (!code()) { say("off"); return Promise.resolve(false); }
     if (running) { again = true; return running; }
     say("busy");
-    running = once().then(function (r) { say(r); return r === "ok"; }, function (e) { resume = false; say(stopped() ? "stopped" : e.full ? "full" : "later", e.message); return false; })
+    running = once().then(function (r) { say(r); return r === "ok"; }, function (e) { if (asking) resume = false; say(stopped() ? "stopped" : e.full ? "full" : "later", e.message); return false; })
       .then(function (r) { running = null; if (again) { again = false; return sync(); } return r; });
     return running;
   }

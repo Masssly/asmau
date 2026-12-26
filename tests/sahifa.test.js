@@ -48,7 +48,7 @@ function files(T) {
   T.check(new Set(pages).size === 1, "the page of every dua is the same file");
   // what the privacy page says about the marks, in every language of the site
   const priv = fs.readFileSync(path.join(ROOT, "privacy.html"), "utf8").replace(/\s+/g, " "), about = [...priv.matchAll(/<(li|p|h2)(?: [^>]*)?>((?:(?!<\/\1>).)*(?:Sahifa|marks)(?:(?!<\/\1>).)*)<\/\1>/g)].map((x) => x[2].trim());
-  T.check(/which dua, which occasion, which year and day/.test(priv) && /names of these entries show only that they belong to Sahifa/.test(priv) && /“Keep them online again” in Sahifa/.test(priv) && /or Sahifa on any device with your code counts as use/.test(priv) && !/Only the locked recordings, their/.test(priv), "the privacy page says that the marks are kept online with a family code, and how deleting works");
+  T.check(/which dua, which occasion, which year and day/.test(priv) && /names of these entries show only that they belong to Sahifa/.test(priv) && /until you tap “Keep them online again”: in My recordings for the recordings, in Sahifa for the marks/.test(priv) && /small locked note for each stays online/.test(priv) && /or Sahifa on any device with your code counts as use/.test(priv) && !/Only the locked recordings, their/.test(priv), "the privacy page says that the marks are kept online with a family code, and how deleting works");
   const not = fs.readdirSync(path.join(ROOT, "lang")).filter((l) => fs.existsSync(path.join(ROOT, "lang", l, "site.json"))).flatMap((l) => { const d = JSON.parse(fs.readFileSync(path.join(ROOT, "lang", l, "site.json"), "utf8")); return about.filter((t) => !d[t]).map((t) => l + ": " + t.slice(0, 40)); });
   T.check(about.length >= 9 && !not.length, "and says it in every language (" + about.length + " places)" + (not.length ? ": not " + not.join("; ") : ""));
   T.check(require("../scripts/sahifa").current(), "the offline copy knows every file (node scripts/sahifa.js)");
@@ -251,7 +251,7 @@ module.exports = async function () {
   T.check([...fake.store.values()].every((v) => !v.bytes.includes(Buffer.from("Ramadan")) && v.bytes.length < 600), "locked before it leaves the device, and small");
   const B = await device(); await B.c.addInitScript((c) => localStorage.setItem("asmau-sync-code", c), CODE); await open(B.p, HOME); await sync(B.p);
   const sorted = (x) => JSON.stringify(x.sort((a, b) => (a.id < b.id ? -1 : 1)));
-  T.check(sorted(await live(B.p)) === sorted(await live(p)) && /30 days 2026/.test(await B.p.textContent("#nowText")), "an empty device with the code gets all marks back, and the occasion");
+  T.check(sorted(await live(B.p)) === sorted(await live(p)) && await B.p.locator("#nowText", { hasText: "30 days 2026" }).waitFor({ timeout: 5000 }).then(() => true, () => false), "an empty device with the code gets all marks back, and the occasion");   // (the page repaints in its next frame)
   // both without internet, one mark each
   const add = (q, occ) => q.evaluate((o) => window.SahifaMarks.save({ k: "mark", dua: "sabah", occ: o, year: 2026, s: "tick" }).id, occ);
   await A.c.setOffline(true); await B.c.setOffline(true); await A.c.route(REAL + "/**", (r) => r.abort()); await B.c.route(REAL + "/**", (r) => r.abort());
@@ -271,7 +271,7 @@ module.exports = async function () {
   const said = (q) => q.locator("#stopped"), again = (q) => said(q).getByRole("button", { name: "Keep them online again" });
   await open(p, HOME); await sync(p); T.check(await said(p).isHidden() && !note(), "as long as nothing was deleted online, the page says nothing about it");
   const had = { on: online(), a: await held(p), b: await held(B.p) }, gone = await wipe(p);
-  T.check(gone.marks === had.on && gone.deleted === 0 && online() === 0 && note() && fake.store.size === 1, "“Delete my online copy”: every mark is gone online, one small note stays, and marks are not counted as recordings " + JSON.stringify(gone));
+  T.check(gone.marks === had.on && gone.deleted === 0 && online() === 0 && note() && fake.store.size === 2, "“Delete my online copy”: every mark is gone online, one small note stays (and one for the recordings), and marks are not counted as recordings " + JSON.stringify(gone));
   T.check([...fake.store.values()].every((v) => !v.bytes.includes(Buffer.from("keep"))), "the note is locked too");
   await open(p, HOME); await sync(p); await add(p, "after deleting"); await sync(p);
   T.check(online() === 0 && (await held(p)) === had.a + 1, "the marks stay on the device and do not go up again, not by opening Sahifa and not by a new mark");
@@ -297,6 +297,10 @@ module.exports = async function () {
   // another family code has nothing to do with it
   const G = await device(); await G.c.addInitScript(() => localStorage.setItem("asmau-sync-code", "QRSTUVWXYZ234567")); await open(G.p, HOME); await add(G.p, "other"); await sync(G.p); T.check(!(await off(G.p)) && online() >= 1, "another family code is not touched by it"); await wipe(G.p); await G.c.close();
   await p.evaluate(() => window.SahifaMarks.keepOnline()); await sync(B.p); await sync(p);
+  // a check that began before the tap and fails after it: the tap still counts
+  await wipe(p); await sync(p); await open(p, HOME); await sync(p); let fail = null; const hold = new Promise((r) => { fail = r; });
+  await A.c.route(REAL + "/**", async (r) => { await hold; await r.abort(); }, { times: 1 }); await p.evaluate(() => { window.__old = window.SahifaMarks.sync(); }); await p.waitForTimeout(200); await again(p).click(); await p.waitForTimeout(100); fail();
+  T.check(await said(p).waitFor({ state: "hidden", timeout: 15000 }).then(() => true, () => false) && !(await off(p)) && online() > 5, "a tap on “Keep them online again” while an older check is still under way is not lost when that check fails"); await sync(B.p);
   // the year: one plain line, with and without a code, and opening Sahifa really counts
   const YEAR = "A code nobody uses for a year is deleted online. Opening Sahifa counts as use.", E = await device(); await open(E.p, HOME); await E.p.click("#keepBtn");
   T.check((await E.p.locator("dialog [data-year]").allTextContents()).join() === YEAR, "“Keep my marks” says what happens after a year, before a code is made"); await E.c.close();
@@ -306,7 +310,8 @@ module.exports = async function () {
   // ---------- beside the recordings of the stories and the Wird
   const clips = (q) => q.evaluate(() => window.AsmauNarration.exportAll().then((b) => b.clips.map((c) => c.key)));
   const Q = await device(); await Q.c.addInitScript((c) => localStorage.setItem("asmau-sync-code", c), CODE);
-  await Q.p.goto(site.url + "tools/record-voice/index.html", { waitUntil: "networkidle" }); await Q.p.waitForFunction(() => /Done|Could not/.test(document.getElementById("syncStatus").textContent), null, { timeout: 20000 });
+  await Q.p.goto(site.url + "tools/record-voice/index.html", { waitUntil: "networkidle" }); await Q.p.locator("#syncStopped").waitFor({ timeout: 20000 });
+  T.check(online() > 5 && !(await off(p)), "“Keep them online again” in Sahifa is for the marks: the recordings have their own button in My recordings"); await Q.p.click("#syncAgain"); await Q.p.waitForFunction(() => /Done|Could not/.test(document.getElementById("syncStatus").textContent), null, { timeout: 20000 });
   T.check(!(await clips(Q.p)).length && /Sent 0, received 0/.test(await Q.p.textContent("#syncStatus")), "the stories' recording page takes no mark for a recording: " + (await Q.p.textContent("#syncStatus")));
   T.check(/Online space used: 0\.0 MB of 25\.0 MB/.test(await Q.p.textContent("#syncUsage")), "and its count of the online space is right");
   await Q.p.evaluate(() => window.AsmauNarration.saveRecordedClip("yusuf", "t", new Blob([new Uint8Array(900)], { type: "audio/mpeg" })).then(() => window.AsmauSync.sync()));

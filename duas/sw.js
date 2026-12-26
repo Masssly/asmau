@@ -5,7 +5,7 @@
 // are not files of the site: they are in localStorage (marks.js), and nothing here can remove them.
 //
 // VERSION and FILES are written by scripts/duas.js.
-const VERSION = "3657e140ea";
+const VERSION = "b6b6632917";
 const FILES = ["fonts/Amiri-Bold.ttf","fonts/Amiri-Regular.ttf","fonts/caveat-latin-500-normal.woff2","fonts/caveat-latin-ext-500-normal.woff2","home.js","","kumayl/","list.js","margin.js","marks.js","read.js","site.webmanifest","sky.js","style.css","when.js","words.js"];
 
 const SHELL = "duas-shell-" + VERSION, SHARED = "duas-shared";

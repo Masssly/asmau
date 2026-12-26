@@ -91,7 +91,7 @@
   function partStars(ctx, w, h, n, lit, open) {
     var r = rand(977);
     for (var i = 0; i < n; i++) {
-      var x = (0.04 + 0.92 * ((i * 0.61803 + r() * 0.16) % 1)) * w, y = (0.02 + 0.86 * ((i * 0.38197 + r() * 0.2) % 1)) * h, s = 0.9 + r() * 0.8, a = clamp(lit - i);
+      var x = (0.04 + 0.92 * ((0.3 + i * 0.75488 + r() * 0.1) % 1)) * w, y = (0.02 + 0.86 * ((0.1 + i * 0.56984 + r() * 0.1) % 1)) * h, s = 0.9 + r() * 0.8, a = clamp(lit - i);
       if (!a) continue;
       if (y > h * 0.09 && y < h * 0.82) a *= 0.34 + 0.66 * (open || 0);
       var g = ctx.createRadialGradient(x, y, 0, x, y, s * 6);

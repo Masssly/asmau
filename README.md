@@ -42,6 +42,7 @@ asmau/
 ├── tools/
 │   └── record-voice/       lets a parent record real narration, in the browser
 ├── wird/                   al-Wird al-Laṭīf, asmau.org/wird: built in Masssly/wird-al-latif, never edited here
+├── duas/                   seven long duas with a pencil margin, asmau.org/duas: see CLAUDE.md; `node scripts/duas.js` after a change
 └── games/
     └── <slug>/
         ├── index.html      the game itself — fully self-contained

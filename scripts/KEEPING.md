@@ -11,6 +11,8 @@ store apps. This is what a family has on a device, what may never remove it, and
 | A parent's recordings | IndexedDB `asmau-voice` | gone, unless sync was on (then they come back with the code) |
 | The child's place in each story (`asmau-<slug>`) | localStorage | the story starts from the beginning |
 | Voice, language, sound levels (`asmau-voice`, `asmau-lang`, `asmau-sound`) | localStorage | back to the defaults |
+| The marks in the margin of the duas (`duas:m:<id>`, one key for each mark; asmau.org/duas) | localStorage | gone, unless the family code was on or a copy was saved. Online they are `duas.<id>`, one small entry each, never one list |
+| Its settings and places (`duas:look`, `duas:moon`, `duas:place:<dua>`, `duas:told`, `duas:seen`) | localStorage | back to the defaults |
 | Downloaded games | Cache Storage `asmau-files`, `asmau-meta` | downloaded again (costs data) |
 
 ## Rules for every release

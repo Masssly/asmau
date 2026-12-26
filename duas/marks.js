@@ -1,8 +1,8 @@
 /*
   The reader's own marks: which dua was read, on which occasion, in which year. They must last for years.
 
-  Each mark is one small entry, kept in localStorage under its own key (duas:m:<id>). With a family code each entry is
-  also kept online under its own name (duas.<id>), encrypted on this device by shared/sync.js. There is never one big
+  Each mark is one small entry, kept in localStorage under its own key (margin:m:<id>). With a family code each entry is
+  also kept online under its own name (margin.<id>), encrypted on this device by shared/sync.js. There is never one big
   list, so two phones cannot overwrite each other:
     - an entry that is only on one side goes to the other side;
     - when both have it, the one changed last wins (t);
@@ -10,14 +10,15 @@
   The name has no ":", which is how a recording is named: the recording pages of the stories and the Wird never take one
   of these for a recording.
 
-    { id, k: "mark", dua, occ, year, day, s, t }   s: "tick" read · "none" not read · "hide" leave the occasion out here
+    { id, k: "mark", dua, occ, year, day, s, t }   s: "tick" read · "ring" not sure any more
+                                                   "none" not read · "hide" leave the occasion out here
     { id, k: "occ", name, year, t }                an occasion that was the current one (shown even without a tick)
     { id: "now", k: "now", name, year, since, t }  the current occasion
 */
 (function (root) {
   "use strict";
 
-  var PRE = "duas:m:", SEEN = "duas:seen", REMOTE = "duas.", FORMAT = "asmau-duas";
+  var PRE = "margin:m:", SEEN = "margin:seen", REMOTE = "margin.", FORMAT = "asmau-margin";
   var listeners = [];
   function changed() { listeners.forEach(function (f) { f(); }); }
 
@@ -55,7 +56,7 @@
     if (e.k === "mark") {
       o.dua = text(e.dua); o.occ = text(e.occ); o.year = year;
       o.day = /^\d{4}-\d\d-\d\d$/.test(e.day || "") ? e.day : null;
-      o.s = e.s === "none" || e.s === "hide" ? e.s : "tick";
+      o.s = /^(ring|none|hide)$/.test(e.s) ? e.s : "tick";
     } else { o.name = text(e.name); o.year = year; if (e.since) o.since = String(e.since).slice(0, 10); }
     return o;
   }
@@ -100,7 +101,7 @@
     return out;
   }
 
-  // the margin of one dua: [{ year, items: [{ occ, ticks: [mark], none: mark or null }] }], the oldest year first
+  // the margin of one dua: [{ year, items: [{ occ, ticks: [mark, a tick or a ring], none: mark or null }] }], the oldest year first
   function margin(dua) {
     var groups = [], hidden = [];
     function group(occ, year, t, w) {
@@ -130,14 +131,19 @@
     return years;
   }
 
-  // the last time it was read: the latest day, and for marks with only a year the latest year
+  // the last time it was read: the latest day, and for marks with only a year the latest year. A ring only when there is no tick
   function last(dua) {
-    var ticks = live("mark").filter(function (m) { return m.dua === dua && m.s === "tick"; });
+    var all = live("mark").filter(function (m) { return m.dua === dua; }), ticks = all.filter(function (m) { return m.s === "tick"; });
+    if (!ticks.length) ticks = all.filter(function (m) { return m.s === "ring"; });
     var key = function (m) { return m.day || (m.year || 0) + "-00-00"; };
     ticks.sort(function (a, b) { return key(a) < key(b) ? 1 : key(a) > key(b) ? -1 : b.t - a.t; });
     return ticks[0] || null;
   }
-  function readIn(dua, o) { return !!o && live("mark").some(function (m) { return m.dua === dua && m.s === "tick" && m.year === o.year && same(m.occ, o.name); }); }
+  // its mark in one occasion: a tick, else a ring, else null
+  function markIn(dua, o) {
+    var here = !o ? [] : live("mark").filter(function (m) { return m.dua === dua && m.year === o.year && same(m.occ, o.name); });
+    return here.filter(function (m) { return m.s === "tick"; })[0] || here.filter(function (m) { return m.s === "ring"; })[0] || null;
+  }
 
   function tick(dua, d) {
     var o = now(d) || { name: "", year: (d || new Date()).getFullYear() };
@@ -233,7 +239,7 @@
 
   root.DuasMarks = {
     save: save, remove: remove, get: function (id) { return read(PRE + id); }, change: function (id, v) { var e = read(PRE + id); return e ? put(Object.assign({}, e, v)) : null; },
-    tick: tick, margin: margin, last: last, readIn: readIn, now: now, setNow: setNow, names: names, today: today,
+    tick: tick, margin: margin, last: last, markIn: markIn, now: now, setNow: setNow, names: names, today: today,
     copy: copy, load: load, count: function () { return live("mark").length; },
     sync: sync, code: code, state: function () { return code() ? state : { s: "off" }; },
     on: function (f) { listeners.push(f); }

@@ -1,13 +1,17 @@
 /* Duas. Two papers: the book (first page, slips, sheets) and the sky (reading). Pencil is always on paper. */
 @font-face { font-family: Amiri; src: url(fonts/Amiri-Regular.ttf); font-weight: 400; font-display: swap; }
 @font-face { font-family: Amiri; src: url(fonts/Amiri-Bold.ttf); font-weight: 700; font-display: swap; }
+/* The King Fahd Complex's Hafs font, for the words of the duas. Its terms allow no change and no cutting down: the file is copied as it is.
+   In it a comma, a full stop, a question mark and a number are the ornaments of the mushaf, so only letters and signs are taken
+   from it (tests/duas.test.js knows the ones that were looked at); all else comes from Amiri. The sukun: margin.js, arabic(). */
+@font-face { font-family: Mushaf; src: url(fonts/hafs.18.ttf); font-display: swap; unicode-range: U+20, U+621-63A, U+640-655, U+670-671, U+6E1; }
 @font-face { font-family: Caveat; src: url(fonts/caveat-latin-ext-500-normal.woff2); font-display: swap; unicode-range: U+0100-02FF, U+1E00-1EFF; }
 @font-face { font-family: Caveat; src: url(fonts/caveat-latin-500-normal.woff2); font-display: swap; unicode-range: U+0000-00FF, U+2010-2027, U+2212; }
 
 :root {
   --paper: #f3ead6; --paper2: #ebdfc6; --line: #d3c3a2; --text: #33291c; --quiet: #665844; --lead: #45444b; --go: #5b4218; --goText: #fffaf0;
   --ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --serif: Amiri, "Iowan Old Style", Palatino, Georgia, serif;
-  --hand: Caveat, "Bradley Hand", "Segoe Print", cursive;
+  --mushaf: Mushaf, Amiri, serif; --hand: Caveat, "Bradley Hand", "Segoe Print", cursive;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -35,16 +39,18 @@ button { cursor: pointer; }
 .yr { display: grid; grid-template-columns: 1.95em 1fr; gap: 0 .25em; padding: 3px 0; }
 .yr + .yr { border-top: 1px solid var(--line); }
 .os { display: flex; flex-wrap: wrap; gap: 0 .55em; min-width: 0; }
-.o { display: inline-flex; align-items: center; flex-wrap: nowrap; transform-origin: left center; min-width: 0; overflow-wrap: anywhere; }
+.o { max-width: 100%; min-width: 0; transform-origin: left center; overflow-wrap: break-word; }
+.nb { white-space: nowrap; }
+.nb .tick, .o .tick { vertical-align: middle; }
 .slip .tick { width: 21px; height: 18px; margin: -4px 0 0 1px; }
 .slip .tick.dash { width: 15px; }
 .slip.big { font-size: 25px; }
 .slip.big .yr { padding: 4px 0; }
 .slip.big .y { line-height: 46px; }
-.slip.big .o { gap: 0 2px; flex-wrap: wrap; }
+.slip.big .o { line-height: 46px; }
 .slip.big .tick { width: 27px; height: 23px; }
 .slip small { font-size: .74em; margin-left: 1px; }
-.mk { display: inline-flex; align-items: center; background: none; border: 0; padding: 0 5px; min-height: 44px; min-width: 40px; font: inherit; color: inherit; }
+.mk { display: inline-flex; align-items: center; vertical-align: middle; background: none; border: 0; padding: 0 5px; min-height: 44px; min-width: 40px; font: inherit; color: inherit; }
 
 /* ---------- the first page: the contents page of the book ---------- */
 .book { background: var(--paper); color: var(--text); min-height: 100vh; }
@@ -64,15 +70,15 @@ button { cursor: pointer; }
 .nowline span, .nowline i { color: var(--quiet); }
 #list { list-style: none; margin: 0; padding: 0; }
 #list li { border-bottom: 1px solid var(--line); }
-.item { display: grid; grid-template-columns: 50px 1fr 62px; gap: 13px; align-items: center; padding: 12px 0; min-height: 84px; color: inherit; text-decoration: none; }
+.item { display: grid; grid-template-columns: 50px 1fr; gap: 14px; align-items: center; padding: 12px 0; min-height: 84px; color: inherit; text-decoration: none; }
 .port { width: 50px; height: 50px; border-radius: 50%; }
 .names { display: flex; flex-direction: column; min-width: 0; }
-.names .ar { font-size: 23px; line-height: 1.6; padding-bottom: 7px; text-align: left; }
+.names .ar { font: 25px/1.8 var(--mushaf); text-align: left; }
 .names .en { font-size: 18px; line-height: 1.25; }
 .names small { font-size: 14.5px; color: var(--quiet); }
-.pencil { font: 20px/1 var(--hand); color: var(--lead); display: grid; place-content: center; text-align: center; border-left: 1px solid var(--line); padding-left: 8px; align-self: stretch; }
-.pencil .tick { width: 34px; height: 30px; }
-.when { font: 20px/1.15 var(--hand); color: var(--lead); }
+.pencil { font: 21px/1.2 var(--hand); color: var(--lead); }
+.pencil .tick { width: 27px; height: 23px; margin: -8px 0 -2px 4px; vertical-align: middle; }
+.pencil .tick.dash { width: 17px; margin: -4px 5px 0 -2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .foot { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 18px; }
 .foot button { background: none; border: 0; padding: 10px 0; color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
@@ -89,7 +95,7 @@ button { cursor: pointer; }
 .reading main { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: calc(84px + env(safe-area-inset-top)) 22px 0; }
 .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 182px); gap: 16px; align-items: start; padding-bottom: 64px; }
 .head h1 { margin: 0; font-weight: 400; text-shadow: 0 0 10px var(--halo); }
-#titleAr { display: block; font: 700 42px/1.6 var(--serif); padding-bottom: 12px; }
+#titleAr { display: block; font: 42px/1.75 var(--mushaf); }
 #title { display: block; font-size: 23px; line-height: 1.25; }
 #from { grid-column: 1 / -1; margin: 6px 0 0; color: var(--soft); font-size: 17px; line-height: 1.4; text-shadow: 0 0 8px var(--halo); }
 /* the margin of the paper book reaches in from the right edge */
@@ -98,9 +104,14 @@ button { cursor: pointer; }
 .pill { background: none; border: 1px solid var(--accent); color: var(--accent); border-radius: 99px; padding: 10px 20px; margin: 18px 0 0; }
 .part { padding: 0 0 2.4em; text-shadow: 0 0 7px var(--halo), 0 0 2px var(--halo); }
 .part p { margin: 0; }
-.part .ar { font-size: var(--ar, 31px); line-height: 2.05; text-wrap: pretty; }
+.part > .ar { font: var(--ar, 31px)/2.2 var(--mushaf); text-wrap: pretty; }
+/* the small sign where the copies differ, and what it opens: large enough for a finger, without moving the lines */
+.differ { background: none; border: 0; color: var(--accent); width: 44px; height: 44px; margin: -12px 0 -12px -8px; padding: 0; display: inline-grid; place-items: center; vertical-align: middle; }
+.differ svg { width: 15px; height: 15px; margin-top: -14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.var { border-left: 2px solid var(--accent); padding: 0 0 0 12px; margin: .2em 0 .7em !important; font-size: 17.5px; line-height: 1.7; color: var(--ink); }
+.var .ar { font: 1.35em/1.7 var(--mushaf); }
 .part .en { font-size: var(--en, 18.5px); line-height: 1.6; color: var(--soft); margin-top: .55em; text-wrap: pretty; }
-.no-ar .part .ar, .no-en .part .en { display: none; }
+.no-ar .part > .ar, .no-ar .part .var, .no-en .part .en { display: none; }
 .no-ar .part .en { color: var(--ink); }
 #missing { font-size: 20px; min-height: 20vh; }
 /* the last page of the book, over the horizon */
@@ -122,9 +133,6 @@ button { cursor: pointer; }
 .about summary { padding: 14px 0; cursor: pointer; font-weight: 700; }
 .about h3 { font-size: 17px; margin: 14px 0 0; }
 .about p { margin: 0 0 10px; }
-.about .vars { padding-left: 18px; margin: 6px 0; }
-.about .vars li { margin: 0 0 8px; }
-.about .vars a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 4px; }
 .part { scroll-margin-top: 110px; }
 .honest { color: var(--quiet); }
 
@@ -145,7 +153,7 @@ button { cursor: pointer; }
 .two { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: end; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { background: none; border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; min-height: 42px; font: 20px/1 var(--hand); color: var(--lead); }
-.pick { display: flex; gap: 22px; margin: 6px 0 14px; }
+.pick { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 6px 0 14px; }
 .pick label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .pick input { width: 20px; height: 20px; accent-color: var(--go); }
 .code { font: 600 20px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .02em; overflow-wrap: anywhere; }

@@ -4,15 +4,15 @@
   var M = window.DuasMarks, T = window.DuasT, G = window.DuasMargin, W = window.DuasWhen, el = G.el, list = window.DUAS_LIST;
   var $ = function (id) { return document.getElementById(id); }, data = {};
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function shift() { var n = parseInt(get("duas:moon"), 10); return n === 1 || n === -1 ? n : 0; }
+  function shift() { var n = parseInt(get("margin:moon"), 10); return n === 1 || n === -1 ? n : 0; }
   // ?now=2027-02-08T20:00 shows the page as it is at that time (for the tests and for looking at it)
   function clock() { var q = /[?&]now=([\dT:-]+)/.exec(location.search), d = q ? new Date(q[1]) : new Date(); return isNaN(d) ? new Date() : d; }
 
   function title(id) { return data[id] ? data[id].title : T("names." + id); }
-  function drawSky(c, id, p) {
+  function drawSky(c, id, p, words) {
     var r = Math.min(window.devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight, x = c.getContext("2d");
     c.width = w * r; c.height = h * r; x.scale(r, r);
-    window.DuasSky.paint(x, w, h, id, p, {});
+    window.DuasSky.paint(x, w, h, id, p, { words: words ? window.DuasSky.lines(words, c.getBoundingClientRect()) : null });
   }
 
   function top() {
@@ -23,7 +23,7 @@
       var ready = list.some(function (x) { return x.id === f.id && x.ready; }), c = el("canvas", { "aria-hidden": "true" });
       box.appendChild(el(ready ? "a" : "div", { class: "fit" + (window.DuasSky.at(f.id, 0).day ? " day" : ""), href: ready ? f.id + "/" : null }, [c,
         el("span", { class: "fit-in" }, [el("small", { text: T("fits." + f.why) }), el("strong", { text: title(f.id) }), ready ? el("span", { class: "fit-go", text: T("open") }) : null])]));
-      drawSky(c, f.id, f.id === "kumayl" ? 0.75 : 0.35);
+      drawSky(c, f.id, f.id === "kumayl" ? 0.75 : 0.35, box.querySelectorAll(".fit-in > *"));
     }
     $("hijri").textContent = h ? T("hijri", { d: h.d, month: T("months")[h.m - 1], y: h.y }) : "";
     $("hijriBtn").hidden = !h;
@@ -34,14 +34,16 @@
     $("nowText").textContent = G.occText(o);
     ol.textContent = "";
     list.forEach(function (x) {
-      var last = M.last(x.id), done = M.readIn(x.id, o), t = data[x.id];
+      var last = M.last(x.id), done = M.markIn(x.id, o), t = data[x.id];
       var c = el("canvas", { class: "port", "aria-hidden": "true" });
-      // in the margin: the current occasion; under the title: the last time
-      var note = el("span", { class: "pencil" }, o ? (done ? G.tick(last.id) : el("span", { text: T("stillOpen") })) : null);
-      if (done) note.appendChild(el("span", { class: "sr", text: T("readNow") }));
-      var when = el("span", { class: "when", text: last ? T("lastRead", { when: G.markText(last) }) : T("neverRead") });
+      // one line in pencil: the current occasion with its sign, or a dash (still open in it) and the last time
+      var show = done || (o ? null : last), words = show ? G.held(G.markText(show), G.sign(show)) : !last ? [T("neverRead")] :
+        last.s === "ring" ? G.held(T("lastRead", { when: G.markText(last) }), G.sign(last)) : [T("lastRead", { when: G.markText(last) })];
+      if (o && !done) words.unshift(G.dash(x.id), el("span", { class: "sr", text: T("stillOpen") + ", " }));
+      if (show) words.push(el("span", { class: "sr", text: " " + T(show.s + "Label") }));
+      var when = el("span", { class: "pencil" }, words);
       var li = el("li", { "data-dua": x.id }, el(x.ready ? "a" : "div", { class: "item", href: x.ready ? x.id + "/" : null }, [c,
-        el("span", { class: "names" }, [t ? el("span", { class: "ar", lang: "ar", dir: "rtl", text: t.title_ar }) : null, el("span", { class: "en", text: title(x.id) }), when, x.ready ? null : el("small", { text: T("soon") })]), note]));
+        el("span", { class: "names" }, [t ? el("span", { class: "ar", lang: "ar", dir: "rtl", text: G.arabic(t.title_ar) }) : null, el("span", { class: "en", text: title(x.id) }), when, x.ready ? null : el("small", { text: T("soon") })])]));
       ol.appendChild(li);
       drawSky(c, x.id, x.id === "sabah" ? 0.95 : x.id === "ramadan-farewell" ? 0.45 : 0.5);
     });
@@ -55,7 +57,7 @@
       pick.textContent = "";
       [-1, 0, 1].forEach(function (v) {
         pick.appendChild(el("button", { type: "button", "aria-pressed": String(v === n), text: v ? T("dayShift", { n: v > 0 ? "+1" : "−1" }) : T("dayOff"), on: { click: function () {
-          try { localStorage.setItem("duas:moon", String(v)); } catch (e) { /* only for now */ }
+          try { localStorage.setItem("margin:moon", String(v)); } catch (e) { /* only for now */ }
           draw(); top();
         } } }));
       });

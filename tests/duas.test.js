@@ -1,4 +1,4 @@
-// asmau.org/duas: the texts are exactly the files that were delivered, the words can be read on every step of every sky,
+// The seven long duas: the texts are exactly the files that were delivered, the words can be read on every step of every sky,
 // and the reader's pencil marks last: on the device, through the family code, and as a copy.
 "use strict";
 const fs = require("fs");
@@ -9,7 +9,7 @@ const { chromium } = require("playwright");
 const { serve, fakeWorker, useFakeWorker, checker } = require("./lib");
 const S = require("./duas-sample");
 
-const ROOT = path.join(__dirname, ".."), DIR = path.join(ROOT, "duas");
+const ROOT = path.join(__dirname, ".."), DIR = path.join(ROOT, S.AT);
 const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -33,13 +33,21 @@ function files(T) {
   T.check(!/[\u0600-\u06ff]/.test(code), "no Arabic is typed into the pages");
   T.check(!/https?:\/\/(?!asmau\.org|www\.w3\.org)/.test(code) && !fs.readdirSync(DIR, { recursive: true }).some((f) => /\.(png|jpe?g|webp|gif|mp3|m4a|webm)$/i.test(f)), "no outside address, no picture and no sound file");
   const pages = list.filter((x) => fs.existsSync(path.join(DIR, x.id, "index.html"))).map((x) => fs.readFileSync(path.join(DIR, x.id, "index.html"), "utf8").replace(/<title>.*<\/title>/, "").replace(/content="#[0-9a-f]{6}"/, "").split(x.id).join("ID"));
+  // the signs looked at in the King Fahd font on 26 December 2026. A new one in a later text: look at it first, then add it here
+  const seen = /^[ \u0621-\u063a\u0641-\u0652\u0670\u0671\u0653.\u060c\u061b\u061f:()[\]\u00ab\u00bb!\u2013-]*$/, odd = new Set();
+  data.forEach((f) => { const j = JSON.parse(fs.readFileSync(path.join(DIR, "data", f), "utf8")); [j.title_ar, ...j.parts.map((p) => p.ar)].forEach((t) => [...t].forEach((c) => { if (!seen.test(c)) odd.add(f + " U+" + c.codePointAt(0).toString(16)); })); });
+  T.check(!odd.size, "every sign in the texts is one that was looked at in the King Fahd font" + (odd.size ? ": not " + [...odd].join(", ") : ""));
+  const taken = /font-family: Mushaf;[^}]*unicode-range: ([^;]+);/.exec(code)[1].split(",").map((r) => r.trim().slice(2).split("-").map((x) => parseInt(x, 16)));
+  T.check([0x60c, 0x61b, 0x61f, 0x2e, 0x661, 0x31, 0x6cc].every((c) => !taken.some(([a, b]) => c >= a && c <= (b || a))), "commas, full stops, question marks and numbers do not come from it (there they are ornaments)");
+  T.check(require("crypto").createHash("sha256").update(fs.readFileSync(path.join(DIR, "fonts/hafs.18.ttf"))).digest("hex") === "a0636e68e375af9552470d67773936f54d536e6586ce2608311b2fe7f9cbec3a", "the King Fahd font is the file as it was given out");
+  T.check(!new RegExp('"' + S.AT + "[:.]|asmau-" + S.AT).test(code), "no key and no saved copy holds the name or the address: both can change");
   T.check(new Set(pages).size === 1, "the page of every dua is the same file");
   T.check(require("../scripts/duas").current(), "the offline copy knows every file (node scripts/duas.js)");
-  T.check(!fs.readdirSync(path.join(ROOT, "packs")).some((f) => /"duas\//.test(fs.readFileSync(path.join(ROOT, "packs", f), "utf8"))), "the duas are in no pack of the games");
+  T.check(!fs.readdirSync(path.join(ROOT, "packs")).some((f) => new RegExp('"' + S.AT + "/").test(fs.readFileSync(path.join(ROOT, "packs", f), "utf8"))), "the duas are in no pack of the games");
 }
 
 function sky(T) {
-  const Sky = require("../duas/sky.js"), low = [];
+  const Sky = require(DIR + "/sky.js"), low = [];
   let least = 99;
   for (const id of Sky.ids) for (let i = 0; i <= 200; i++) {
     const c = Sky.at(id, i / 200);
@@ -54,7 +62,7 @@ function sky(T) {
 }
 
 function when(T) {
-  const W = require("../duas/when.js"), at = (s, n) => { const f = W.fits(new Date(s), n); return f ? f.id : null; };
+  const W = require(DIR + "/when.js"), at = (s, n) => { const f = W.fits(new Date(s), n); return f ? f.id : null; };
   T.check(at("2026-12-24T19:30") === "kumayl" && at("2026-12-25T01:00") === "kumayl" && at("2026-12-24T12:00") === null, "Thursday evening and the night after it: Kumayl");
   T.check(at("2026-12-22T06:00") === "sabah" && at("2026-12-25T11:00") === "fitr-jumua" && at("2026-12-22T15:00") === null, "early morning: Sabah; Friday: Fitr and Friday; otherwise nothing");
   T.check(W.fits(new Date("2027-01-22T20:00"), 0).why === "shaban" && W.hijri(new Date("2027-01-22T20:00"), 0).d === 15, "the night of 15 Shaban: Kumayl, as its data file says");
@@ -73,7 +81,7 @@ module.exports = async function () {
 
   const site = await serve(ROOT), fake = await fakeWorker(), browser = await chromium.launch();
   const REAL = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8")).server;
-  const HOME = site.url + "duas/", K = HOME + "kumayl/", CODE = "ABCDEFGHJKLMNPQR", dua = S.dua();
+  const HOME = site.url + S.AT + "/", K = HOME + "kumayl/", CODE = "ABCDEFGHJKLMNPQR", dua = S.dua();
   const device = async (o = {}) => {
     const c = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", ...o });
     if (!o.real) { await S.route(c); await useFakeWorker(c, REAL, fake.url); }
@@ -82,7 +90,7 @@ module.exports = async function () {
   };
   const ready = (p) => p.waitForSelector("html[data-ready]", { timeout: 15000 });
   const open = async (p, u) => { await p.goto(u); await ready(p); };
-  const online = () => [...fake.store.keys()].filter((k) => /\/duas\./.test(k)).length;
+  const online = () => [...fake.store.keys()].filter((k) => /\/margin\./.test(k)).length;
   const live = (p) => p.evaluate(() => JSON.parse(window.DuasMarks.copy()).marks.filter((m) => m.k === "mark"));
   const sync = (p) => p.evaluate(() => window.DuasMarks.sync());
 
@@ -91,21 +99,26 @@ module.exports = async function () {
   await open(p, HOME);
   T.check((await p.locator("#list > li").count()) === 7, "the first page shows all seven");
   await open(p, K);
-  T.check((await p.locator(".part").count()) === dua.parts.length && (await p.locator(".part .ar").allTextContents()).join("|") === dua.parts.map((x) => x.ar).join("|"), "the page shows every part, letter by letter as in the file (" + (S.real ? "the real text" : "sample text: the real one is not here yet") + ")");
+  T.check((await p.locator(".part").count()) === dua.parts.length && (await p.locator(".part > .ar").allTextContents()).join("|") === dua.parts.map((x) => x.ar.replace(/\u0652/g, "\u06e1")).join("|"), "the page shows every part, letter by letter as in the file, only the sukun as the mushaf writes it (" + (S.real ? "the real text" : "sample text: the real one is not here yet") + ")");
   T.check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "nothing is wider than the phone");
+  if (S.real) {
+    const vars = dua.parts.filter((x) => x.var), sign = p.locator(".differ").first();
+    T.check((await p.locator(".differ").count()) === vars.length && (await p.locator(".var:visible").count()) === 0, "readings of other copies are not in the running text: " + vars.length + " small signs");
+    await sign.click(); T.check((await p.locator(".var:visible").allTextContents()).join() === vars[0].var.replace(/\u0652/g, "\u06e1"), "a tap on the sign shows the other reading, word by word as in the file"); await sign.click(); T.check((await p.locator(".var:visible").count()) === 0, "and a second tap puts it away");
+  }
   const sky0 = await p.evaluate(() => [document.documentElement.dataset.p, document.documentElement.dataset.lit].map(Number));
   await p.evaluate(() => { const e = document.querySelectorAll(".part"); scrollTo(0, e[Math.floor(e.length / 2)].getBoundingClientRect().top + scrollY - 200); });
   await p.waitForTimeout(2500);
   const sky1 = await p.evaluate(() => [document.documentElement.dataset.p, document.documentElement.dataset.lit].map(Number));
   T.check(sky0[0] < 0.1 && sky1[0] > 0.3 && sky1[0] < 0.75 && sky1[1] > sky0[1] + 5, "the sky turns with the place in the text, and the stars come out (" + sky0 + " → " + sky1 + ")");
-  const half = await p.evaluate(() => JSON.parse(localStorage.getItem("duas:place:kumayl")).part);
+  const half = await p.evaluate(() => JSON.parse(localStorage.getItem("margin:place:kumayl")).part);
   await p.click("#textBtn"); const before = await p.evaluate((id) => document.getElementById("p-" + id).getBoundingClientRect().top, half);
   await p.getByRole("switch", { name: "English" }).click(); await p.waitForTimeout(100);
   T.check(!(await p.locator(".part .en").first().isVisible()) && Math.abs(await p.evaluate((id) => document.getElementById("p-" + id).getBoundingClientRect().top, half) - before) < 3, "the English can be hidden, and the reader stays at the same words");
-  await p.getByRole("switch", { name: "Arabic" }).click(); T.check(await p.locator(".part .en").first().isVisible() && !(await p.locator(".part .ar").first().isVisible()), "one of the two always stays");
+  await p.getByRole("switch", { name: "Arabic" }).click(); T.check(await p.locator(".part .en").first().isVisible() && !(await p.locator(".part > .ar").first().isVisible()), "one of the two always stays");
   await p.getByRole("switch", { name: "Arabic" }).click(); await p.getByRole("button", { name: "Larger" }).click(); await p.keyboard.press("Escape");
   await open(p, K);
-  T.check(await p.evaluate(() => getComputedStyle(document.querySelector(".part .ar")).fontSize) === "36px", "the size is remembered");
+  T.check(await p.evaluate(() => getComputedStyle(document.querySelector(".part > .ar")).fontSize) === "36px", "the size is remembered");
   await p.click("#goOn"); await p.waitForTimeout(1200);
   T.check(await p.evaluate((id) => { const t = document.getElementById("p-" + id).getBoundingClientRect().top; return t > 0 && t < innerHeight * 0.4; }, half), "“Go on where you stopped” leads to the same part");
   const R = await device({ reducedMotion: "reduce" }); await open(R.p, K); const s0 = await R.p.getAttribute("html", "data-p"); await R.p.evaluate(() => scrollTo(0, document.body.scrollHeight / 2)); await R.p.waitForTimeout(500);
@@ -130,12 +143,24 @@ module.exports = async function () {
   T.check((await live(p)).some((x) => x.occ === "Umrah" && x.year === 2024) && (await live(p)).filter((x) => x.occ === "Umrah").length === 1, "a mark can be changed");
   await p.locator("#slipEnd .o", { hasText: "Umrah" }).locator("button").click(); await p.getByRole("button", { name: "Delete" }).click();
   T.check(!(await live(p)).some((x) => x.occ === "Umrah") && (await p.locator("#slipEnd").textContent()).indexOf("Umrah") < 0, "and deleted");
+  await past("Hajj", 2022); await p.locator("#slipEnd .o", { hasText: "Hajj" }).locator("button").click(); await p.check('dialog [value="ring"]'); await p.click("dialog .go");
+  T.check((await live(p)).some((x) => x.occ === "Hajj" && x.s === "ring") && (await p.locator("#slipEnd .o", { hasText: "Hajj" }).locator(".ring").count()) === 1 && /not sure/.test(await p.locator("#slipEnd .o", { hasText: "Hajj" }).locator("button").getAttribute("aria-label")), "“not sure”: a ring instead of a tick");
+  await p.locator("#slipEnd .o", { hasText: "Hajj" }).locator("button").click(); T.check(await p.isChecked('dialog [value="ring"]'), "and it is still one when opened again"); await p.getByRole("button", { name: "Delete" }).click();
   await p.click("#changeNow"); await p.fill("dialog [name=occ]", "Umrah"); await p.fill("dialog [name=year]", "2026"); await p.click("dialog .go"); await p.click("#changeNow"); await p.fill("dialog [name=occ]", "30 days"); await p.click("dialog .go");
   T.check((await p.locator("#slipEnd .o.open", { hasText: "Umrah" }).count()) === 1, "an occasion that was the current one and went by stays visible, without a tick");
   await p.locator("#slipEnd .o.open", { hasText: "Umrah" }).locator("button").click(); await p.getByRole("button", { name: "Leave it out here" }).click();
   T.check((await p.locator("#slipEnd .o", { hasText: "Umrah" }).count()) === 0, "and can be left out here");
-  await open(p, HOME); T.check(/last read: 30 days 2026/.test(await p.textContent('[data-dua="kumayl"]')) && (await p.locator("#list .pencil", { hasText: "still open" }).count()) === 6, "the first page: last read, and six still open");
+  await open(p, HOME); T.check(/^30 days 2026 read$/.test((await p.textContent('[data-dua="kumayl"] .pencil')).trim()) && (await p.locator("#list .pencil", { hasText: "still open" }).count()) === 6, "the first page: read in this occasion, and six still open");
   T.check(!/%|streak/i.test(await p.textContent("body")), "no percentages, no streaks");
+
+  // the order inside a year, a long name on the narrow paper, and the last time beside a dash
+  const Y = await device(); await open(Y.p, K); await Y.p.evaluate(() => { const s = (o) => window.DuasMarks.save(Object.assign({ k: "mark", dua: "kumayl", s: "tick" }, o)); s({ occ: "Post Ramadan", year: 2026, day: "2026-04-02" }); s({ occ: "Ramadan", year: 2026, day: "2026-03-01" }); s({ occ: "The last ten nights at home", year: 2025, s: "ring" }); window.DuasMarks.setNow("30 days", 2026); });
+  await Y.p.waitForTimeout(100);
+  T.check((await Y.p.locator("#slipEnd .yr").last().locator(".o").allTextContents()).map((t) => t.replace(/\d+ \w{3}$/, "")).join() === "Ramadan,Post Ramadan,30 days", "the occasions of a year stand in the order of their days, whatever was written first");
+  const slips = await Y.p.evaluate(() => [...document.querySelectorAll("#slipTop .nb")].map((e) => { const a = e.firstChild, r = document.createRange(); r.selectNodeContents(a); const t = r.getBoundingClientRect(), s = e.querySelector("svg").getBoundingClientRect(), box = document.querySelector("#slipTop").getBoundingClientRect(); return s.top < t.bottom && s.bottom > t.top && s.left >= t.right - 3 && s.right <= box.right; }));
+  T.check(slips.length === 4 && slips.every(Boolean), "on the small paper every sign stands beside the last word of its name");
+  await open(Y.p, HOME); const lines = await Y.p.evaluate(() => [...document.querySelectorAll("#list .pencil")].map((e) => e.getBoundingClientRect().height));
+  T.check(/last: Post Ramadan 2026/.test(await Y.p.textContent('[data-dua="kumayl"] .pencil')) && Math.max(...lines) < 34, "the first page: the last time in one line of pencil (" + Math.round(Math.max(...lines)) + " px high)"); await Y.c.close();
 
   // ---------- a copy
   await p.click("#keepBtn"); const dl = p.waitForEvent("download"); await p.getByRole("button", { name: "Save a copy" }).click(); const file = await (await dl).path(), mine = await live(p);
@@ -148,7 +173,7 @@ module.exports = async function () {
 
   // ---------- the family code
   await p.getByRole("button", { name: "I have a code" }).click(); await p.locator("dialog [name=code]").pressSequentially(CODE.toLowerCase()); await p.getByRole("button", { name: "Use this code" }).click(); await p.getByText("Everything is kept online.").waitFor({ timeout: 15000 });
-  const all = await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("duas:m:")).length);
+  const all = await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("margin:m:")).length);
   T.check(online() === all && all > 5, "with the family code every mark is one small entry online (" + online() + ")");
   T.check([...fake.store.values()].every((v) => !v.bytes.includes(Buffer.from("Ramadan")) && v.bytes.length < 600), "locked before it leaves the device, and small");
   const B = await device(); await B.c.addInitScript((c) => localStorage.setItem("asmau-sync-code", c), CODE); await open(B.p, HOME); await sync(B.p);
@@ -193,8 +218,8 @@ module.exports = async function () {
   const W = await device({ serviceWorkers: "allow", real: true }), w = W.p;
   await w.goto(site.url, { waitUntil: "networkidle" }); await w.evaluate(() => navigator.serviceWorker.ready); await w.waitForFunction(async () => (await (await caches.open("asmau-files")).keys()).length > 20, null, { timeout: 20000 });
   const games = () => w.evaluate(async () => (await (await caches.open("asmau-files")).keys()).map((r) => r.url));
-  const kept = await games(); T.check(!kept.some((u) => /\/duas\//.test(u)), "visiting Asmau does not download the duas");
-  await w.goto(HOME); await w.waitForFunction(() => navigator.serviceWorker.controller && /\/duas\/sw\.js$/.test(navigator.serviceWorker.controller.scriptURL), null, { timeout: 20000 });
+  const kept = await games(); T.check(!kept.some((u) => u.includes("/" + S.AT + "/")), "visiting Asmau does not download the duas");
+  await w.goto(HOME); await w.waitForFunction((at) => navigator.serviceWorker.controller && navigator.serviceWorker.controller.scriptURL.endsWith(at), "/" + S.AT + "/sw.js", { timeout: 20000 });
   await w.evaluate(() => { window.DuasMarks.setNow("Ramadan", 2026); window.DuasMarks.tick("kumayl"); });
   await W.c.setOffline(true); await open(w, K);
   T.check((await w.locator("#slipEnd .tick:not(.dash)").count()) === 1 && (S.real ? (await w.locator(".part").count()) === dua.parts.length : await w.locator("#missing").isVisible()), "a dua never opened before opens without internet, with its marks");

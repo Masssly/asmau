@@ -8,7 +8,7 @@
   function set(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* only for now */ } }
 
   /* ---------- how the text looks ---------- */
-  var look = Object.assign({ ar: true, en: true, size: 2 }, get("duas:look"));
+  var look = Object.assign({ ar: true, en: true, size: 2 }, get("margin:look"));
   var SIZES = [[24, 16], [27, 17], [31, 18.5], [36, 21], [42, 24], [49, 28]];
   function applyLook() {
     var s = SIZES[look.size] || SIZES[2];
@@ -16,7 +16,7 @@
     root.classList.toggle("no-ar", !look.ar); root.classList.toggle("no-en", !look.en);
   }
   // change the look and stay at the same words
-  function relook(f) { var at = here(), y = at ? at.getBoundingClientRect().top : 0; f(); set("duas:look", look); applyLook(); if (at) window.scrollBy(0, at.getBoundingClientRect().top - y); measure(); }
+  function relook(f) { var at = here(), y = at ? at.getBoundingClientRect().top : 0; f(); set("margin:look", look); applyLook(); if (at) window.scrollBy(0, at.getBoundingClientRect().top - y); measure(); }
   function textSheet() {
     var box = el("div");
     function draw() {
@@ -60,14 +60,30 @@
     draw();
     if (p !== want || lit !== wantLit) raf = requestAnimationFrame(step);
   }
+  // where words stand now: the stars there fade behind them. Under the bar and at the horizon the words themselves fade
+  // (style.css, #front). With "reduce motion" nothing may twinkle while one scrolls: the whole column stays without stars.
+  function words(w, h) {
+    var bar = [$("barTitle"), $("homeBtn"), $("textBtn")], box = { left: 0, top: 0 }, last = parts[parts.length - 1];
+    if (calm.matches) {
+      var m = $("text").getBoundingClientRect(), gone = last ? Math.max(0, Math.min(1, 1.25 - 2 * last.getBoundingClientRect().bottom / h)) : 1;
+      return [[m.left, 0, m.right, h * 0.86, 1 - gone]];
+    }
+    var near = parts.filter(function (e, i) { return tops[i] < window.scrollY + h && (i + 1 === tops.length || tops[i + 1] > window.scrollY); });
+    var els = window.scrollY < h ? [$("title"), $("titleAr"), $("from"), $("goOn")] : [];
+    near.forEach(function (e) { els.push.apply(els, e.querySelectorAll("p")); });
+    return Sky.lines(bar, box).concat(Sky.lines(els, box).filter(function (r) {
+      var y = (r[1] + r[3]) / 2;
+      r[4] = Math.max(0, Math.min(1, (y - 50) / 24, (h * 0.86 - y) / (h * 0.07)));
+      return r[4] > 0 && r[1] < h;
+    }));
+  }
   function draw() {
     var r = Math.min(window.devicePixelRatio || 1, 2), w = back.clientWidth, h = back.clientHeight;
-    var last = parts[parts.length - 1], open = last ? Math.max(0, Math.min(1, 1.25 - 2 * last.getBoundingClientRect().bottom / h)) : 1;
     if (!w || !h) return;
     if (back.width !== Math.round(w * r) || back.height !== Math.round(h * r)) { [back, front].forEach(function (c) { c.width = Math.round(w * r); c.height = Math.round(h * r); }); }
     var x = back.getContext("2d"), f = front.getContext("2d"), c = Sky.at(id, p);
     x.setTransform(r, 0, 0, r, 0, 0);
-    Sky.paint(x, w, h, id, p, { parts: parts.length, lit: lit, open: open });
+    Sky.paint(x, w, h, id, p, { parts: parts.length, lit: lit, words: words(w, h) });
     f.clearRect(0, 0, front.width, front.height); f.drawImage(back, 0, 0);
     root.style.setProperty("--halo", Sky.css(c.mid)); root.style.setProperty("--ink", c.ink); root.style.setProperty("--soft", c.soft); root.style.setProperty("--accent", c.accent);
     var m = document.querySelector('meta[name="theme-color"]'), top = Sky.css(c.top); if (m.content !== top) m.content = top;
@@ -87,8 +103,8 @@
     placeTimer = setTimeout(function () {
       if (!moved) return;                                   // just opened: the place from last time stands
       var e = here(), last = parts[parts.length - 1];
-      if (last && last.getBoundingClientRect().bottom < window.innerHeight) set("duas:place:" + id, null);
-      else if (e && e !== parts[0]) set("duas:place:" + id, { part: e.getAttribute("data-part") });
+      if (last && last.getBoundingClientRect().bottom < window.innerHeight) set("margin:place:" + id, null);
+      else if (e && e !== parts[0]) set("margin:place:" + id, { part: e.getAttribute("data-part") });
     }, 400);
   }
   window.addEventListener("scroll", function () { if (!moved && window.scrollY > 40) moved = true; aim(); notePlace(); }, { passive: true });
@@ -115,15 +131,15 @@
     var m = M.tick(id), say = $("said");
     say.textContent = "";
     if (!m) { say.textContent = T("noSpace"); return; }
-    fresh = m.id; G.hold(); set("duas:place:" + id, null); margins();
+    fresh = m.id; G.hold(); set("margin:place:" + id, null); margins();
     $("readBtn").hidden = true;
     var undo = el("button", { type: "button", class: "quiet", text: T("undo"), on: { click: function () {
       M.remove(m.id); fresh = null; margins(); $("readBtn").hidden = false; say.textContent = T("undone"); $("readBtn").focus();
     } } });
     say.appendChild(el("span", { text: T("written") + " " })); say.appendChild(undo);
     // said once, after the first tick, when nothing else keeps the marks
-    if (!M.code() && !get("duas:told")) {
-      set("duas:told", 1);
+    if (!M.code() && !get("margin:told")) {
+      set("margin:told", 1);
       var note = el("div", { class: "once", id: "once" }, [el("p", { text: T("keepOnce") }), el("div", { class: "row" }, [
         el("button", { type: "button", class: "go", text: T("keepCode"), on: { click: G.keepSheet } }),
         el("button", { type: "button", class: "quiet", text: T("keepFile"), on: { click: function () { G.saveCopy(); } } })])]);
@@ -132,27 +148,33 @@
   }
 
   /* ---------- the page ---------- */
+  // the asterisk of a footnote: another copy has another word here
+  function asterisk() {
+    var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), d = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    s.setAttribute("viewBox", "0 0 18 18"); s.setAttribute("aria-hidden", "true"); d.setAttribute("d", "M9 2.5v13 M3.4 5.75l11.2 6.5 M14.6 5.75l-11.2 6.5"); s.appendChild(d);
+    return s;
+  }
   function fill(j) {
-    $("title").textContent = j.title; $("titleAr").textContent = j.title_ar; $("barTitle").textContent = j.title; $("from").textContent = j.from || "";
+    $("title").textContent = j.title; $("titleAr").textContent = G.arabic(j.title_ar); $("barTitle").textContent = j.title; $("from").textContent = j.from || "";
     document.title = j.title + " · " + T("site");
     var box = $("text");
     j.parts.forEach(function (x) {
-      box.appendChild(el("section", { class: "part", id: "p-" + x.id, "data-part": x.id }, [
-        el("p", { class: "ar", lang: "ar", dir: "rtl", text: x.ar }), el("p", { class: "en", lang: "en", text: x.en })]));
+      var ar = el("p", { class: "ar", lang: "ar", dir: "rtl", text: G.arabic(x.ar) }), note = null;
+      if (x.var) {                                          // where the copies differ: only behind a small sign
+        note = el("p", { class: "var", id: "v-" + x.id, hidden: true }, G.mixed(x.var));
+        ar.appendChild(el("button", { type: "button", class: "differ", "aria-label": T("differ"), "aria-expanded": "false", "aria-controls": "v-" + x.id, on: { click: function (e) {
+          note.hidden = !note.hidden; e.currentTarget.setAttribute("aria-expanded", String(!note.hidden)); measure();
+        } } }, asterisk()));
+      }
+      box.appendChild(el("section", { class: "part", id: "p-" + x.id, "data-part": x.id }, [ar, note, el("p", { class: "en", lang: "en", text: x.en })]));
     });
     parts = [].slice.call(box.children);
     var ab = $("aboutBody"), row = function (h, t) { if (t) { ab.appendChild(el("h3", { text: h })); ab.appendChild(el("p", { text: t })); } };
     if (j.about) [].concat(j.about).forEach(function (t) { ab.appendChild(el("p", { text: t })); });
     row(T("aboutFrom"), j.from); row(T("aboutWhen"), j.when); row(T("aboutSource"), j.source);
     if (!/checked by a scholar/.test(j.source || "")) ab.appendChild(el("p", { class: "honest", text: T("englishNew") }));
-    // where the copies differ (part.var in the data file): said here, not between the lines
-    var differ = j.parts.filter(function (x) { return x.var; });
-    if (differ.length) {
-      ab.appendChild(el("h3", { text: T("aboutVar") }));
-      ab.appendChild(el("ul", { class: "vars" }, differ.map(function (x) { return el("li", {}, el("a", { href: "#p-" + x.id, dir: "auto", text: x.var })); })));
-    }
     $("aboutBox").hidden = false; $("end").hidden = false;
-    var was = get("duas:place:" + id), e = was && document.getElementById("p-" + was.part);
+    var was = get("margin:place:" + id), e = was && document.getElementById("p-" + was.part);
     if (e) {
       var b = $("goOn"); b.hidden = false;
       b.addEventListener("click", function () { b.hidden = true; moved = true; window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.2); });

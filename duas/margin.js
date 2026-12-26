@@ -43,6 +43,30 @@
     s.appendChild(path("M4 " + (14 + r(2)) + " Q9 " + (12.6 + r(2)) + " 16 " + (13.6 + r(2)), 1.7, 0.6));
     return s;
   }
+  // a ring: he put a mark there, and no longer knows whether he read it
+  function ring(seed) {
+    var r = wobble(hash(seed)), s = document.createElementNS(NS, "svg"), a = 15 + r(2), b = 3.6 + r(1.4);
+    s.setAttribute("viewBox", "0 0 30 26"); s.setAttribute("class", "tick ring"); s.setAttribute("aria-hidden", "true");
+    s.appendChild(path("M" + a + " " + b + " C" + (1.5 + r(2)) + " " + (3.5 + r(2)) + " " + (1 + r(2)) + " " + (21.5 + r(2)) + " " + (14.5 + r(1.5)) + " " + (22 + r(1)) +
+      " C" + (29 + r(2)) + " " + (22.5 + r(2)) + " " + (29 + r(2)) + " " + (3.5 + r(2)) + " " + (a - 3) + " " + (b + 1.4), 1.9, 0.8));
+    return s;
+  }
+  function sign(m, fresh) { return m.s === "ring" ? ring(m.id) : tick(m.id, fresh); }
+  // a name and its first sign: the last word holds the sign, so it never stands on a line of its own
+  function held(name, first) {
+    var w = name.split(" "), end = w.pop();
+    return [w.length ? w.join(" ") + " " : null, el("span", { class: "nb" }, [end, first])];
+  }
+
+  /* ---------- Arabic ---------- */
+  // How the King Fahd font writes the sukun: with the mushaf's own sign. Only on the screen; the data files keep the
+  // usual spelling. Commas, full stops and question marks come from Amiri (style.css, unicode-range).
+  function arabic(s) { return String(s || "").replace(/\u0652/g, "\u06e1"); }
+  // English with Arabic words in it
+  function mixed(s) {
+    return String(s).split(/([\u0621-\u0671][\u0621-\u0671 ]*[\u0621-\u0671])/).map(function (t, i) { return i % 2 ? el("span", { class: "ar", lang: "ar", dir: "rtl", text: arabic(t) }) : t; });
+  }
+
   function tilt(seed) { return "transform:rotate(" + (wobble(hash(seed))(2.6)).toFixed(2) + "deg)"; }
 
   function shortDay(day) {
@@ -59,16 +83,13 @@
       var row = el("div", { class: "yr" }, el("span", { class: "y", text: y.year ? String(y.year) : "·" })), list = el("div", { class: "os" });
       y.items.forEach(function (g) {
         var name = g.occ || T("noName"), marks = g.ticks.length ? g.ticks : [null];
-        var said = name + " " + (y.year || "") + ": " + (g.ticks.length ? T("tickLabel") + (g.ticks.length > 1 ? " ×" + g.ticks.length : "") : T("noneLabel"));
+        var said = name + " " + (y.year || "") + ": " + (g.ticks.length ? g.ticks.map(function (m) { return T(m.s + "Label"); }).join(", ") : T("noneLabel"));
         var item = el(o.edit ? "div" : "span", { class: "o" + (g.ticks.length ? "" : " open"), style: tilt(name + y.year), role: o.edit ? null : "img", "aria-label": o.edit ? null : said });
-        item.appendChild(el("span", { class: "n", text: name }));
-        marks.forEach(function (m) {
-          var sign = m ? tick(m.id, m.id === o.fresh) : dash(name + y.year);
-          var kids = [sign, o.big && m && m.day ? el("small", { text: shortDay(m.day) }) : null];
-          if (!o.edit) { kids.forEach(function (k) { if (k) item.appendChild(k); }); return; }
-          item.appendChild(el("button", { type: "button", class: "mk", "aria-label": said + ". " + T("editMark"),
-            on: { click: function () { editSheet(dua, m || g.none, g); } } }, kids));
+        var signs = marks.map(function (m) {
+          var kids = [m ? sign(m, m.id === o.fresh) : dash(name + y.year), o.big && m && m.day ? el("small", { text: shortDay(m.day) }) : null];
+          return o.edit ? el("button", { type: "button", class: "mk", "aria-label": said + ". " + T("editMark"), on: { click: function () { editSheet(dua, m || g.none, g); } } }, kids) : kids[0];
         });
+        held(name, signs[0]).concat(signs.slice(1)).forEach(function (k) { if (k) item.appendChild(typeof k === "string" ? document.createTextNode(k) : k); });
         list.appendChild(item);
       });
       row.appendChild(list); box.appendChild(row);
@@ -93,42 +114,42 @@
     }));
   }
 
-  // one mark: a new earlier one (mark and group empty), a tick, or an occasion without a tick
+  // one mark: a new earlier one (mark and group empty), a tick or a ring, or an occasion without either
   function editSheet(dua, mark, group) {
     var isNew = !mark && !group, d;
     var occ = el("input", { type: "text", maxlength: 60, placeholder: T("occasionHint"), autocomplete: "off", name: "occ" });
     var year = el("input", { type: "text", inputmode: "numeric", maxlength: 4, name: "year", autocomplete: "off" });
     var day = el("input", { type: "date", name: "day", max: M.today() });
-    var yes = el("input", { type: "radio", name: "s", value: "tick" }), no = el("input", { type: "radio", name: "s", value: "none" });
+    var yes = el("input", { type: "radio", name: "s", value: "tick" }), ringed = el("input", { type: "radio", name: "s", value: "ring" }), no = el("input", { type: "radio", name: "s", value: "none" });
     var note = el("p", { class: "say", role: "status" });
     occ.value = mark ? mark.occ : group ? group.occ : "";
     year.value = (mark ? mark.year : group ? group.year : "") || "";
     day.value = (mark && mark.day) || "";
-    if (isNew || (mark && mark.s === "tick")) yes.checked = true; else no.checked = true;
+    (isNew || (mark && mark.s === "tick") ? yes : mark && mark.s === "ring" ? ringed : no).checked = true;
     // a day brings its year along
-    day.addEventListener("change", function () { if (day.value) { year.value = day.value.slice(0, 4); yes.checked = true; } });
+    day.addEventListener("change", function () { if (day.value) { year.value = day.value.slice(0, 4); if (no.checked) yes.checked = true; } });
     function store() {
       var y = parseInt(year.value, 10), name = occ.value.trim();
       if (!name && isNew) { note.textContent = T("nameNeeded"); occ.focus(); return; }
       if (!(y >= 1900 && y <= 2200)) { note.textContent = T("yearNeeded"); year.focus(); return; }
-      var v = { k: "mark", dua: dua, occ: name, year: y, day: yes.checked && day.value ? day.value : null, s: yes.checked ? "tick" : "none" };
+      var v = { k: "mark", dua: dua, occ: name, year: y, day: !no.checked && day.value ? day.value : null, s: yes.checked ? "tick" : ringed.checked ? "ring" : "none" };
       if (!(mark ? M.change(mark.id, v) : M.save(v))) { note.textContent = T("noSpace"); return; }
       d.close();
     }
     function away() {
       if (mark) M.remove(mark.id);
       // an occasion that was the current one shows by itself: leaving it out here is a mark of its own
-      if (group && !(mark && mark.s === "tick")) M.save({ k: "mark", dua: dua, occ: group.occ, year: group.year, s: "hide" });
+      if (group && !(mark && mark.s !== "none")) M.save({ k: "mark", dua: dua, occ: group.occ, year: group.year, s: "hide" });
       d.close();
     }
     d = sheet(isNew ? T("addPast") : T("editMark"), [
       field(T("occasion"), occ), isNew ? chips(occ) : null,
       el("div", { class: "two" }, [field(T("year"), year), field(T("day"), day)]),
-      el("div", { class: "pick" }, [el("label", {}, [yes, el("span", { text: T("didRead") })]), el("label", {}, [no, el("span", { text: T("notRead") })])]),
+      el("div", { class: "pick" }, [el("label", {}, [yes, el("span", { text: T("didRead") })]), el("label", {}, [ringed, el("span", { text: T("notSure") })]), el("label", {}, [no, el("span", { text: T("notRead") })])]),
       note,
       el("div", { class: "row" }, [
         el("button", { type: "button", class: "go", text: T("save"), on: { click: store } }),
-        isNew ? null : el("button", { type: "button", class: "quiet", text: mark && mark.s === "tick" ? T("remove") : T("leaveOut"), on: { click: away } })
+        isNew ? null : el("button", { type: "button", class: "quiet", text: mark && mark.s !== "none" ? T("remove") : T("leaveOut"), on: { click: away } })
       ])
     ], "mark");
   }
@@ -150,7 +171,7 @@
 
   /* ---------- keeping the marks ---------- */
   function saveCopy() {
-    var name = "duas-" + M.today() + ".json", text = M.copy();
+    var name = "asmau-margin-" + M.today() + ".json", text = M.copy();
     var file = null;
     try { file = new File([text], name, { type: "application/json" }); } catch (e) { /* an old browser */ }
     if (file && navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia("(pointer: coarse)").matches) {
@@ -226,7 +247,7 @@
   // a device with marks asks the browser not to clear them when space runs low (as Asmau does, scripts/KEEPING.md)
   function hold() { try { navigator.storage.persist().catch(function () {}); } catch (e) { /* not supported */ } }
 
-  window.DuasMargin = { el: el, tick: tick, dash: dash, slip: slip, sheet: sheet, edit: editSheet, nowSheet: nowSheet, keepSheet: keepSheet, saveCopy: saveCopy, occText: occText, markText: markText, hold: hold };
+  window.DuasMargin = { el: el, sign: sign, dash: dash, held: held, arabic: arabic, mixed: mixed, slip: slip, sheet: sheet, edit: editSheet, nowSheet: nowSheet, keepSheet: keepSheet, saveCopy: saveCopy, occText: occText, markText: markText, hold: hold };
 
   if ("serviceWorker" in navigator) {
     var here = document.currentScript.src;

@@ -9,7 +9,7 @@ window.DUAS_WORDS = {
     home: "All duas",
     // short names, used until a dua's data file gives its own title
     names: {
-      kumayl: "Dua Kumayl", sabah: "Dua as-Sabah", tahmid: "In praise of God", makarim: "Noble character",
+      kumayl: "Dua Kumayl", sabah: "Dua as-Sabah", tahmid: "In praise of Allah", makarim: "Noble character",
       "ramadan-welcome": "Welcoming Ramadan", "ramadan-farewell": "Farewell to Ramadan", "fitr-jumua": "Fitr and Friday"
     },
     soon: "The text is on its way.",
@@ -32,7 +32,8 @@ window.DUAS_WORDS = {
     text: "Text",
     showArabic: "Arabic", showEnglish: "English", size: "Size", smaller: "Smaller", larger: "Larger",
     about: "About this dua",
-    aboutFrom: "Who it comes from", aboutWhen: "When it is read", aboutSource: "Where this text is from", aboutVar: "Where the copies differ",
+    aboutFrom: "Who it comes from", aboutWhen: "When it is read", aboutSource: "Where this text is from",
+    differ: "Other copies have it differently",
     englishNew: "The English is a new translation. It has not been checked by a scholar yet.",
     close: "Close",
 
@@ -51,7 +52,7 @@ window.DUAS_WORDS = {
     editMark: "Change this mark",
     occasion: "Occasion", occasionHint: "Ramadan, 30 days, Umrah …",
     year: "Year", day: "Day, if you know it",
-    didRead: "Read", notRead: "Not read",
+    didRead: "Read", notSure: "Not sure", notRead: "Not read",
     save: "Save", remove: "Delete", leaveOut: "Leave it out here",
     yearNeeded: "Please write a year, for example 2024.",
     nameNeeded: "Please write a word for the occasion.",
@@ -59,11 +60,11 @@ window.DUAS_WORDS = {
     setNow: "Which occasion is it now?",
     setNowHelp: "Your own words. New ticks go under it until you change it.",
     useIt: "Use this",
-    lastRead: "last read: {when}",
+    lastRead: "last: {when}",
     neverRead: "no mark yet",
     stillOpen: "still open",
     readNow: "read",
-    tickLabel: "read", noneLabel: "not read",
+    tickLabel: "read", ringLabel: "not sure if read", noneLabel: "not read",
     noSpace: "This browser does not let the page keep anything. The mark was not saved.",
 
     // keeping the marks

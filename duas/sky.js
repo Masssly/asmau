@@ -8,8 +8,10 @@
     - tests/duas.test.js measures the contrast of every colour on every step of every sky (WCAG AA, 4.5 to 1).
 
   DuasSky.at(id, p)                         the colours: { top, mid, low, ink, soft, accent, glow, gs, ground }
-  DuasSky.paint(ctx, w, h, id, p, opt)      draws it. opt: { parts, lit, open }: the number of parts, how many are reached,
-                                            and how far the words are gone from the screen (0 to 1)
+  DuasSky.paint(ctx, w, h, id, p, opt)      draws it. opt: { parts, lit, words }: the number of parts, how many are reached,
+                                            and where words stand: no star shines behind them (a dot there looks like a
+                                            letter's dot), it comes back when they have moved on
+  DuasSky.lines(elements, box)              the lines of their words, for opt.words: [[left, top, right, bottom, 0 to 1]]
 */
 (function (root) {
   "use strict";
@@ -71,6 +73,21 @@
     return o;
   }
 
+  // how much of a star at x, y is left beside the words: 0 behind them, 1 from a little away
+  function veil(words, x, y) {
+    var v = 1;
+    for (var i = 0; words && i < words.length; i++) {
+      var r = words[i], d = Math.hypot(Math.max(r[0] - x, 0, x - r[2]), Math.max(r[1] - y, 0, y - r[3]));
+      if (d < 16) v = Math.min(v, 1 - (r[4] == null ? 1 : r[4]) * (1 - clamp((d - 5) / 11)));
+    }
+    return v;
+  }
+  function lines(els, box) {
+    var out = [], range = document.createRange();
+    [].forEach.call(els, function (e) { range.selectNodeContents(e); [].forEach.call(range.getClientRects(), function (r) { if (r.width) out.push([r.left - box.left, r.top - box.top, r.right - box.left, r.bottom - box.top, 1]); }); });
+    return out;
+  }
+
   // the same stars at the same places every time
   function rand(seed) { return function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
   var DUST = {};
@@ -87,30 +104,31 @@
   }
 
   // a star of one's own for each part: a little larger, with a soft light round it
-  // behind the words it stays small and faint; it shines above and below them, and everywhere once they are gone
-  function partStars(ctx, w, h, n, lit, open) {
+  function partStars(ctx, w, h, n, lit, words) {
     var r = rand(977);
     for (var i = 0; i < n; i++) {
       var x = (0.04 + 0.92 * ((0.3 + i * 0.75488 + r() * 0.1) % 1)) * w, y = (0.02 + 0.86 * ((0.1 + i * 0.56984 + r() * 0.1) % 1)) * h, s = 0.9 + r() * 0.8, a = clamp(lit - i);
-      if (!a) continue;
-      if (y > h * 0.09 && y < h * 0.82) a *= 0.34 + 0.66 * (open || 0);
+      var warm = r();
+      a *= veil(words, x, y);
+      if (a < 0.01) continue;
       var g = ctx.createRadialGradient(x, y, 0, x, y, s * 6);
       g.addColorStop(0, "rgba(226,232,255," + 0.3 * a * a + ")"); g.addColorStop(1, "rgba(226,232,255,0)");
       ctx.fillStyle = g; ctx.fillRect(x - s * 6, y - s * 6, s * 12, s * 12);
-      star(ctx, x, y, s, 0.92 * a, r());
+      star(ctx, x, y, s, 0.92 * a, warm);
     }
   }
 
-  function trails(ctx, w, h, p) {
+  function trails(ctx, w, h, p, words) {
     var r = rand(7), cx = w * 0.5, cy = h * 0.36, R = Math.hypot(w, h) * 0.72, sweep = 0.02 + p * 6.26;
     ctx.lineCap = "round";
     for (var i = 0; i < 74; i++) {
       var q = (0.03 + 0.97 * (i + r()) / 74) * R, a0 = r() * 6.2832;
       ctx.strokeStyle = "rgba(214,224,250," + (0.1 + r() * 0.16) + ")"; ctx.lineWidth = 0.7 + r() * 0.6;
       ctx.beginPath(); ctx.arc(cx, cy, q, a0, a0 + sweep); ctx.stroke();
-      star(ctx, cx + q * Math.cos(a0 + sweep), cy + q * Math.sin(a0 + sweep), 0.9, 0.75, r());
+      var ex = cx + q * Math.cos(a0 + sweep), ey = cy + q * Math.sin(a0 + sweep);
+      star(ctx, ex, ey, 0.9, 0.75 * veil(words, ex, ey), r());
     }
-    star(ctx, cx, cy, 1.5, 0.95, 0.5);
+    star(ctx, cx, cy, 1.5, 0.95 * veil(words, cx, cy), 0.5);
   }
 
   function clouds(ctx, w, h, p) {
@@ -154,15 +172,16 @@
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
 
     if (s.clouds) clouds(ctx, w, h, p);
-    if (s.stars === "trails") trails(ctx, w, h, p);
+    if (s.stars === "trails") trails(ctx, w, h, p, o.words);
     else if (s.stars === "one") star(ctx, w * 0.78, h * (small ? 0.3 : 0.05), small ? 1.2 : 1.7, clamp(p * 2 - 0.9), 0.5);
     else if (s.stars) {
       var many = dust(small ? 26 : 230), show = s.stars === "out" ? 0.12 + p * 0.88 : 1 - p * 1.15;
       for (i = 0; i < many.length; i++) {
         var d = many[i], a = clamp((show - d.on) * 6) * d.a;
+        if (a > 0.01) a *= veil(o.words, d.x * w, d.y * h * 0.95);
         if (a > 0.01) star(ctx, d.x * w, d.y * h * 0.95, d.s, a, d.warm);
       }
-      if (s.stars === "out" && o.parts) partStars(ctx, w, h, o.parts, o.lit, o.open);
+      if (s.stars === "out" && o.parts) partStars(ctx, w, h, o.parts, o.lit, o.words);
     }
 
     // the light at the horizon: only in the band the words never reach
@@ -188,6 +207,6 @@
     hills(ctx, w, h, c.ground, small ? 0.93 : 0.985, small ? 0.05 : 0.01, 4.2, 1);
   }
 
-  root.DuasSky = { at: at, paint: paint, css: css, ids: Object.keys(SKIES), still: function (id) { return (SKIES[id] || SKIES.kumayl).still; } };
+  root.DuasSky = { at: at, paint: paint, lines: lines, css: css, ids: Object.keys(SKIES), still: function (id) { return (SKIES[id] || SKIES.kumayl).still; } };
   if (typeof module !== "undefined") module.exports = root.DuasSky;
 })(typeof window !== "undefined" ? window : globalThis);

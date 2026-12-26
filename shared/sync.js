@@ -23,9 +23,9 @@
   AsmauSync.dropOne(key)         remove one recording's online copy
   AsmauSync.usage()              { used, limit } in bytes, from the last listing
   AsmauSync.removeAll()          delete everything stored on the server for this family
-  AsmauSync.small                small entries of another tool beside the recordings (asmau.org/duas: the reader's marks),
+  AsmauSync.small                small entries of another tool beside the recordings (the long duas: the reader's marks),
                                  encrypted the same way: list(prefix), get(name), put(name, value). They count toward the
-                                 space, but they are not recordings: sync() leaves names that start with "duas." alone.
+                                 space, but they are not recordings: sync() leaves names that start with "margin." alone.
                                  Their names have no ":", so an older copy of this file does not keep them as recordings.
 */
 window.AsmauSync = (function () {
@@ -145,7 +145,7 @@ window.AsmauSync = (function () {
   // A removal leaves a tiny marker ("del.<name>") so the other devices learn of it and remove
   // their copy too, instead of uploading it again. Recording the line again takes the marker away.
   var TOMB = "del.";
-  var SMALL = /^duas\./;       // not recordings: see AsmauSync.small above
+  var SMALL = /^margin\./;       // not recordings: see AsmauSync.small above
   function markRemoved(k, key) { return fetch(url(k, TOMB + key), { method: "PUT", body: new Uint8Array([49]) }).then(ok); }
   function clearMarker(k, key) { return fetch(url(k, TOMB + key), { method: "DELETE" }).catch(function () { /* harmless */ }); }
 

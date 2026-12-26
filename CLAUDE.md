@@ -229,4 +229,6 @@ things work; this file holds the decisions that must not be lost between session
   - The marks (`marks.js`) are the reader's own and must last for years: one entry per mark, a deleted one stays as an empty entry, a
     copy only adds, and a line with a word it does not know is left out and named, never guessed at. Online their names start with `sahifa.` and have no ":", so no recording page takes them. Never change this format
     without moving the old marks.
+  - "Delete my online copy" lasts for the marks (owner, 26 December 2026, 21A): they stay on the devices, and none puts them online again by itself.
+    `shared/sync.js` leaves the locked note `sahifa._online` for that; only "Keep them online again" in Sahifa changes it. privacy.html says so.
   - No streaks, reminders, percentages or blame. Nobody's real marks in this repository.

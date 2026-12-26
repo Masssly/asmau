@@ -7,6 +7,10 @@
     - an entry that is only on one side goes to the other side;
     - when both have it, the one changed last wins (t);
     - a deleted entry stays as an empty one ("gone"), so a phone that was off for a year does not bring it back.
+  "Delete my online copy" (My recordings) lasts: the marks stay on every device, but none of them puts its marks online
+  again by itself. shared/sync.js leaves a small locked note online for that (sahifa._online, { keep: false }). A device also
+  stops when there is no note but everything it had online is gone (deleted by an older copy of Asmau, or because nobody used
+  the code for a year). It then remembers that here (sahifa:off) until the reader, on any device, asks for it: keepOnline().
   The name has no ":", which is how a recording is named: the recording pages of the stories and the Wird never take one
   of these for a recording.
 
@@ -19,6 +23,7 @@
   "use strict";
 
   var PRE = "sahifa:m:", SEEN = "sahifa:seen", REMOTE = "sahifa.", FORMAT = "asmau-sahifa";
+  var OFF = "sahifa:off";                                 // { of: which family code }: not kept online any more
   // the duas and the words for a mark: a copy with any other word in it is not guessed at (load)
   var DUAS = ["kumayl", "sabah", "tahmid", "makarim", "ramadan-welcome", "ramadan-farewell", "fitr-jumua"], SIGNS = ["tick", "ring", "none", "hide"];
   var listeners = [];
@@ -199,7 +204,10 @@
   // what was seen online, for this family code only: { of, at: { id: [upload time, t] } }
   function finger(c) { var h = 5381; for (var i = 0; i < c.length; i++) h = (h * 33 ^ c.charCodeAt(i)) >>> 0; return h.toString(36); }
 
-  var running = null, again = false, timer = null, state = { s: "off" };
+  // the marks of this family code were deleted online, and nobody has asked to keep them there again
+  function stopped() { var o = code() && read(OFF); return !!o && o.of === finger(code()); }
+
+  var running = null, again = false, resume = false, timer = null, state = { s: "off" };
   function say(s, why) { state = { s: s, why: why || null }; listeners.forEach(function (f) { f("sync"); }); }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   // the server allows 120 requests a minute: when it says slow down, wait and go on
@@ -216,13 +224,39 @@
   }
 
   function once() {
-    var mark = finger(code()), seen = read(SEEN);
+    var mark = finger(code()), seen = read(SEEN), small = S().small;
     if (!seen || seen.of !== mark) seen = { of: mark, at: {} };
-    var keep = function () { if (code() && finger(code()) === mark) write(SEEN, seen); };
-    return patient(function () { return S().small.list(REMOTE); }, 5).then(function (list) {
-      var there = {};
-      list.forEach(function (o) { there[o.name.slice(REMOTE.length)] = o.uploaded; });
-      var fetchThese = Object.keys(there).filter(function (id) { return ID.test(id) && (!seen.at[id] || seen.at[id][0] !== there[id] || !read(PRE + id)); });
+    var mine = function () { return !!code() && finger(code()) === mark; };
+    var keep = function () { if (mine()) write(SEEN, seen); };
+    // what is online now, and whether the marks are to be kept there: { there: { id: upload time }, note: true | false | null }
+    function look() {
+      return patient(function () { return small.list(REMOTE); }, 5).then(function (list) {
+        var r = { there: {}, note: null }, at = null;
+        list.forEach(function (o) { var id = o.name.slice(REMOTE.length); if (o.name === small.NOTE) at = o.uploaded; else if (ID.test(id)) r.there[id] = o.uploaded; });
+        if (!at) return r;
+        return patient(function () { return small.get(small.NOTE); }, 5).then(function (n) { r.note = !!(n && n.keep); return r; });
+      });
+    }
+    // some were online, and not one of them is there any more
+    function wiped(before, there) { return before.length > 0 && !before.some(function (id) { return there[id]; }); }
+    // Not kept online any more. Another device may have been sending while it was deleted: a device takes away again only what
+    // it has itself, so nothing is ever lost.
+    function stop(now, ids) {
+      if (mine()) write(OFF, { of: mark });
+      seen.at = {}; keep();
+      return each(ids.filter(function (id) { return now.there[id] && read(PRE + id); }), function (id) { return small.del(REMOTE + id); }).then(function () {
+        // no note, and nothing there: leave one, so that the other devices know it too
+        return now.note === null && !Object.keys(now.there).length ? small.keep(false).catch(function () { /* they notice it themselves */ }) : null;
+      }).then(function () { return "stopped"; });
+    }
+    // the reader asked to keep them online again: that is written down online first, for all devices
+    var asked = resume ? patient(function () { return small.keep(true); }, 5).then(function () { resume = false; seen.at = {}; keep(); if (mine()) localStorage.removeItem(OFF); }) : Promise.resolve();
+    return asked.then(look).then(function (now) {
+      var there = now.there;
+      if (now.note === false) return stop(now, Object.keys(there));
+      if (now.note === null && (stopped() || wiped(Object.keys(seen.at), there))) return stop(now, []);
+      if (now.note && stopped()) localStorage.removeItem(OFF);           // asked for on another device
+      var fetchThese = Object.keys(there).filter(function (id) { return (!seen.at[id] || seen.at[id][0] !== there[id] || !read(PRE + id)); }), sent = [];
       return each(fetchThese, function (id) {
         return S().small.get(REMOTE + id).then(function (e) {
           if (!valid(e) || e.id !== id) { seen.at[id] = [there[id], 0]; return; }
@@ -234,9 +268,15 @@
       }).then(function () {
         var send = entries().filter(function (e) { return !there[e.id] || !seen.at[e.id] || e.t > seen.at[e.id][1]; });
         return each(send, function (e) {
-          return S().small.put(REMOTE + e.id, clean(e)).then(function () { seen.at[e.id] = ["sent", e.t]; keep(); });
+          return S().small.put(REMOTE + e.id, clean(e)).then(function () { sent.push(e.id); seen.at[e.id] = ["sent", e.t]; keep(); });
         });
-      }).then(keep);
+      }).then(function () {
+        keep();
+        // was it deleted while this device was sending? Then what it sent goes again
+        return !sent.length ? "ok" : look().then(function (then) {
+          return then.note === false || (then.note === null && wiped(Object.keys(there), then.there)) ? stop(then, sent) : "ok";
+        });
+      });
     });
   }
 
@@ -244,15 +284,17 @@
     if (!code()) { say("off"); return Promise.resolve(false); }
     if (running) { again = true; return running; }
     say("busy");
-    running = once().then(function () { say("ok"); return true; }, function (e) { say(e.full ? "full" : "later", e.message); return false; })
+    running = once().then(function (r) { say(r); return r === "ok"; }, function (e) { resume = false; say(stopped() ? "stopped" : e.full ? "full" : "later", e.message); return false; })
       .then(function (r) { running = null; if (again) { again = false; return sync(); } return r; });
     return running;
   }
+  // the one button after "Delete my online copy": for all devices with this family code. True when it worked
+  function keepOnline() { if (!code()) return Promise.resolve(false); resume = true; return sync().then(function () { return !!code() && !stopped(); }); }
   function syncSoon() { if (!code()) return; clearTimeout(timer); timer = setTimeout(sync, 700); }
 
   if (root.addEventListener) {
     root.addEventListener("online", syncSoon);
-    root.addEventListener("storage", function (e) { if (!e.key || e.key.indexOf(PRE) === 0) changed(); });
+    root.addEventListener("storage", function (e) { if (!e.key || e.key.indexOf(PRE) === 0) changed(); if (e.key === OFF) { say(stopped() ? "stopped" : "busy"); syncSoon(); } });
     if (root.document) root.document.addEventListener("visibilitychange", function () { if (!root.document.hidden) syncSoon(); });
   }
 
@@ -260,7 +302,7 @@
     save: save, remove: remove, get: function (id) { return read(PRE + id); }, change: function (id, v) { var e = read(PRE + id); return e ? put(Object.assign({}, e, v)) : null; },
     tick: tick, margin: margin, last: last, markIn: markIn, now: now, setNow: setNow, names: names, today: today,
     copy: copy, load: load, count: function () { return live("mark").length; },
-    sync: sync, code: code, state: function () { return code() ? state : { s: "off" }; },
+    sync: sync, stopped: stopped, keepOnline: keepOnline, code: code, state: function () { return code() ? state : { s: "off" }; },
     on: function (f) { listeners.push(f); }
   };
 })(window);

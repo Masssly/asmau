@@ -52,5 +52,19 @@ check(!store.has("_state/purge-cursor"), "the saved place is cleared once a pass
   const put = async (f) => (await ask(f, { method: "PUT", name: "yusuf:b", size: 2 * MB })).status;
   check((await put(fresh)) === 413 && (await put(early)) === 201 && (await put(friend)) === 201, "and that is what uploads go by");
 }
+// ---- opening Sahifa only asks for the list: that is "use", so the year begins again; without it the marks go like the recordings
+{
+  const files = new Map(), yes = { limit: async () => ({ success: true }) }, t0 = Date.now(), f = id("4"), g = id("5");
+  const file = (key, days) => files.set(key, { key, size: 1, uploaded: new Date(t0 - days * DAY), text: "" });
+  for (const x of [f, g]) ["_active/" + x, x + "/sahifa.now", x + "/sahifa.3f9a", x + "/sahifa._online"].forEach((k) => file(k, 364));
+  const E = { PER_FAMILY: yes, PER_IP: yes, NEW_FAMILY: yes, CLIPS: {
+    async list({ prefix = "" }) { return { objects: [...files.values()].filter((o) => o.key.startsWith(prefix)), truncated: false }; },
+    async get(k) { const o = files.get(k); return o ? { text: async () => o.text } : null; }, async head(k) { return files.get(k) || null; },
+    async put(k) { file(k, 0); }, async delete(ks) { [].concat(ks).forEach((k) => files.delete(k)); } } };
+  await worker.fetch(new Request("https://x.dev/v1/" + f + "/"), E, {});
+  await purgeInactive(E, t0 + 2 * DAY, 365);
+  check([...files.keys()].filter((k) => k.startsWith(f + "/")).length === 3, "opening Sahifa once in the year keeps the marks of a family code");
+  check(![...files.keys()].some((k) => k.includes(g)), "a code nobody used for a year loses its marks, and the note about deleting too");
+}
 console.log(bad ? "  → worker clean-up: " + bad + " failed" : "  → worker clean-up: all passed");
 process.exit(bad ? 1 : 0);

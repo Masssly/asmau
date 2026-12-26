@@ -22,7 +22,7 @@
 <div class="wrap doc">
   <p><a href="index.html">← Asmau</a></p>
   <h1>Privacy note</h1>
-  <p class="small">Last updated 14 December 2026 (the site is now hosted by Cloudflare). This note describes the site as it is today.</p>
+  <p class="small">Last updated 26 December 2026 (the marks of Sahifa). This note describes the site as it is today.</p>
 
   <h2>The short version</h2>
   <p>Asmau has no accounts, no adverts, no analytics on your device and no cookies. It does not collect anything about
@@ -36,9 +36,10 @@
   <ul>
     <li>Where your child got to in a story, and whether sound and music are on.</li>
     <li>Any voice recordings you make with “Record your voice”.</li>
+    <li>The marks you make in Sahifa, and where you stopped reading there.</li>
     <li>A copy of the site itself, so it works without internet.</li>
   </ul>
-  <p>All of this is kept in your browser on that device only. Asmau cannot see it. Clearing the browser’s
+  <p>All of this is kept in your browser on that device only, unless you choose a family code (below). Asmau cannot see it. Clearing the browser’s
     site data removes it.</p>
 
   <h2>Voice recordings</h2>
@@ -48,8 +49,8 @@
   <p>If you add a recording to the public copy of Asmau so that everyone hears it, that voice becomes public.
     Do not do this with a child’s voice without thinking it through.</p>
 
-  <h2>Optional: keeping recordings on all your devices</h2>
-  <p>You never have to use this. Without it, recordings work on the device they were made on and nothing is
+  <h2>Optional: keeping recordings and marks on all your devices</h2>
+  <p>You never have to use this. Without it, recordings and marks stay on the device they were made on and nothing is
     sent anywhere. If you choose it, this is what happens:</p>
   <ul>
     <li><strong>No account, no email, no password.</strong> You get a random <em>family code</em> (16 letters and
@@ -57,12 +58,17 @@
     <li><strong>Locked on your device first.</strong> Each recording is encrypted on your device, with a key made
       from your family code, before it is uploaded. The code itself is never sent. What is stored online is
       unreadable data: no one, including whoever runs Asmau, can listen to it or tell whose voice it is.</li>
+    <li><strong>Your marks in Sahifa.</strong> If you use your family code in Sahifa (asmau.org/sahifa), the marks you make there are kept
+      online too, locked on your device first in the same way: which dua, which occasion, which year and day, and
+      whether you read it. The names of these entries show only that they belong to Sahifa. If you delete a mark, an
+      empty entry stays in its place, so that another device does not bring it back.</li>
     <li><strong>Where it is stored.</strong> On Cloudflare (a Worker and R2 storage), which holds the locked
       files under a name derived from your code. Cloudflare also sees technical details of a connection, such
       as the IP address, under its own privacy statement. Asmau does not receive or keep them.</li>
-    <li><strong>What is stored.</strong> Only the locked recordings, their line names (for example
-      “yusuf:c1-a”) and file sizes and upload times, plus one small marker per code saying on which day it was
-      last used (to decide when to delete it). Nothing else. Requests are limited in number per code and per
+    <li><strong>What is stored.</strong> Only the locked recordings and the locked marks of Sahifa, their names (for a
+      recording its line, for example “yusuf:c1-a”), file sizes and upload times, plus one small marker per code saying on
+      which day it was last used (to decide when to delete it) and, if you have deleted your marks online, one small
+      locked note about that (see “Deleting the online copy”). Nothing else. Requests are limited in number per code and per
       network address, to stop abuse; the network address is used for that count and is not stored by Asmau.</li>
     <li><strong>How much.</strong> Each family code can keep up to 10 MB online, which is roughly 20 minutes of
       narration (25 MB for families who began before 15 December 2026). We may offer more space for a fee later; if we do, it will be optional and this note will say how
@@ -77,15 +83,18 @@
       never sees your payment details. Anything you write in a Ko-fi message is visible to the owner of the page.
       A donation is a gift, not a purchase, and does not buy a right to storage.</li>
     <li><strong>How long.</strong> Until you delete it, or until your code has gone unused for a year. “Used”
-      means any sync, recording or removal with that code. Each day an automatic job deletes the recordings of any
-      code unused for a full year. We cannot warn you first, because we have no way to contact you; opening the
-      sync panel on any device with your code counts as use. There is also a “Delete my online copy” button that
-      removes everything stored for your code at once.</li>
+      means any sync, recording or removal with that code. Each day an automatic job deletes the recordings and marks of
+      any code unused for a full year. We cannot warn you first, because we have no way to contact you; opening the
+      sync panel or Sahifa on any device with your code counts as use.</li>
+    <li><strong>Deleting the online copy.</strong> The “Delete my online copy” button in My recordings removes the
+      recordings and marks kept online for your code at once. The marks stay on your devices, but do not go online again
+      by themselves, from any device, until you tap “Keep them online again” in Sahifa. For this, one small locked note
+      stays online, so that your other devices know it. It too is deleted when your code is unused for a year.</li>
   </ul>
   <p><strong>Keep your family code safe.</strong> We cannot recover it, and we cannot reset it, because we never
-    have it. If you lose it, the recordings kept online can no longer be read by anyone and are gone for good.
-    The recordings on your own devices are not affected. Anyone who has your code can read and delete your online
-    recordings, so treat it like a password. A password manager is a good place to keep it.</p>
+    have it. If you lose it, the recordings and marks kept online can no longer be read by anyone and are gone for good.
+    Those on your own devices are not affected. Anyone who has your code can read and delete your online
+    recordings and marks, so treat it like a password. A password manager is a good place to keep it.</p>
   <p>This was chosen on purpose. A sign-in by email would be easier to recover, but would mean holding your
     email address and being able to reach your child’s voice. A code we cannot see protects your privacy more,
     and the price is that you must look after it.</p>
@@ -96,10 +105,10 @@
     information.</p>
 
   <h2>Your rights and who to contact</h2>
-  <p>Without the optional sync, Asmau holds no data about you. With it, the locked recordings are the only
-    data, and we cannot link them to a person. You can delete them yourself at any time with “Delete my online
-    copy”, which is your right to erasure under the GDPR. We cannot show you the contents of your recordings,
-    because we cannot unlock them; you can download them on any device that has your code. Questions: write to
+  <p>Without the optional sync, Asmau holds no data about you. With it, the locked recordings and the locked marks of Sahifa
+    are the only data, and we cannot link them to a person. You can delete them yourself at any time with “Delete my online
+    copy”, which is your right to erasure under the GDPR. We cannot show you the contents of your recordings
+    or marks, because we cannot unlock them; you can download them on any device that has your code. Questions: write to
     <a href="mailto:hello@asmau.org?subject=Asmau%20privacy">hello@asmau.org</a>.</p>
   <p>Responsible for this site (controller under the GDPR): Mohammed Sadat Abdulai,
     c/o RVP Unternehmensverwaltung UG (haftungsbeschränkt), Schulstraße 5, 31028 Gronau (Leine), Germany. See also the <a href="impressum.html">Impressum</a>.</p>

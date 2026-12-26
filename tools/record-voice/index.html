@@ -446,8 +446,16 @@
   $("syncNow").addEventListener("click", runSync);
   $("syncOffBtn").addEventListener("click", function () { S.disconnect(); syncSay("Sync is off on this device. Your online copy is still there until you delete it."); syncView(); });
   $("syncWipe").addEventListener("click", function () {
-    if (!confirm((window.AsmauLang ? window.AsmauLang.t("Delete every recording kept online for this family code? Recordings on your devices stay.") : "Delete every recording kept online for this family code? Recordings on your devices stay."))) return;
-    S.removeAll().then(function (r) { syncSay("Deleted " + r.deleted + " online recording" + (r.deleted === 1 ? "" : "s") + "."); }).catch(function (e) { syncSay("Could not delete: " + e.message); });
+    // the marks of Sahifa (asmau.org/sahifa) are named only where this family code has some, or where that is not known yet
+    var u = S.usage(), ask = u && !u.marks ? "Delete every recording kept online for this family code? Recordings on your devices stay."
+      : "Delete everything kept online for this family code, the recordings and the marks of Sahifa? Everything on your devices stays.";
+    if (!confirm(window.AsmauLang ? window.AsmauLang.t(ask) : ask)) return;
+    S.removeAll().then(function (r) {
+      syncSay("Deleted " + r.deleted + " online recording" + (r.deleted === 1 ? "" : "s") + ".");
+      if (!r.marks) return;
+      var more = document.createElement("span"); more.textContent = "The marks of Sahifa are deleted online too. They stay on your devices and do not go online again by themselves.";
+      $("syncStatus").appendChild(document.createTextNode(" ")); $("syncStatus").appendChild(more);
+    }).catch(function (e) { syncSay("Could not delete: " + e.message); });
   });
   syncView();
   if (location.hash === "#devices") { $("syncBox").open = true; setTimeout(function () { $("syncBox").scrollIntoView({ block: "start" }); }, 300); }

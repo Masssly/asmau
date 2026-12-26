@@ -21,10 +21,13 @@
   AsmauSync.pushOne(key, blob)   upload one recording (after recording it); it replaces the older
                                  online copy only once the new one is stored
   AsmauSync.dropOne(key)         remove one recording's online copy
-  AsmauSync.usage()              { used, limit } in bytes, from the last listing
-  AsmauSync.removeAll()          delete everything stored on the server for this family
+  AsmauSync.usage()              { used, limit } in bytes, and marks: how many of the small entries, from the last listing
+  AsmauSync.removeAll()          delete everything stored on the server for this family. When small entries were among it, one
+                                 small locked note stays (small.NOTE): do not put them back. The other devices read it.
+                                 Answers { deleted: recordings, marks: small entries }
   AsmauSync.small                small entries of another tool beside the recordings (Sahifa: the reader's marks),
-                                 encrypted the same way: list(prefix), get(name), put(name, value). They count toward the
+                                 encrypted the same way: list(prefix), get(name), put(name, value), del(name), and
+                                 keep(yes): the note whether they are to be kept online. They count toward the
                                  space, but they are not recordings: sync() leaves names that start with "sahifa." alone.
                                  Their names have no ":", so an older copy of this file does not keep them as recordings.
 */
@@ -116,7 +119,7 @@ window.AsmauSync = (function () {
       var limit = parseInt(res.headers.get("x-asmau-limit") || "0", 10) || null;
       var ref = res.headers.get("x-asmau-ref");
       return res.json().then(function (list) {
-        lastUsage = { used: list.reduce(function (n, o) { return n + o.size; }, 0), limit: limit, ref: ref ? ref.slice(0, 4) + "-" + ref.slice(4) : null };
+        lastUsage = { used: list.reduce(function (n, o) { return n + o.size; }, 0), marks: list.filter(isSmall).length, limit: limit, ref: ref ? ref.slice(0, 4) + "-" + ref.slice(4) : null };
         return list;
       });
     });
@@ -146,6 +149,9 @@ window.AsmauSync = (function () {
   // their copy too, instead of uploading it again. Recording the line again takes the marker away.
   var TOMB = "del.";
   var SMALL = /^sahifa\./;       // not recordings: see AsmauSync.small above
+  var NOTE = "sahifa._online";   // { keep: true | false }: are the small entries to be kept online? No entry's id has a "_"
+  function isSmall(o) { return SMALL.test(o.name) && o.name !== NOTE; }
+  function putSmall(k, name, value) { return put(k, name, new Blob([JSON.stringify(value)], { type: "application/json" })); }
   function markRemoved(k, key) { return fetch(url(k, TOMB + key), { method: "PUT", body: new Uint8Array([49]) }).then(ok); }
   function clearMarker(k, key) { return fetch(url(k, TOMB + key), { method: "DELETE" }).catch(function () { /* harmless */ }); }
 
@@ -249,9 +255,20 @@ window.AsmauSync = (function () {
 
   function removeAll() {
     return derive().then(function (k) {
-      return fetch(url(k), { method: "DELETE" }).then(ok).then(function (r) { return r.json(); }).then(function (j) {
-        saveState({ dirty: {}, gone: {}, seen: {} }); lastUsage = { used: 0, limit: lastUsage && lastUsage.limit };
-        return j;
+      return listing(k).then(function (list) {
+        var marks = list.filter(isSmall).length, note = list.some(function (o) { return SMALL.test(o.name); });
+        var count = { deleted: list.filter(function (o) { return !SMALL.test(o.name) && o.name.indexOf(TOMB) !== 0; }).length, marks: marks };
+        var say = function () { return putSmall(k, NOTE, { keep: false }); };
+        // The note goes up first: if that fails, nothing has been deleted and the parent can try again. (When the space is
+        // full it can't go up yet.) Deleting takes it away too, so it is put back right after. Should that fail, a device
+        // that kept its marks online still notices that they are gone (sahifa/marks.js).
+        var again = function (tries) { return say().catch(function () { return tries ? new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return again(tries - 1); }) : null; }); };
+        return (note ? say().catch(function (e) { if (!e.full) throw e; }) : Promise.resolve()).then(function () {
+          return fetch(url(k), { method: "DELETE" }).then(ok);
+        }).then(function () { return note ? again(3) : null; }).then(function () {
+          saveState({ dirty: {}, gone: {}, seen: {} }); lastUsage = { used: 0, marks: 0, limit: lastUsage && lastUsage.limit };
+          return count;
+        });
       });
     });
   }
@@ -265,9 +282,10 @@ window.AsmauSync = (function () {
         return fetch(url(k, name)).then(ok).then(function (r) { return r.arrayBuffer(); }).then(function (b) { return open(k, b); });
       }).then(function (blob) { return blob.text(); }).then(JSON.parse);
     },
-    put: function (name, value) {
-      return derive().then(function (k) { return put(k, name, new Blob([JSON.stringify(value)], { type: "application/json" })); });
-    }
+    put: function (name, value) { return derive().then(function (k) { return putSmall(k, name, value); }); },
+    del: function (name) { return derive().then(function (k) { return fetch(url(k, name), { method: "DELETE" }).then(ok); }); },
+    keep: function (yes) { return small.put(NOTE, { keep: !!yes }); },
+    NOTE: NOTE
   };
 
   return {

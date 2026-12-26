@@ -5,7 +5,7 @@
 // are not files of the site: they are in localStorage (marks.js), and nothing here can remove them.
 //
 // VERSION and FILES are written by scripts/sahifa.js.
-const VERSION = "474eff62e7";
+const VERSION = "bf76b87539";
 const FILES = ["data/fitr-jumua.json","data/kumayl.json","data/makarim.json","data/ramadan-farewell.json","data/ramadan-welcome.json","data/sabah.json","data/tahmid.json","fitr-jumua/","fonts/Amiri-Bold.ttf","fonts/Amiri-Regular.ttf","fonts/caveat-latin-500-normal.woff2","fonts/caveat-latin-ext-500-normal.woff2","fonts/hafs.18.ttf","home.js","","kumayl/","list.js","makarim/","margin.js","marks.js","ramadan-farewell/","ramadan-welcome/","read.js","sabah/","site.webmanifest","sky.js","style.css","tahmid/","when.js","words.js"];
 
 const SHELL = "sahifa-shell-" + VERSION, SHARED = "sahifa-shared";

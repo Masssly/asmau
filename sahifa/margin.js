@@ -197,22 +197,33 @@
     })));
   }
 
+  // after "Delete my online copy": what that means for the marks, and the one button to keep them online again
+  function stoppedNote() {
+    var say = el("p", { class: "say", role: "status" }), b = el("button", { type: "button", class: "go", text: T("keepAgain"), on: { click: function () {
+      b.disabled = true; say.textContent = T("sync.busy");
+      M.keepOnline().then(function (done) { b.disabled = false; say.textContent = done ? "" : T("keepAgainLater"); });
+    } } });
+    return el("div", { class: "stopped" }, [el("p", { text: T("stopped") }), el("p", { class: "help", text: T("stoppedAll") }), b, say]);
+  }
+
   function keepSheet() {
-    var body = el("div", { class: "keep" }), d;
+    var body = el("div", { class: "keep" }), d, off;
     var S = window.AsmauSync, open = false;
     function draw() {
       var c = M.code(), said = el("p", { class: "say", role: "status", "data-sync": true, text: T("sync." + M.state().s) });
-      body.textContent = "";
+      body.textContent = ""; off = M.stopped();
       if (c) {
-        body.appendChild(el("p", { text: T("codeOn") }));
+        body.appendChild(off ? stoppedNote() : el("p", { text: T("codeOn") }));
         body.appendChild(el("p", { class: "code", text: c }));
-        body.appendChild(el("p", { class: "help", text: T("codeYour") + " " + T("codeYear") }));
+        body.appendChild(el("p", { class: "help", text: T("codeYour") }));
+        body.appendChild(el("p", { class: "help", "data-year": true, text: T("codeYear") }));
         body.appendChild(el("button", { type: "button", class: "quiet", text: T("codeCopy"), on: { click: function () {
           navigator.clipboard.writeText(c).then(function () { said.textContent = T("codeCopied"); }, function () { /* the code stands there to be copied by hand */ });
         } } }));
         body.appendChild(said);
       } else {
         body.appendChild(el("p", { text: T("codeOff") }));
+        body.appendChild(el("p", { class: "help", "data-year": true, text: T("codeYear") }));
         if (open) {
           var input = el("input", { type: "text", name: "code", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", maxlength: 24 });
           input.addEventListener("input", function () {
@@ -246,7 +257,7 @@
       ]));
       body.appendChild(told);
     }
-    M.on(function (what) { var s = body.querySelector("[data-sync]"); if (what === "sync" && s && M.code()) s.textContent = T("sync." + M.state().s); });
+    M.on(function (what) { if (what === "sync" && M.code() && off !== M.stopped()) draw(); var s = body.querySelector("[data-sync]"); if (what === "sync" && s && M.code()) s.textContent = T("sync." + M.state().s); });
     draw();
     d = sheet(T("keep"), body, "keep");
     return d;
@@ -258,7 +269,7 @@
   // a device with marks asks the browser not to clear them when space runs low (as Asmau does, scripts/KEEPING.md)
   function hold() { try { navigator.storage.persist().catch(function () {}); } catch (e) { /* not supported */ } }
 
-  window.SahifaMargin = { el: el, sign: sign, dash: dash, held: held, arabic: arabic, mixed: mixed, slip: slip, sheet: sheet, edit: editSheet, nowSheet: nowSheet, keepSheet: keepSheet, saveCopy: saveCopy, occText: occText, markText: markText, hold: hold };
+  window.SahifaMargin = { el: el, sign: sign, dash: dash, held: held, arabic: arabic, mixed: mixed, slip: slip, sheet: sheet, edit: editSheet, nowSheet: nowSheet, keepSheet: keepSheet, stoppedNote: stoppedNote, saveCopy: saveCopy, occText: occText, markText: markText, hold: hold };
 
   if ("serviceWorker" in navigator) {
     var here = document.currentScript.src;

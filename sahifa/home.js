@@ -70,9 +70,11 @@
   $("nowBtn").addEventListener("click", G.nowSheet);
   $("keepBtn").addEventListener("click", G.keepSheet);
   $("hijriBtn").addEventListener("click", moonSheet);
+  // the marks were deleted online: said here until they are kept there again
+  function online() { var box = $("stopped"), off = M.stopped(); if (box.hidden !== off) return; box.hidden = !off; box.textContent = ""; if (off) box.appendChild(G.stoppedNote()); }
   var waiting = 0;
-  M.on(function (what) { if (what === "sync") return; cancelAnimationFrame(waiting); waiting = requestAnimationFrame(rows); });
-  top(); rows();
+  M.on(function (what) { if (what === "sync") { online(); return; } cancelAnimationFrame(waiting); waiting = requestAnimationFrame(rows); });
+  top(); rows(); online();
   // the titles come from the data files
   Promise.all(list.filter(function (x) { return x.ready; }).map(function (x) {
     return fetch("data/" + x.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) data[x.id] = j; }).catch(function () { /* its short name stays */ });

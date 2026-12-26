@@ -75,9 +75,17 @@ module.exports = async function () {
   await pa.click("#syncNow"); await pa.waitForTimeout(3500); await pa.waitForLoadState("networkidle");
   T.check(![...fake.store.keys()].some((k) => k.endsWith("/yusuf:c1-a")) && (await info(pa)) === null, "and the other device removes its copy instead of uploading it again");
 
-  await pa.locator("#syncOn details.more summary").click();
-  pa.on("dialog", (d) => d.accept()); await pa.click("#syncWipe"); await pa.waitForTimeout(1500);
-  T.check(fake.store.size === 0, "'Delete my online copy' empties it");
+  const asked = []; await pa.locator("#syncOn details.more summary").click();
+  pa.on("dialog", (d) => { asked.push(d.message()); d.accept(); }); await pa.click("#syncWipe"); await pa.waitForTimeout(1500);
+  T.check(fake.store.size === 0 && !/Sahifa/.test(asked[0]), "'Delete my online copy' empties it, and says nothing about Sahifa to a family that has no marks there");
+  // with marks of Sahifa beside the recordings (tests/sahifa.test.js tests what the devices do then)
+  await pa.evaluate(async () => { await window.AsmauSync.small.put("sahifa.abc1", { id: "abc1" }); await window.AsmauSync.small.put("sahifa.abc2", { id: "abc2" }); await window.AsmauNarration.saveRecordedClip("yusuf", "w", new Blob([new Uint8Array(900)], { type: "audio/mpeg" })); });
+  await pa.click("#syncNow"); await pa.waitForTimeout(2500); await pa.click("#syncWipe"); await pa.waitForTimeout(2000);
+  T.check(/marks of Sahifa/.test(asked[1]) && /^Deleted 1 online recording\. The marks of Sahifa are deleted online too\./.test(await pa.textContent("#syncStatus")), "with marks of Sahifa it asks about both, and counts only the recordings: " + (await pa.textContent("#syncStatus")));
+  T.check([...fake.store.keys()].map((k) => k.replace(/.*\//, "")).join() === "sahifa._online" && !(await pa.evaluate(() => window.AsmauSync.small.get("sahifa._online"))).keep, "one small note stays: do not put them back");
+  // the connection breaks before the note is up: nothing is deleted, and the parent can try again
+  await pa.evaluate(() => window.AsmauSync.small.put("sahifa.abc3", { id: "abc3" })); const puts = (r) => (r.request().method() === "PUT" ? r.abort() : r.fallback()); await A.route(REAL + "/**", puts); await pa.click("#syncWipe"); await pa.waitForTimeout(1500);
+  T.check([...fake.store.keys()].some((k) => k.endsWith("/sahifa.abc3")) && /Could not delete/.test(await pa.textContent("#syncStatus")), "when it can't say so to the other devices, it deletes nothing and says that it did not work"); await A.unroute(REAL + "/**", puts);
   await pa.click("#syncOffBtn");
   T.check(await pa.evaluate(() => localStorage.getItem("asmau-sync-code")) === null, "turning off forgets the code on the device");
   T.check(errs.length === 0, "no page errors" + (errs[0] ? ": " + errs[0] : ""));

@@ -31,4 +31,5 @@ fs.writeFileSync(FILE, JSON.stringify({ version, date: history[0].date, buildId:
 execFileSync("node", [path.join(__dirname, "build-offline.js")], { stdio: "inherit" });
 const id = build.compute().build;
 fs.writeFileSync(FILE, JSON.stringify({ version, date: history[0].date, buildId: id, notes, history }, null, 2) + "\n");
+execFileSync("node", [path.join(__dirname, "build-offline.js")], { stdio: "inherit" });   // version.json is in the core pack and has just grown
 console.log("Released " + version + " (build " + id + "). Now commit.");

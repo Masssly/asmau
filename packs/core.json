@@ -1,4 +1,4 @@
-{"bytes":1218579,
+{"bytes":1218751,
 "files":{"404.html":"ba53a41f6e",
 "LICENSE":"f473958ef4",
 "LICENSE-CONTENT.md":"0cc084be0b",
@@ -47,5 +47,5 @@
 "tools/record-voice/index.html":"b35715935c",
 "tools/record-voice/join.html":"0db28a0051",
 "tools/record-voice/story.html":"6b9e8474ec",
-"version.json":"d95bdc6fda"},
+"version.json":"dfa1572ceb"},
 "sizes":{}}

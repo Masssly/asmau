@@ -1,11 +1,18 @@
 {
-  "version": "2026.12.16",
-  "date": "2026-12-26",
-  "buildId": "e51d44c09ce4",
+  "version": "2026.12.17",
+  "date": "2026-12-27",
+  "buildId": "c26709be5a4f",
   "notes": [
-    "\"Delete my online copy\" now lasts: your recordings stay on your devices and go online again only when you tap the button"
+    "Refresh without internet no longer removes the saved pages, so Asmau still opens on a journey"
   ],
   "history": [
+    {
+      "version": "2026.12.17",
+      "date": "2026-12-27",
+      "notes": [
+        "Refresh without internet no longer removes the saved pages, so Asmau still opens on a journey"
+      ]
+    },
     {
       "version": "2026.12.16",
       "date": "2026-12-26",

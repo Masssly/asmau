@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <!-- Asmau launch post 9: Low data: download once, play anywhere. A tablet with a finished download, a plane, a road and a village.
+       Made by hand-written SVG, rules in brand/src/posts/render.sh. No people. -->
+  <defs>
+    <style>
+      @font-face { font-family: 'Baloo 2'; font-weight: 600 800; src: url(parts/baloo2-latin.woff2) format('woff2'); }
+      @font-face { font-family: 'Mada'; font-weight: 400 700; src: url(parts/mada-latin.woff2) format('woff2'); }
+    </style>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2d5e"/>
+      <stop offset="0.82" stop-color="#0c1530"/>
+    </linearGradient>
+    <clipPath id="panel"><rect x="64" y="250" width="952" height="660" rx="28"/></clipPath>
+    <path id="st" d="M0 -10 Q0 0 10 0 Q0 0 0 10 Q0 0 -10 0 Q0 0 0 -10 Z"/>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#night)"/>
+  <text x="64" y="112" font-family="'Baloo 2'" font-weight="800" font-size="30" letter-spacing="4" fill="#f0b84b">LOW DATA</text>
+  <text x="64" y="205" font-family="'Baloo 2'" font-weight="800" font-size="64" fill="#fdf6e8">Download once, play anywhere</text>
+  <g clip-path="url(#panel)">
+    <rect x="64" y="250" width="952" height="660" fill="#0c1530"/>
+    <g fill="#fdf6e8"><use href="#st" transform="translate(150 300) scale(1.2)"/><use href="#st" transform="translate(420 320) scale(1.4)"/><use href="#st" transform="translate(980 300) scale(1.1)"/><use href="#st" transform="translate(900 420) scale(1.0)"/></g>
+    <circle cx="220" cy="380" r="40" fill="#fdf6e8"/>
+    <circle cx="238" cy="367" r="35" fill="#0c1530"/>
+    <g transform="translate(760 340) rotate(-12)"><rect x="-80" y="-12" width="160" height="24" rx="12" fill="#fdf6e8"/><path d="M-10 -8 L-50 -70 H-26 L30 -8 Z M-10 8 L-50 70 H-26 L30 8 Z" fill="#e6d7bb"/><path d="M-70 -6 L-92 -40 H-76 L-52 -6 Z" fill="#e6d7bb"/></g>
+    <path d="M560 400 Q620 380 660 372" fill="none" stroke="#fdf6e8" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" opacity="0.6"/>
+    <path d="M64 640 Q300 600 560 630 Q800 600 1016 630 V910 H64 Z" fill="#24386e"/>
+    <path d="M64 740 Q400 700 700 730 Q880 740 1016 725 V910 H64 Z" fill="#a86f12"/>
+    <path d="M500 910 Q520 800 600 700 L640 700 Q600 800 620 910 Z" fill="#c98f2b"/>
+    <g><rect x="120" y="640" width="90" height="70" rx="8" fill="#fdf6e8"/><path d="M104 650 L165 590 L226 650 Z" fill="#c98f2b"/><rect x="150" y="670" width="28" height="40" rx="6" fill="#f0b84b"/></g>
+    <g><rect x="250" y="660" width="70" height="56" rx="8" fill="#e6d7bb"/><path d="M238 668 L285 620 L332 668 Z" fill="#a86f12"/></g>
+    <path d="M366 700 Q372 635 365 570 H374 Q381 635 377 700 Z" fill="#c98f2b"/>
+    <g fill="#3d8a79"><ellipse cx="348" cy="572" rx="30" ry="9" transform="rotate(20 348 572)"/><ellipse cx="392" cy="572" rx="30" ry="9" transform="rotate(-20 392 572)"/></g>
+    <g fill="#5fb3a0"><ellipse cx="354" cy="561" rx="28" ry="8" transform="rotate(-25 354 561)"/><ellipse cx="387" cy="560" rx="28" ry="8" transform="rotate(25 387 560)"/><ellipse cx="370" cy="555" rx="8" ry="22"/></g>
+    <rect x="680" y="500" width="290" height="380" rx="30" fill="#fdf6e8"/>
+    <rect x="702" y="526" width="246" height="310" rx="12" fill="#15244a"/>
+    <circle cx="825" cy="858" r="9" fill="#e6d7bb"/>
+    <circle cx="825" cy="650" r="78" fill="#f0b84b"/>
+    <path d="M790 652 L815 678 L864 622" fill="none" stroke="#0c1530" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="740" y="760" width="170" height="16" rx="8" fill="#5fb3a0"/>
+    <rect x="740" y="790" width="120" height="14" rx="7" fill="#fdf6e8" opacity="0.5"/>
+
+  </g>
+  <text font-family="Mada" font-size="40" fill="#fdf6e8" opacity="0.88">
+    <tspan x="64" y="990">Low data? Download a game once and play it</tspan>
+    <tspan x="64" y="1042">anywhere: on a journey, in the village,</tspan>
+    <tspan x="64" y="1094">on the plane. Free at asmau.org</tspan>
+  </text>
+  <image x="44" y="1170" width="400" height="120" href="parts/lockup-dark.svg"/>
+  <text x="1016" y="1252" text-anchor="end" font-family="'Baloo 2'" font-weight="800" font-size="46" fill="#f0b84b">asmau.org</text>
+</svg>

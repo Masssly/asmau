@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <!-- Asmau launch post 7: Ibn Battuta's journey. A city gate (Tangier), a road winding to the horizon, a ship and a guiding star.
+       Made by hand-written SVG, rules in brand/src/posts/render.sh. No people. -->
+  <defs>
+    <style>
+      @font-face { font-family: 'Baloo 2'; font-weight: 600 800; src: url(parts/baloo2-latin.woff2) format('woff2'); }
+      @font-face { font-family: 'Mada'; font-weight: 400 700; src: url(parts/mada-latin.woff2) format('woff2'); }
+    </style>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2d5e"/>
+      <stop offset="0.82" stop-color="#0c1530"/>
+    </linearGradient>
+    <clipPath id="panel"><rect x="64" y="250" width="952" height="660" rx="28"/></clipPath>
+    <path id="st" d="M0 -10 Q0 0 10 0 Q0 0 0 10 Q0 0 -10 0 Q0 0 0 -10 Z"/>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#night)"/>
+  <text x="64" y="112" font-family="'Baloo 2'" font-weight="800" font-size="30" letter-spacing="4" fill="#f0b84b">GREAT MUSLIMS</text>
+  <text x="64" y="205" font-family="'Baloo 2'" font-weight="800" font-size="80" fill="#fdf6e8">Ibn Battuta</text>
+  <g clip-path="url(#panel)">
+    <rect x="64" y="250" width="952" height="660" fill="#0c1530"/>
+    <g fill="#fdf6e8"><use href="#st" transform="translate(200 310) scale(1.2)"/><use href="#st" transform="translate(380 290) scale(1.4)"/><use href="#st" transform="translate(560 330) scale(1.1)"/><use href="#st" transform="translate(900 300) scale(1.3)"/><use href="#st" transform="translate(980 380) scale(1.0)"/></g>
+    <g fill="#f0b84b"><use href="#st" transform="translate(740 330) scale(3.4)"/></g>
+    <rect x="560" y="560" width="456" height="80" fill="#3d8a79"/>
+    <path d="M560 560 Q700 552 1016 560 V575 H560 Z" fill="#5fb3a0"/>
+    <path d="M800 560 H900 L884 582 H816 Z" fill="#a86f12"/>
+    <rect x="848" y="476" width="5" height="86" fill="#a86f12"/>
+    <path d="M853 480 Q900 510 853 548 Z" fill="#fdf6e8"/>
+    <path d="M848 490 Q815 515 848 540 Z" fill="#e6d7bb"/>
+    <path d="M64 600 Q300 560 560 590 Q760 620 1016 630 V910 H64 Z" fill="#24386e"/>
+    <path d="M64 700 Q380 650 640 690 Q860 720 1016 700 V910 H64 Z" fill="#a86f12"/>
+    <path d="M64 800 Q420 760 700 800 Q880 820 1016 810 V910 H64 Z" fill="#c98f2b"/>
+    <path d="M330 905 Q470 820 620 760 Q760 705 700 660 Q660 630 760 605" fill="none" stroke="#fdf6e8" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 30"/>
+    <rect x="64" y="560" width="250" height="350" fill="#e6d7bb"/>
+    <g fill="#e6d7bb"><rect x="64" y="530" width="40" height="40"/><rect x="134" y="530" width="40" height="40"/><rect x="204" y="530" width="40" height="40"/><rect x="274" y="530" width="40" height="40"/></g>
+    <rect x="230" y="470" width="110" height="440" rx="6" fill="#fdf6e8"/>
+    <path d="M250 910 V760 Q250 715 285 715 Q320 715 320 760 V910 Z" fill="#0c1530"/>
+    <rect x="268" y="520" width="34" height="50" rx="17" fill="#f0b84b"/>
+
+  </g>
+  <text font-family="Mada" font-size="40" fill="#fdf6e8" opacity="0.88">
+    <tspan x="64" y="990">He left Tangier at twenty-one to go on Hajj</tspan>
+    <tspan x="64" y="1042">and kept travelling for nearly thirty years.</tspan>
+    <tspan x="64" y="1094">His journey, told from his own book.</tspan>
+  </text>
+  <image x="44" y="1170" width="400" height="120" href="parts/lockup-dark.svg"/>
+  <text x="1016" y="1252" text-anchor="end" font-family="'Baloo 2'" font-weight="800" font-size="46" fill="#f0b84b">asmau.org</text>
+</svg>

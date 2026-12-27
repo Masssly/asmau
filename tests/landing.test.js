@@ -32,6 +32,7 @@ module.exports = async function () {
     // which games are ready is read from the games themselves, so this does not go stale when one is finished
     T.check(await p.locator("a.tile").count() === ready, tag + ": the " + ready + " finished games can be opened");
     T.check(await p.locator(".tile.soon").count() === soon && await p.locator(".tile.soon a").count() === 0, tag + ": the " + soon + " unfinished games say Coming soon and have no link");
+    T.check(await p.locator(".icons a.lab").evaluate((e) => e.getBoundingClientRect().height) >= 36, tag + ": Follow Asmau is tall enough for a finger");
     if (soon) {
       // folded under one row with their faces; a tap opens the cards, and the choice is remembered
       T.check(!(await p.locator(".tile.soon").first().isVisible()) && await p.locator(".soon-head").first().isVisible() && await p.locator(".soon-head .faces > *").count() > 0, tag + ": the coming-soon cards start folded under one row that shows their faces");
